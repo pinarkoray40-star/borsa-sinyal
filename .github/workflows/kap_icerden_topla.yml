@@ -1,0 +1,19 @@
+name: KAP iceriden topla
+on:
+  workflow_dispatch:
+jobs:
+  topla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python kap_icerden_topla.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kap-icerden-kayit
+          path: kap_icerden_kayit.csv
