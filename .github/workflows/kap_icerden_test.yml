@@ -1,0 +1,25 @@
+name: KAP iceriden test
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install yfinance pandas numpy
+      - name: Son toplama kaydini indir
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          RID=$(gh run list --repo "${{ github.repository }}" --workflow kap_icerden_topla.yml --status success --limit 1 --json databaseId --jq '.[0].databaseId')
+          echo "run id: $RID"
+          gh run download "$RID" --repo "${{ github.repository }}" -n kap-icerden-kayit
+          ls -la
+      - run: python kap_icerden_test.py
