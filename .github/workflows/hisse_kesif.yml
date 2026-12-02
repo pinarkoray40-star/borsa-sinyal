@@ -1,0 +1,24 @@
+name: Hisse kesif
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  calistir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Paketleri kur
+        run: pip install yfinance pandas numpy requests
+
+      - name: Kesfi calistir
+        run: python hisse_kesif.py
