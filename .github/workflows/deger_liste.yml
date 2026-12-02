@@ -1,0 +1,47 @@
+name: Deger liste
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  calistir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Paketleri kur
+        run: pip install yfinance pandas numpy requests
+
+      - name: Bilanco verisini indir
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          RUN_ID=$(gh run list --workflow "Bilanco topla" --status success --limit 1 --json databaseId --jq '.[0].databaseId' --repo "$GITHUB_REPOSITORY")
+          gh run download "$RUN_ID" -n bilanco-veri --repo "$GITHUB_REPOSITORY"
+
+      - name: Hisse sayisi verisini indir
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          RUN_ID=$(gh run list --workflow "Deger topla" --status success --limit 1 --json databaseId --jq '.[0].databaseId' --repo "$GITHUB_REPOSITORY")
+          gh run download "$RUN_ID" -n deger-veri --repo "$GITHUB_REPOSITORY"
+
+      - name: Listeyi hesapla
+        run: python deger_liste.py
+
+      - name: Kaydet
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add deger_liste.json
+          git diff --cached --quiet || git commit -m "Deger listesi guncellendi"
+          git push
