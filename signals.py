@@ -778,6 +778,13 @@ def main():
     except Exception as exc:
         print(f"ayakta hatası (diğer sekmeler etkilenmedi): {exc}")
         payload["ayakta"] = None
+    try:  # Kuyruk (Büyük Hareket sinyali, ertesi gün giriş, %25 izleyen stop, 252 gün, hacim kategorili)
+        import kuyruk
+        payload["kuyruk"] = kuyruk.kuyruk_block(close, volume)
+        print("kuyruk:", payload["kuyruk"]["n"], "sinyal,", payload["kuyruk"]["n_live"], "canlı")
+    except Exception as exc:
+        print(f"kuyruk hatası (diğer sekmeler etkilenmedi): {exc}")
+        payload["kuyruk"] = None
     try:  # Değer (ucuz + kaliteli, deger_liste.json'dan canlı takip); hata verirse diğer sekmeleri bozmasın
         import deger
         payload["deger"] = deger.deger_block(close, volume)
