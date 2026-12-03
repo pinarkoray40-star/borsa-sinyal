@@ -1,0 +1,194 @@
+"""
+kuyruk2.py - "Kuyruk 2" sekmesi (portföylü canlı takip). signals.py bu dosyayı içe aktarır; tek başına çalıştırılmaz.
+
+Kuyruk ile aynı sinyal ve çıkış, ama gerçek bir 20 pozisyonluk portföy gibi yürür (kuyruk_saglam2 testinde
+her ayarda SAĞLAM çıkan "işlem hacmi yüksek + piramit" kuralı):
+  sinyal    : Büyük Hareket (buyuk.py)
+  giriş     : sinyalden ERTESİ GÜNÜN kapanışı, pozisyon = o günkü portföy değeri / 20
+  yer yoksa : sinyal atlanır; aynı gün birden çok sinyal varsa 20 günlük medyan işlem hacmi (TL) yüksek olan önce
+  piramit   : fiyat giriş fiyatının 1,5 katına ilk çıktığı gün kapanıştan bir pay daha (portföy değeri / 20, nakit varsa)
+  çıkış     : girişten sonraki en yüksek kapanıştan %25 düşüş (izleyen stop) ya da 252. işlem günü; tüm pozisyon
+  maliyet   : alışta %0,4 + satışta %0,4
+Portföy, eldeki verideki ilk sinyalden başlatılır (geçmiş simülasyon) ve her gün devam eder; canlı başlangıç
+03.12.2026'dan sonraki işlemler "canlı" işaretlenir. Kayıt tutmaz: her seferinde günlük veriden yeniden hesaplanır.
+"""
+import numpy as np
+import pandas as pd
+
+import buyuk as BY
+
+PARAM = {"K": 20, "sl": 25.0, "hold": 252, "cooldown": 21, "delay": 1, "pyr": 1.5, "cost": 0.8,
+         "live_from": "2026-12-03"}
+
+
+def _bist(close):
+    try:
+        import buyuk2 as B2
+        x = B2.fetch_index(close)
+        x = x.reindex(pd.to_datetime(close.index).tz_localize(None)).ffill()
+        return x.to_numpy(dtype=float)
+    except Exception as exc:
+        print("kuyruk2: BIST 100 alınamadı:", exc)
+        return None
+
+
+def _metrik(eq, dates):
+    eq = np.asarray(eq, dtype=float)
+    x = eq[-1] / eq[0]
+    yrs = (dates[-1] - dates[0]).days / 365.25
+    cagr = (x ** (1 / yrs) - 1) * 100 if yrs > 0.2 else None
+    dd = float((eq / np.maximum.accumulate(eq) - 1).min() * 100)
+    return {"total": round((x - 1) * 100, 1), "cagr": round(cagr, 1) if cagr is not None else None,
+            "dd": round(dd, 1)}
+
+
+def kuyruk2_block(close: pd.DataFrame, volume: pd.DataFrame, now=None, P: dict = PARAM) -> dict:
+    now = now if now is not None else pd.Timestamp.now(tz="UTC")
+    ist = now.tz_convert("Europe/Istanbul")
+    dropped = False
+    if pd.Timestamp(close.index[-1]).date() == ist.date() and (ist.hour, ist.minute) < (18, 40):
+        close, volume = close.iloc[:-1], volume.iloc[:-1]
+        dropped = True
+    T = close.shape[0]
+    dates = close.index
+    C = close.to_numpy(dtype=float)
+    Cf = close.ffill().to_numpy(dtype=float)
+    cols = [c.replace(".IS", "") for c in close.columns]
+    med = (close * volume).rolling(20, min_periods=10).median().to_numpy()
+    mask = BY.ozellikler(close, volume)
+    ii, jj = BY.sinyaller(mask, P["cooldown"])
+    sig = sorted(zip((int(i) for i in ii), (int(j) for j in jj)))
+    K, half, sl = P["K"], P["cost"] / 200.0, P["sl"] / 100.0
+    ds = lambda t: f"{dates[t]:%Y-%m-%d}"
+
+    by_day, waiting = {}, []
+    for i, j in sig:
+        t = i + P["delay"]
+        m = float(med[i, j]) if np.isfinite(med[i, j]) else None
+        rec = {"symbol": cols[j], "date": ds(i), "sig_px": round(float(C[i, j]), 2),
+               "vol_mn": round(m / 1e6, 1) if m is not None else None, "live": ds(i) >= P["live_from"]}
+        if t >= T:
+            rec["st"] = "bekliyor"
+            waiting.append(rec)
+            continue
+        by_day.setdefault(t, []).append((j, m if m is not None else -1.0, rec))
+    if not by_day:
+        return None
+    start = min(by_day)
+
+    cash, pos, trades = 1.0, {}, []
+    eq = np.full(T, np.nan)
+    events = []
+    for t in range(start, T):
+        for j in list(pos.keys()):
+            q = pos[j]
+            p = Cf[t, j]
+            if np.isfinite(p) and p > q["pk"]:
+                q["pk"] = p
+            if (np.isfinite(p) and p <= q["pk"] * (1 - sl)) or (t - q["t"] >= P["hold"]):
+                proceeds = q["sh"] * p * (1 - half)
+                cash += proceeds
+                r = q["rec"]
+                r.update({"st": "stop" if t - q["t"] < P["hold"] else "süre", "xdate": ds(t),
+                          "xpx": round(float(p), 2), "days": t - q["t"],
+                          "pnl": round((proceeds / q["inv"] - 1) * 100, 2)})
+                events.append({"date": ds(t), "symbol": r["symbol"], "type": "SAT", "pnl": r["pnl"]})
+                del pos[j]
+                continue
+            if not q["ek"] and np.isfinite(p) and p >= q["e"] * P["pyr"]:
+                V = cash + sum(v["sh"] * Cf[t, jj] for jj, v in pos.items())
+                size = min(V / K, cash)
+                if size > V / K * 0.5:
+                    cash -= size
+                    q["sh"] += size * (1 - half) / p
+                    q["inv"] += size
+                    q["ek"] = True
+                    q["rec"].update({"ek_date": ds(t), "ek_px": round(float(p), 2),
+                                     "ek_w": round(size / V * 100, 1)})
+                    events.append({"date": ds(t), "symbol": q["rec"]["symbol"], "type": "EK AL"})
+                else:
+                    q["rec"]["ek_miss"] = ds(t)
+                    q["ek"] = True
+        lst = by_day.get(t)
+        if lst:
+            lst = sorted(lst, key=lambda x: -x[1])
+            V = cash + sum(v["sh"] * Cf[t, j] for j, v in pos.items())
+            for j, _, rec in lst:
+                p = C[t, j]
+                if j in pos:
+                    rec.update({"st": "zaten", "edate": ds(t)})
+                    trades.append(rec)
+                    continue
+                if len(pos) >= K or cash <= 1e-9:
+                    rec.update({"st": "atlandı", "edate": ds(t)})
+                    trades.append(rec)
+                    continue
+                if not np.isfinite(p) or p <= 0:
+                    continue
+                size = min(V / K, cash)
+                cash -= size
+                rec.update({"st": "açık", "edate": ds(t), "entry": round(float(p), 2), "w": round(size / V * 100, 1)})
+                pos[j] = {"sh": size * (1 - half) / p, "pk": p, "e": p, "t": t, "ek": False, "inv": size, "rec": rec}
+                trades.append(rec)
+                events.append({"date": ds(t), "symbol": rec["symbol"], "type": "AL"})
+        eq[t] = cash + sum(v["sh"] * Cf[t, j] for j, v in pos.items())
+
+    V = eq[T - 1]
+    for j, q in pos.items():
+        p = Cf[T - 1, j]
+        val = q["sh"] * p * (1 - half)
+        q["rec"].update({"days": T - 1 - q["t"], "pnl": round((val / q["inv"] - 1) * 100, 2),
+                         "cur": round(float(p), 2), "peak_px": round(float(q["pk"]), 2),
+                         "stop_px": round(float(q["pk"]) * (1 - sl), 2),
+                         "ek_px_hedef": None if q["ek"] else round(q["e"] * P["pyr"], 2),
+                         "now_w": round(q["sh"] * p / V * 100, 1)})
+
+    e = eq[start:]
+    dd_ = dates[start:]
+    stats = _metrik(e, dd_)
+    done = [r for r in trades if r["st"] in ("stop", "süre")]
+    opn = [r for r in trades if r["st"] == "açık"]
+    stats.update({"n_trades": len(done) + len(opn), "n_done": len(done), "n_open": len(opn),
+                  "n_skip": sum(r["st"] == "atlandı" for r in trades), "n_ek": sum("ek_date" in r for r in trades),
+                  "cash": round(cash / V * 100, 1), "start": ds(start)})
+    if done:
+        rr = np.array([r["pnl"] for r in done])
+        stats.update({"avg": round(float(rr.mean()), 1), "median": round(float(np.median(rr)), 1),
+                      "win": round(float((rr > 0).mean()) * 100, 0), "big": int((rr >= 100).sum())})
+    xu = _bist(close)
+    bpath = None
+    if xu is not None and np.isfinite(xu[start:]).all():
+        b = xu[start:]
+        stats["bist"] = _metrik(b, dd_)
+        bpath = b / b[0]
+    live_i = int(np.searchsorted(dates, pd.Timestamp(P["live_from"])))
+    if live_i < T and live_i >= start:
+        stats["live_ret"] = round((eq[T - 1] / eq[live_i] - 1) * 100, 2)
+        if xu is not None and np.isfinite(xu[live_i]) and np.isfinite(xu[T - 1]):
+            stats["live_bist"] = round((xu[T - 1] / xu[live_i] - 1) * 100, 2)
+    step = max(1, len(e) // 150)
+    path = [round(float(v), 3) for v in (e / e[0])[::step]]
+    bp = [round(float(v), 3) for v in bpath[::step]] if bpath is not None else None
+    yearly = {}
+    prev = e[0]
+    for y in sorted(set(dd_.year)):
+        k = np.flatnonzero(np.asarray(dd_.year) == y)[-1]
+        yb = None
+        if bpath is not None:
+            k0 = np.flatnonzero(np.asarray(dd_.year) == y)[0]
+            base = bpath[k0 - 1] if k0 > 0 else bpath[0]
+            yb = round((bpath[k] / base - 1) * 100, 1)
+        yearly[str(y)] = {"p": round((e[k] / prev - 1) * 100, 1), "b": yb}
+        prev = e[k]
+
+    trades.sort(key=lambda r: (r.get("edate", r["date"]), r["symbol"]), reverse=True)
+    events.sort(key=lambda x: x["date"], reverse=True)
+    free = K - len(pos)
+    for w in waiting:
+        w["slot"] = free > 0
+    return {"params": P, "last_bar": f"{dates[-1]:%Y-%m-%d}", "dropped_partial": dropped,
+            "stats": stats, "path": path, "bpath": bp, "yearly": yearly, "free": free,
+            "waiting": sorted(waiting, key=lambda r: -(r["vol_mn"] or -1)),
+            "open": sorted([r for r in trades if r["st"] == "açık"], key=lambda r: -r["pnl"]),
+            "closed": [r for r in trades if r["st"] in ("stop", "süre")][:250],
+            "skipped": [r for r in trades if r["st"] in ("atlandı", "zaten")][:100], "events": events[:60]}
