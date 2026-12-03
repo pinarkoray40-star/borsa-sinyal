@@ -785,6 +785,17 @@ def main():
     except Exception as exc:
         print(f"kuyruk hatası (diğer sekmeler etkilenmedi): {exc}")
         payload["kuyruk"] = None
+    try:  # Kuyruk 2 (Kuyruk kuralı, 20 pozisyonluk portföy, hacim öncelikli, 1,5 katta piramit)
+        import kuyruk2
+        payload["kuyruk2"] = kuyruk2.kuyruk2_block(close, volume)
+        k2 = payload["kuyruk2"]
+        if k2:
+            print("kuyruk2:", k2["stats"]["n_open"], "açık,", k2["stats"]["n_done"], "kapanan,", len(k2["waiting"]), "giriş yarın")
+        else:
+            print("kuyruk2: sinyal yok")
+    except Exception as exc:
+        print(f"kuyruk2 hatası (diğer sekmeler etkilenmedi): {exc}")
+        payload["kuyruk2"] = None
     try:  # Değer (ucuz + kaliteli, deger_liste.json'dan canlı takip); hata verirse diğer sekmeleri bozmasın
         import deger
         payload["deger"] = deger.deger_block(close, volume)
