@@ -4,7 +4,9 @@ kuyruk2.py - "Kuyruk 2" sekmesi (portföylü canlı takip). signals.py bu dosyay
 Kuyruk ile aynı sinyal ve çıkış, ama gerçek bir 20 pozisyonluk portföy gibi yürür (kuyruk_saglam2 testinde
 her ayarda SAĞLAM çıkan "işlem hacmi yüksek + piramit" kuralı):
   sinyal    : Büyük Hareket (buyuk.py)
-  giriş     : sinyalden ERTESİ GÜNÜN kapanışı, pozisyon = o günkü portföy değeri / 20
+  teyit     : ertesi günün kapanışı sinyal günü kapanışının altındaysa sinyal ATLANIR (kuyruk_teyit testinde SAĞLAM;
+              4 Aralık 2026'da eklendi). Eşik PARAM["teyit"] (%0 = sinyal kapanışına eşit ya da üstü).
+  giriş     : sinyalden ERTESİ GÜNÜN kapanışı (teyit geldiyse), pozisyon = o günkü portföy değeri / 20
   yer yoksa : sinyal atlanır; aynı gün birden çok sinyal varsa 20 günlük medyan işlem hacmi (TL) yüksek olan önce
   piramit   : fiyat giriş fiyatının 1,5 katına ilk çıktığı gün kapanıştan bir pay daha (portföy değeri / 20, nakit varsa)
   çıkış     : girişten sonraki en yüksek kapanıştan %25 düşüş (izleyen stop) ya da 252. işlem günü; tüm pozisyon
@@ -18,7 +20,7 @@ import pandas as pd
 import buyuk as BY
 
 PARAM = {"K": 20, "sl": 25.0, "hold": 252, "cooldown": 21, "delay": 1, "pyr": 1.5, "cost": 0.8,
-         "live_from": "2026-12-03"}
+         "teyit": 0.0, "live_from": "2026-12-03"}
 
 
 def _bist(close):
@@ -61,16 +63,29 @@ def kuyruk2_block(close: pd.DataFrame, volume: pd.DataFrame, now=None, P: dict =
     K, half, sl = P["K"], P["cost"] / 200.0, P["sl"] / 100.0
     ds = lambda t: f"{dates[t]:%Y-%m-%d}"
 
-    by_day, waiting = {}, []
+    by_day, waiting, teyitsiz = {}, [], []
+    teyit = P.get("teyit")
     for i, j in sig:
         t = i + P["delay"]
         m = float(med[i, j]) if np.isfinite(med[i, j]) else None
         rec = {"symbol": cols[j], "date": ds(i), "sig_px": round(float(C[i, j]), 2),
                "vol_mn": round(m / 1e6, 1) if m is not None else None, "live": ds(i) >= P["live_from"]}
+        if teyit is not None and np.isfinite(C[i, j]):
+            rec["teyit_px"] = round(float(C[i, j]) * (1 + teyit / 100.0), 2)
         if t >= T:
             rec["st"] = "bekliyor"
+            if teyit is not None:
+                rec["not"] = f"yarın kapanış >= {rec.get('teyit_px')} ise al"
             waiting.append(rec)
             continue
+        if teyit is not None:
+            ps, pn = C[i, j], C[t, j]
+            if np.isfinite(ps) and ps > 0 and np.isfinite(pn):
+                rec["ertesi_pct"] = round(float(pn / ps - 1) * 100, 2)
+                if rec["ertesi_pct"] < teyit:
+                    rec.update({"st": "teyitsiz", "edate": ds(t)})
+                    teyitsiz.append(rec)
+                    continue
         by_day.setdefault(t, []).append((j, m if m is not None else -1.0, rec))
     if not by_day:
         return None
@@ -150,6 +165,7 @@ def kuyruk2_block(close: pd.DataFrame, volume: pd.DataFrame, now=None, P: dict =
     opn = [r for r in trades if r["st"] == "açık"]
     stats.update({"n_trades": len(done) + len(opn), "n_done": len(done), "n_open": len(opn),
                   "n_skip": sum(r["st"] == "atlandı" for r in trades), "n_ek": sum("ek_date" in r for r in trades),
+                  "n_teyitsiz": len(teyitsiz),
                   "cash": round(cash / V * 100, 1), "start": ds(start)})
     if done:
         rr = np.array([r["pnl"] for r in done])
@@ -183,6 +199,7 @@ def kuyruk2_block(close: pd.DataFrame, volume: pd.DataFrame, now=None, P: dict =
 
     trades.sort(key=lambda r: (r.get("edate", r["date"]), r["symbol"]), reverse=True)
     events.sort(key=lambda x: x["date"], reverse=True)
+    teyitsiz.sort(key=lambda r: (r["date"], r["symbol"]), reverse=True)
     free = K - len(pos)
     for w in waiting:
         w["slot"] = free > 0
@@ -191,4 +208,5 @@ def kuyruk2_block(close: pd.DataFrame, volume: pd.DataFrame, now=None, P: dict =
             "waiting": sorted(waiting, key=lambda r: -(r["vol_mn"] or -1)),
             "open": sorted([r for r in trades if r["st"] == "açık"], key=lambda r: -r["pnl"]),
             "closed": [r for r in trades if r["st"] in ("stop", "süre")][:250],
-            "skipped": [r for r in trades if r["st"] in ("atlandı", "zaten")][:100], "events": events[:60]}
+            "skipped": [r for r in trades if r["st"] in ("atlandı", "zaten")][:100], "events": events[:60],
+            "teyitsiz": teyitsiz[:100]}
