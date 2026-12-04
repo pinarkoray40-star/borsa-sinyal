@@ -6,6 +6,9 @@ her ayarda SAĞLAM çıkan "işlem hacmi yüksek + piramit" kuralı):
   sinyal    : Büyük Hareket (buyuk.py)
   teyit     : ertesi günün kapanışı sinyal günü kapanışının altındaysa sinyal ATLANIR (kuyruk_teyit testinde SAĞLAM;
               4 Aralık 2026'da eklendi). Eşik PARAM["teyit"] (%0 = sinyal kapanışına eşit ya da üstü).
+  kapı      : piyasa genişliği (50 günlük ortalamasının üstündeki hisse oranı) giriş günü PARAM["genislik"]
+              (%40) altındaysa YENİ alım yok; eldekiler, stop ve ek alım aynen devam (kuyruk_saglamlik ve
+              kuyruk_genislik testlerinde DAHA SAĞLAM: maks düşüş -28 -> -23; 4 Aralık 2026'da eklendi).
   giriş     : sinyalden ERTESİ GÜNÜN kapanışı (teyit geldiyse), pozisyon = o günkü portföy değeri / 20
   yer yoksa : sinyal atlanır; aynı gün birden çok sinyal varsa 20 günlük medyan işlem hacmi (TL) yüksek olan önce
   piramit   : fiyat giriş fiyatının 1,5 katına ilk çıktığı gün kapanıştan bir pay daha (portföy değeri / 20, nakit varsa)
@@ -20,7 +23,7 @@ import pandas as pd
 import buyuk as BY
 
 PARAM = {"K": 20, "sl": 25.0, "hold": 252, "cooldown": 21, "delay": 1, "pyr": 1.5, "cost": 0.8,
-         "teyit": 0.0, "live_from": "2026-12-03"}
+         "teyit": 0.0, "genislik": 40.0, "live_from": "2026-12-03"}
 
 
 def _bist(close):
@@ -62,8 +65,14 @@ def kuyruk2_block(close: pd.DataFrame, volume: pd.DataFrame, now=None, P: dict =
     sig = sorted(zip((int(i) for i in ii), (int(j) for j in jj)))
     K, half, sl = P["K"], P["cost"] / 200.0, P["sl"] / 100.0
     ds = lambda t: f"{dates[t]:%Y-%m-%d}"
+    ma50 = close.rolling(50, min_periods=40).mean()
+    gen = (((close > ma50) & ma50.notna()).sum(axis=1)
+           / ma50.notna().sum(axis=1).replace(0, np.nan)).to_numpy() * 100
+    g_esik = P.get("genislik")
+    kapali = (np.isfinite(gen) & (gen < g_esik)) if g_esik is not None else np.zeros(T, dtype=bool)
+    g_son = float(gen[-1]) if np.isfinite(gen[-1]) else None
 
-    by_day, waiting, teyitsiz = {}, [], []
+    by_day, waiting, teyitsiz, kapi_list = {}, [], [], []
     teyit = P.get("teyit")
     for i, j in sig:
         t = i + P["delay"]
@@ -76,6 +85,9 @@ def kuyruk2_block(close: pd.DataFrame, volume: pd.DataFrame, now=None, P: dict =
             rec["st"] = "bekliyor"
             if teyit is not None:
                 rec["not"] = f"yarın kapanış >= {rec.get('teyit_px')} ise al"
+            if g_esik is not None and kapali[-1]:
+                rec["not"] = (rec.get("not", "") + f"; KAPI KAPALI (genişlik %{g_son:.0f} < %{g_esik:.0f}): "
+                              f"yarın genişlik %{g_esik:.0f} üstüne çıkmazsa alınmaz").lstrip("; ")
             waiting.append(rec)
             continue
         if teyit is not None:
@@ -86,6 +98,11 @@ def kuyruk2_block(close: pd.DataFrame, volume: pd.DataFrame, now=None, P: dict =
                     rec.update({"st": "teyitsiz", "edate": ds(t)})
                     teyitsiz.append(rec)
                     continue
+        if kapali[t]:
+            rec.update({"st": "kapı kapalı", "edate": ds(t),
+                        "genislik": round(float(gen[t]), 1) if np.isfinite(gen[t]) else None})
+            kapi_list.append(rec)
+            continue
         by_day.setdefault(t, []).append((j, m if m is not None else -1.0, rec))
     if not by_day:
         return None
@@ -165,7 +182,9 @@ def kuyruk2_block(close: pd.DataFrame, volume: pd.DataFrame, now=None, P: dict =
     opn = [r for r in trades if r["st"] == "açık"]
     stats.update({"n_trades": len(done) + len(opn), "n_done": len(done), "n_open": len(opn),
                   "n_skip": sum(r["st"] == "atlandı" for r in trades), "n_ek": sum("ek_date" in r for r in trades),
-                  "n_teyitsiz": len(teyitsiz),
+                  "n_teyitsiz": len(teyitsiz), "n_kapi": len(kapi_list),
+                  "genislik": round(g_son, 1) if g_son is not None else None, "genislik_esik": g_esik,
+                  "kapi": ("KAPALI" if kapali[-1] else "açık") if g_esik is not None else None,
                   "cash": round(cash / V * 100, 1), "start": ds(start)})
     if done:
         rr = np.array([r["pnl"] for r in done])
@@ -200,6 +219,9 @@ def kuyruk2_block(close: pd.DataFrame, volume: pd.DataFrame, now=None, P: dict =
     trades.sort(key=lambda r: (r.get("edate", r["date"]), r["symbol"]), reverse=True)
     events.sort(key=lambda x: x["date"], reverse=True)
     teyitsiz.sort(key=lambda r: (r["date"], r["symbol"]), reverse=True)
+    kapi_list.sort(key=lambda r: (r["edate"], r["symbol"]), reverse=True)
+    skipped = [r for r in trades if r["st"] in ("atlandı", "zaten")] + kapi_list
+    skipped.sort(key=lambda r: (r.get("edate", r["date"]), r["symbol"]), reverse=True)
     free = K - len(pos)
     for w in waiting:
         w["slot"] = free > 0
@@ -208,5 +230,7 @@ def kuyruk2_block(close: pd.DataFrame, volume: pd.DataFrame, now=None, P: dict =
             "waiting": sorted(waiting, key=lambda r: -(r["vol_mn"] or -1)),
             "open": sorted([r for r in trades if r["st"] == "açık"], key=lambda r: -r["pnl"]),
             "closed": [r for r in trades if r["st"] in ("stop", "süre")][:250],
-            "skipped": [r for r in trades if r["st"] in ("atlandı", "zaten")][:100], "events": events[:60],
-            "teyitsiz": teyitsiz[:100]}
+            "skipped": skipped[:100], "events": events[:60],
+            "teyitsiz": teyitsiz[:100], "kapi": kapi_list[:100],
+            "genislik": [{"date": ds(t), "g": round(float(gen[t]), 1)} for t in range(max(0, T - 60), T)
+                         if np.isfinite(gen[t])]}
