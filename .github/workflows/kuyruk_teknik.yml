@@ -1,0 +1,48 @@
+name: Kuyruk teknik
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Kütüphaneler
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+          pip install pandas numpy yfinance requests lxml borsapy
+
+      - name: Değer verisi (piyasa değeri için, varsa)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          id=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=deger-veri&per_page=1" --jq '.artifacts[0].id')
+          if [ -n "$id" ] && [ "$id" != "null" ]; then
+            gh api "repos/${{ github.repository }}/actions/artifacts/$id/zip" > deger.zip
+            mkdir -p veri && unzip -o deger.zip -d veri
+            ls veri
+          else
+            echo "deger-veri artifact'ı yok, piyasa değeri atlanacak"
+          fi
+
+      - name: Kuyruk teknik testi
+        run: python kuyruk_teknik.py
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kuyruk-teknik-rapor
+          path: kuyruk_teknik_rapor.txt
