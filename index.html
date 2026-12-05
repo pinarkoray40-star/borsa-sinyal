@@ -90,13 +90,7 @@
     <button role="tab" id="t-dip" aria-selected="true">Dip OBV</button>
     <button role="tab" id="t-dip2" aria-selected="false">Dip OBV 2</button>
     <button role="tab" id="t-dip3" aria-selected="false">Dip OBV 3</button>
-    <button role="tab" id="t-buyuk" aria-selected="false">Büyük Hareket</button>
-    <button role="tab" id="t-buyuk2" aria-selected="false">Büyük Hareket 2</button>
-    <button role="tab" id="t-buyuk3" aria-selected="false">Büyük Hareket 3</button>
-    <button role="tab" id="t-onay" aria-selected="false">Onaylı</button>
-    <button role="tab" id="t-deger" aria-selected="false">Değer</button>
-    <button role="tab" id="t-kuyruk" aria-selected="false">Kuyruk</button>
-<button role="tab" id="t-kuyruk2" aria-selected="false">Kuyruk 2</button>
+    <button role="tab" id="t-kuyruk2" aria-selected="false">Kuyruk 2</button>
   </div>
 
   <section id="p-dip">
@@ -129,15 +123,9 @@
     <div class="msg" id="fmsg">Yükleniyor…</div>
   </section>
 
-  <section id="p-buyuk" hidden></section>
-  <section id="p-buyuk2" hidden></section>
-  <section id="p-buyuk3" hidden></section>
-  <section id="p-onay" hidden></section>
-  <section id="p-deger" hidden></section>
-  <section id="p-kuyruk" hidden></section>
-<section id="p-kuyruk2" hidden></section>
+  <section id="p-kuyruk2" hidden></section>
 
-  <footer>Dip OBV sekmelerinde ve Büyük Hareket sekmelerinde yazan tüm kayıtlar geçmişe dayalı tahmindir; geçmiş performans geleceği garanti etmez. Yahoo Finance verisi ~15 dk gecikmelidir. Getiriler komisyonsuzdur, güncel hisse listesi kullanıldığı için geçmiş sonuçlar iyimser olabilir. Yatırım tavsiyesi değildir.</footer>
+  <footer>Dip OBV ve Kuyruk 2 sekmelerinde yazan tüm kayıtlar geçmişe dayalı tahmindir; geçmiş performans geleceği garanti etmez. Yahoo Finance verisi ~15 dk gecikmelidir. Getiriler komisyonsuzdur, güncel hisse listesi kullanıldığı için geçmiş sonuçlar iyimser olabilir. Yatırım tavsiyesi değildir.</footer>
 </div>
 <script>
 const nf = (v, d = 2) => v.toLocaleString("tr-TR", { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -241,12 +229,6 @@ function load() {
 load();
 setInterval(() => { if (!document.querySelector("details[open]")) load(); }, 5 * 60 * 1000);
 </script>
-<script src="buyuk.js"></script>
-<script src="buyuk2.js"></script>
-<script src="buyuk3.js"></script>
-<script src="onay.js"></script>
-<script src="deger.js"></script>
-<script src="kuyruk.js"></script>
 <script src="kuyruk2.js"></script>
 </body>
 </html>
