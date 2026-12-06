@@ -1,6 +1,6 @@
 """KAP kar payi bildirimlerinin DETAY sayfasinda ex-tarihi (hak kullanim) ve odeme tarihi var mi?
 Birkac gun tarar, kar payi bildirimlerinden ornek secer, detay sayfasini indirir,
-anahtar satirlari (hak kullanim, odeme, brut, net, tarih) yazdirir.
+kar payi tablosunu (odeme sekli, tarihler, brut, net) yazdirir.
 kap_probe2 ayni klasorde olmali. Yatirim tavsiyesi degildir."""
 import functools
 import html
@@ -15,7 +15,6 @@ print = functools.partial(print, flush=True)
 
 GUNLER = ["2026-03-30", "2026-04-02", "2026-05-20", "2026-05-27"]
 KONU = "kar payi dagitim islemlerine iliskin"
-ANAHTAR = ("hak kullan", "odeme", "ödeme", "brut", "brüt", "net", "tarih", "oran", "tutar", "tl")
 
 
 def duz(h):
@@ -41,7 +40,7 @@ def main():
         junk = []
         data = kp.fetch_window(s, g, g, junk)
         if not data:
-            print(g, "veri yok", junk[-1:] )
+            print(g, "veri yok", junk[-1:])
             continue
         for r in data:
             k = kp.norm(r.get("subject", ""))
@@ -62,10 +61,11 @@ def main():
             sat = duz(resp.text)
             bas = 0
             for i, x in enumerate(sat):
-                if x.startswith("Gönderim Tarihi") or x.startswith("Gonderim Tarihi"):
+                if x.startswith("Nakit Kar Pay"):
                     bas = i
                     break
-            for x in sat[bas:bas + 40]:
+            gos = [x for x in sat[bas:bas + 120] if x.strip() not in ("|", "")]
+            for x in gos[:45]:
                 print("   >", x[:200])
 
 
