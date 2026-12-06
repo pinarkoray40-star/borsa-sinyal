@@ -1,0 +1,63 @@
+name: KAP temettu topla
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  topla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 130
+    strategy:
+      fail-fast: false
+      matrix:
+        sezon: ["2022", "2023", "2024", "2025", "2026"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - shell: bash
+        run: python kap_karpayi_topla.py --bas ${{ matrix.sezon }}-02-10 --bit ${{ matrix.sezon }}-07-10 --out kap_karpayi_${{ matrix.sezon }}.csv --sure-dk 110 | tee rapor_${{ matrix.sezon }}.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kap-karpayi-${{ matrix.sezon }}
+          path: |
+            kap_karpayi_${{ matrix.sezon }}.csv
+            rapor_${{ matrix.sezon }}.txt
+  birlestir:
+    needs: topla
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: kap-karpayi-*
+          path: parcalar
+          merge-multiple: true
+      - shell: bash
+        run: |
+          python3 - <<'PY'
+          import csv, glob
+          satirlar, goruldu = [], set()
+          for f in sorted(glob.glob("parcalar/kap_karpayi_*.csv")):
+              with open(f, encoding="utf-8-sig", newline="") as fh:
+                  for r in csv.DictReader(fh):
+                      if r["no"] in goruldu:
+                          continue
+                      goruldu.add(r["no"])
+                      satirlar.append(r)
+          alanlar = list(satirlar[0].keys())
+          with open("kap_karpayi_olaylar.csv", "w", encoding="utf-8-sig", newline="") as fh:
+              w = csv.DictWriter(fh, fieldnames=alanlar)
+              w.writeheader()
+              w.writerows(satirlar)
+          print("toplam satir:", len(satirlar))
+          PY
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add kap_karpayi_olaylar.csv
+          git commit -m "KAP temettu olaylari" || echo "degisiklik yok"
+          git push
