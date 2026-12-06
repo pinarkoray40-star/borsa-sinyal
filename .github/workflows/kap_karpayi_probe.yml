@@ -1,0 +1,20 @@
+name: KAP karpayi kesif
+on:
+  workflow_dispatch:
+jobs:
+  kesif:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python kap_karpayi_probe.py | tee kap_karpayi_rapor.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kap-karpayi-kayit
+          path: |
+            kap_karpayi_kayit.csv
+            kap_karpayi_rapor.txt
