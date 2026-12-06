@@ -45,7 +45,7 @@ def main():
             continue
         for r in data:
             k = kp.norm(r.get("subject", ""))
-            if KONU in k and len([x for x in secilen if x[0] == g]) < 3:
+            if KONU in k and len([x for x in secilen if x[0] == g]) < 2:
                 secilen.append((g, r))
     print("secilen:", len(secilen))
     for g, r in secilen:
@@ -60,14 +60,13 @@ def main():
                 continue
             print("  ", url, resp.status_code, len(resp.text))
             sat = duz(resp.text)
-            gosterilen = 0
-            for x in sat:
-                xl = x.lower()
-                if any(a in xl for a in ANAHTAR) and len(x) < 220:
-                    print("   >", x)
-                    gosterilen += 1
-                    if gosterilen >= 28:
-                        break
+            bas = 0
+            for i, x in enumerate(sat):
+                if x.startswith("Gönderim Tarihi") or x.startswith("Gonderim Tarihi"):
+                    bas = i
+                    break
+            for x in sat[bas:bas + 40]:
+                print("   >", x[:200])
 
 
 if __name__ == "__main__":
