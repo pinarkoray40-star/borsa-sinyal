@@ -796,6 +796,12 @@ def main():
     except Exception as exc:
         print(f"kuyruk2 hatası (diğer sekmeler etkilenmedi): {exc}")
         payload["kuyruk2"] = None
+    try:  # Temettü (KAP ilk nakit kâr payı duyurusu, ex-1 çıkış)
+        import kap_temettu
+        payload["temettu"] = kap_temettu.temettu_block(close, volume)
+    except Exception as exc:
+        print(f"temettu hatası (diğer sekmeler etkilenmedi): {exc}")
+        payload["temettu"] = None
     try:  # Değer (ucuz + kaliteli, deger_liste.json'dan canlı takip); hata verirse diğer sekmeleri bozmasın
         import deger
         payload["deger"] = deger.deger_block(close, volume)
