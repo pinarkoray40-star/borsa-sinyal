@@ -91,6 +91,7 @@
     <button role="tab" id="t-dip2" aria-selected="false">Dip OBV 2</button>
     <button role="tab" id="t-dip3" aria-selected="false">Dip OBV 3</button>
     <button role="tab" id="t-kuyruk2" aria-selected="false">Kuyruk 2</button>
+    <button role="tab" id="t-temettu" aria-selected="false">Temettü</button>
   </div>
 
   <section id="p-dip">
@@ -124,6 +125,7 @@
   </section>
 
   <section id="p-kuyruk2" hidden></section>
+  <section id="p-temettu" hidden></section>
 
   <footer>Dip OBV ve Kuyruk 2 sekmelerinde yazan tüm kayıtlar geçmişe dayalı tahmindir; geçmiş performans geleceği garanti etmez. Yahoo Finance verisi ~15 dk gecikmelidir. Getiriler komisyonsuzdur, güncel hisse listesi kullanıldığı için geçmiş sonuçlar iyimser olabilir. Yatırım tavsiyesi değildir.</footer>
 </div>
@@ -230,5 +232,6 @@ load();
 setInterval(() => { if (!document.querySelector("details[open]")) load(); }, 5 * 60 * 1000);
 </script>
 <script src="kuyruk2.js"></script>
+<script src="kap_temettu.js"></script>
 </body>
 </html>
