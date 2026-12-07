@@ -1,0 +1,33 @@
+name: KAP temettu tara
+on:
+  workflow_dispatch:
+    inputs:
+      bas:
+        description: "Geriye dolu tarama baslangici (YYYY-MM-DD); bos ise son 10 gun"
+        required: false
+        default: ""
+  schedule:
+    - cron: "30 15 * * 1-5"   # hafta ici 18:30 Istanbul (KAP gun sonu)
+permissions:
+  contents: write
+concurrency:
+  group: kap-temettu-tara
+  cancel-in-progress: false
+jobs:
+  tara:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - name: Tara
+        run: python kap_temettu_tara.py --bas "${{ github.event.inputs.bas }}" | tee kap_temettu_tara_log.txt
+      - name: Kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add kap_temettu_canli.json
+          if git diff --cached --quiet; then echo "degisiklik yok"; else git commit -m "KAP temettu canli kayit guncellendi"; git pull --rebase origin ${{ github.ref_name }} && git push; fi
