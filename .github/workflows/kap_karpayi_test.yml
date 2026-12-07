@@ -1,0 +1,20 @@
+name: KAP temettu test
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install yfinance pandas numpy
+      - run: python kap_karpayi_test.py | tee kap_karpayi_rapor.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kap-karpayi-rapor
+          path: |
+            kap_karpayi_rapor.txt
+            kap_karpayi_sonuc.csv
