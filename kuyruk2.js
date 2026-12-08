@@ -18,6 +18,19 @@
   const mn = v => v == null ? "—" : nf(v, 1) + " mn TL";
   const tag = e => e.live ? '<span class="tag">canlı</span>' : "";
 
+  const dn = e => e.dn == null ? "" : `<span class="tag">${e.yildiz ? "⭐ " : ""}dayanıklılık ${e.dn}</span>`;
+
+  function rowWatch(e) {
+    const lbl = e.st === "açık" ? "İzlemede" : e.st === "stop" ? "İzleyen stop" : "Süre doldu";
+    return `<details class="row"><summary>
+      <div><span class="badge ${e.st === "açık" ? "BEKLE" : "SAT"}">${lbl}</span><span class="sym">${e.symbol}</span>${dn(e)}${e.yeni ? '<span class="tag">yeni veri</span>' : '<span class="tag">geçmiş</span>'}
+        <div class="meta">giriş ${dmy(e.edate)} ${nf(e.entry)} · ${e.st === "açık" ? "şimdi" : "çıkış " + dmy(e.xdate)} ${nf(e.cur)} · ${e.days} gün</div></div>
+      <div class="px"><span class="${sgn(e.pnl)}">${pct(e.pnl, 1)}</span><div class="meta">${e.st === "açık" ? "stop " + nf(e.stop_px) : "kapandı"}</div></div>
+    </summary><div class="detail"><ul class="why">
+      <li>Sinyal ${dmy(e.date)}. Giriş günü piyasa genişliği %${e.genislik == null ? "—" : nf(e.genislik, 0)} olduğu için kapı kapalıydı: <b>portföye alınmadı</b>.</li>
+      <li>Burada sadece "alınsaydı ne olurdu" diye izlenir (%25 izleyen stop, 252 gün, ek alım yok).</li></ul></div></details>`;
+  }
+
   function chart(a, b) {
     if (!a || a.length < 2) return "";
     const all = a.concat(b || []).filter(v => v != null && v > 0);
@@ -36,7 +49,7 @@
       : e.ek_miss ? `<li>Fiyat ${dmy(e.ek_miss)} günü 1,5 kata çıktı ama nakit yetmediği için ek alım yapılamadı.</li>`
       : `<li>Ek alım seviyesi: kapanış <b>${nf(e.ek_px_hedef)}</b> ve üstü (giriş × 1,5). O gün kapanıştan bir pay daha eklenir.</li>`;
     return `<details class="row"><summary>
-      <div><span class="badge BEKLE">Portföyde</span><span class="sym">${e.symbol}</span>${tag(e)}${ek}
+      <div><span class="badge BEKLE">Portföyde</span><span class="sym">${e.symbol}</span>${tag(e)}${dn(e)}${ek}
         <div class="meta">giriş ${dmy(e.edate)} ${nf(e.entry)} · şimdi ${nf(e.cur)} · ağırlık %${nf(e.now_w, 1)}</div></div>
       <div class="px"><span class="${sgn(e.pnl)}">${pct(e.pnl, 1)}</span><div class="meta">stop ${nf(e.stop_px)}</div></div>
     </summary><div class="detail"><ul class="why">
@@ -48,18 +61,19 @@
 
   function rowWait(e, free) {
     return `<details class="row"><summary>
-      <div><span class="badge ${e.slot ? "AL" : "BEKLE"}">${e.slot ? "Giriş yarın" : "Yer yok"}</span><span class="sym">${e.symbol}</span>${tag(e)}
+      <div><span class="badge ${e.slot ? "AL" : "BEKLE"}">${e.slot ? "Giriş yarın" : "Yer yok"}</span><span class="sym">${e.symbol}</span>${tag(e)}${dn(e)}
         <div class="meta">sinyal ${dmy(e.date)} · kapanış ${nf(e.sig_px)} · hacim ${mn(e.vol_mn)}</div></div>
       <div class="px">—<div class="meta">${free} boş yer</div></div>
     </summary><div class="detail"><ul class="why">
       <li>Sinyal son kapanmış günde çıktı. Kurala göre giriş bir sonraki işlem gününün <b>kapanışında</b>, portföyün 1/20'si kadar.</li>
+      ${e.not ? `<li><b>${e.not}</b></li>` : ""}
       <li>${e.slot ? `Şu an portföyde ${free} boş yer var. Aynı gün birden çok sinyal varsa işlem hacmi yüksek olan önce alınır; liste o sırayla dizildi. Yarın stopla çıkan olursa yer açılabilir, olmazsa boş yer sayısı kadar sinyal alınır.` : "Portföy dolu (20/20). Yarın kapanışta stop ya da süre dolumuyla bir pozisyon kapanmazsa bu sinyal atlanır."}</li></ul></div></details>`;
   }
 
   function rowDone(e) {
     const lbl = e.st === "stop" ? "İzleyen stop" : "Süre doldu";
     return `<details class="row"><summary>
-      <div><span class="badge SAT">${lbl}</span><span class="sym">${e.symbol}</span>${tag(e)}${e.ek_date ? '<span class="tag">ek alındı</span>' : ""}
+      <div><span class="badge SAT">${lbl}</span><span class="sym">${e.symbol}</span>${tag(e)}${dn(e)}${e.ek_date ? '<span class="tag">ek alındı</span>' : ""}
         <div class="meta">giriş ${dmy(e.edate)} ${nf(e.entry)} · çıkış ${dmy(e.xdate)} ${nf(e.xpx)} · ${e.days} gün</div></div>
       <div class="px"><span class="${sgn(e.pnl)}">${pct(e.pnl, 1)}</span><div class="meta">%${nf(e.w, 1)} ağırlık</div></div>
     </summary><div class="detail"><ul class="why">
@@ -69,13 +83,14 @@
   }
 
   function rowSkip(e) {
-    const z = e.st === "zaten";
+    const z = e.st === "zaten", k = e.st === "kapı kapalı";
     return `<details class="row"><summary>
-      <div><span class="badge BEKLE">${z ? "Zaten portföyde" : "Atlandı"}</span><span class="sym">${e.symbol}</span>${tag(e)}
+      <div><span class="badge BEKLE">${z ? "Zaten portföyde" : k ? "Kapı kapalı" : "Atlandı"}</span><span class="sym">${e.symbol}</span>${tag(e)}${dn(e)}
         <div class="meta">sinyal ${dmy(e.date)} · kapanış ${nf(e.sig_px)} · hacim ${mn(e.vol_mn)}</div></div>
       <div class="px">—<div class="meta">${dmy(e.edate)}</div></div>
     </summary><div class="detail"><ul class="why"><li>${z
       ? "Bu hisse zaten portföyde olduğu için ikinci kez alınmadı."
+      : k ? `Giriş günü (${dmy(e.edate)}) piyasa genişliği eşiğin altındaydı; kural gereği yeni alım yapılmadı.`
       : `Giriş günü (${dmy(e.edate)}) portföy doluydu ya da nakit kalmamıştı; aynı gün daha yüksek hacimli sinyaller önce alındı. Kural gereği bu sinyal atlandı.`}</li></ul></div></details>`;
   }
 
@@ -90,6 +105,7 @@
       ["Bugün", D.waiting.length + (lastEv === D.last_bar ? today.length : 0)],
       ["Portföy", D.open.length], ["Ek alım", D.open.filter(e => e.ek_date).length + D.closed.filter(e => e.ek_date).length],
       ["Kapanan", D.closed.length], ["Atlanan", D.skipped.length],
+      ["İzlemede", (D.izleme || []).length],
       ["Canlı", D.open.concat(D.closed, D.skipped, D.waiting).filter(e => e.live).length]];
     el("k2chips").innerHTML = F.map(([t, n]) => `<button aria-pressed="${t === K.st}" data-s="${t}">${t} (${n})</button>`).join("");
 
@@ -105,6 +121,14 @@
     else if (K.st === "Ek alım") list = D.open.filter(e => e.ek_date).map(e => rowOpen(e, P)).concat(D.closed.filter(e => e.ek_date).map(rowDone));
     else if (K.st === "Kapanan") list = D.closed.map(rowDone);
     else if (K.st === "Atlanan") list = D.skipped.map(rowSkip);
+    else if (K.st === "İzlemede") {
+      const R = D.karne, o = x => x && x.n ? `${x.n} işlem, ort. ${pct(x.avg, 1)}` : "henüz yok";
+      html = `<div class="warn"><b>Bu liste alım sinyali değil.</b> Kapı kapalıyken gelen, dayanıklılığı 90 ve üstü (⭐) sinyaller. Testlerde geçemedi; 08.12.2026'dan sonraki yeni veriyle izleniyor. "Geçmiş" etiketliler fikri bulduğumuz veriden, kanıt sayılmaz.</div>
+        ${R ? `<div class="card"><b>08.12.2026'dan beri karne</b><ul class="why">
+          <li>Portföye alınan ⭐: ${o(R.yildiz)}</li><li>Portföye alınan diğerleri: ${o(R.diger)}</li>
+          <li>İzlemedeki ⭐ (alınmayan): ${o(R.izleme)}</li></ul></div>` : ""}`;
+      list = (D.izleme || []).map(rowWatch);
+    }
     else list = D.waiting.filter(e => e.live).map(e => rowWait(e, D.free)).concat(
       D.open.filter(e => e.live).map(e => rowOpen(e, P)), D.closed.filter(e => e.live).map(rowDone), D.skipped.filter(e => e.live).map(rowSkip));
 
