@@ -14,6 +14,9 @@ her ayarda SAĞLAM çıkan "işlem hacmi yüksek + piramit" kuralı):
   piramit   : fiyat giriş fiyatının 1,5 katına ilk çıktığı gün kapanıştan bir pay daha (portföy değeri / 20, nakit varsa)
   çıkış     : girişten sonraki en yüksek kapanıştan %25 düşüş (izleyen stop) ya da 252. işlem günü; tüm pozisyon
   maliyet   : alışta %0,4 + satışta %0,4
+  dayanıklılık: SADECE BİLGİ (8 Aralık 2026'da eklendi), alım kuralını ve portföyü DEĞİŞTİRMEZ. Her sinyale sinyal günü
+              dayanıklılık sırası yazılır, 90 ve üstü yıldızlıdır (testlerde geçmedi, yeni veriyle izleniyor).
+              Kapı kapalıyken gelen yıldızlı sinyaller "izleme" listesinde tek tek takip edilir (ek alım yok).
 Portföy, eldeki verideki ilk sinyalden başlatılır (geçmiş simülasyon) ve her gün devam eder; canlı başlangıç
 03.12.2026'dan sonraki işlemler "canlı" işaretlenir. Kayıt tutmaz: her seferinde günlük veriden yeniden hesaplanır.
 """
@@ -23,7 +26,8 @@ import pandas as pd
 import buyuk as BY
 
 PARAM = {"K": 20, "sl": 25.0, "hold": 252, "cooldown": 21, "delay": 1, "pyr": 1.5, "cost": 0.8,
-         "teyit": 0.0, "genislik": 40.0, "live_from": "2026-12-03"}
+         "teyit": 0.0, "genislik": 40.0, "live_from": "2026-12-03",
+         "yildiz": 90, "izle_from": "2026-12-08"}
 
 
 def _bist(close):
@@ -35,6 +39,44 @@ def _bist(close):
     except Exception as exc:
         print("kuyruk2: BIST 100 alınamadı:", exc)
         return None
+
+
+def _dayaniklilik(close):
+    try:
+        import buyuk2 as B2
+        _, dr = B2.dayaniklilik(close, B2.fetch_index(close), 120)
+        return dr.to_numpy(dtype=float) * 100
+    except Exception as exc:
+        print("kuyruk2: dayanıklılık hesaplanamadı:", exc)
+        return None
+
+
+def _izle(rec, C, Cf, t, j, T, P, ds):
+    """Tek sinyali portföyden bağımsız izler: izleyen stop, süre sınırı, maliyet; ek alım yok."""
+    p0 = C[t, j]
+    if not np.isfinite(p0) or p0 <= 0:
+        return None
+    r = dict(rec)
+    half, sl = P["cost"] / 200.0, P["sl"] / 100.0
+    pk, p, st, k = p0, p0, "açık", t
+    for k in range(t + 1, T):
+        p = Cf[k, j]
+        pk = max(pk, p)
+        if p <= pk * (1 - sl) or k - t >= P["hold"]:
+            st = "stop" if k - t < P["hold"] else "süre"
+            break
+    k = k if T > t + 1 else t
+    r.update({"st": st, "entry": round(float(p0), 2), "cur": round(float(p), 2), "days": k - t,
+              "stop_px": round(float(pk) * (1 - sl), 2), "xdate": ds(k) if st != "açık" else None,
+              "pnl": round((float(p / p0) * (1 - half) ** 2 - 1) * 100, 2),
+              "yeni": r["date"] >= P["izle_from"]})
+    return r
+
+
+def _ozet(rows):
+    if not rows:
+        return {"n": 0, "avg": None}
+    return {"n": len(rows), "avg": round(float(np.mean([r["pnl"] for r in rows])), 1)}
 
 
 def _metrik(eq, dates):
@@ -72,13 +114,17 @@ def kuyruk2_block(close: pd.DataFrame, volume: pd.DataFrame, now=None, P: dict =
     kapali = (np.isfinite(gen) & (gen < g_esik)) if g_esik is not None else np.zeros(T, dtype=bool)
     g_son = float(gen[-1]) if np.isfinite(gen[-1]) else None
 
-    by_day, waiting, teyitsiz, kapi_list = {}, [], [], []
+    DR = _dayaniklilik(close)
+    by_day, waiting, teyitsiz, kapi_list, izleme = {}, [], [], [], []
     teyit = P.get("teyit")
     for i, j in sig:
         t = i + P["delay"]
         m = float(med[i, j]) if np.isfinite(med[i, j]) else None
         rec = {"symbol": cols[j], "date": ds(i), "sig_px": round(float(C[i, j]), 2),
                "vol_mn": round(m / 1e6, 1) if m is not None else None, "live": ds(i) >= P["live_from"]}
+        if DR is not None and np.isfinite(DR[i, j]):
+            rec["dn"] = int(DR[i, j] + 1e-9)
+            rec["yildiz"] = bool(DR[i, j] >= P["yildiz"])
         if teyit is not None and np.isfinite(C[i, j]):
             rec["teyit_px"] = round(float(C[i, j]) * (1 + teyit / 100.0), 2)
         if t >= T:
@@ -88,6 +134,8 @@ def kuyruk2_block(close: pd.DataFrame, volume: pd.DataFrame, now=None, P: dict =
             if g_esik is not None and kapali[-1]:
                 rec["not"] = (rec.get("not", "") + f"; KAPI KAPALI (genişlik %{g_son:.0f} < %{g_esik:.0f}): "
                               f"yarın genişlik %{g_esik:.0f} üstüne çıkmazsa alınmaz").lstrip("; ")
+                if rec.get("yildiz"):
+                    rec["not"] += "; yıldızlı: İzlemede listesine düşer"
             waiting.append(rec)
             continue
         if teyit is not None:
@@ -102,6 +150,10 @@ def kuyruk2_block(close: pd.DataFrame, volume: pd.DataFrame, now=None, P: dict =
             rec.update({"st": "kapı kapalı", "edate": ds(t),
                         "genislik": round(float(gen[t]), 1) if np.isfinite(gen[t]) else None})
             kapi_list.append(rec)
+            if rec.get("yildiz"):
+                w = _izle(rec, C, Cf, t, j, T, P, ds)
+                if w:
+                    izleme.append(w)
             continue
         by_day.setdefault(t, []).append((j, m if m is not None else -1.0, rec))
     if not by_day:
@@ -225,7 +277,11 @@ def kuyruk2_block(close: pd.DataFrame, volume: pd.DataFrame, now=None, P: dict =
     free = K - len(pos)
     for w in waiting:
         w["slot"] = free > 0
-    return {"params": P, "last_bar": f"{dates[-1]:%Y-%m-%d}", "dropped_partial": dropped,
+    izleme.sort(key=lambda r: (r["edate"], r["symbol"]), reverse=True)
+    yeni = [r for r in done + opn if r["date"] >= P["izle_from"] and "yildiz" in r]
+    karne = {"yildiz": _ozet([r for r in yeni if r["yildiz"]]), "diger": _ozet([r for r in yeni if not r["yildiz"]]),
+             "izleme": _ozet([r for r in izleme if r["yeni"]])}
+    return {"izleme": izleme[:100], "karne": karne, "params": P, "last_bar": f"{dates[-1]:%Y-%m-%d}", "dropped_partial": dropped,
             "stats": stats, "path": path, "bpath": bp, "yearly": yearly, "free": free,
             "waiting": sorted(waiting, key=lambda r: -(r["vol_mn"] or -1)),
             "open": sorted([r for r in trades if r["st"] == "açık"], key=lambda r: -r["pnl"]),
