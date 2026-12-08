@@ -1,0 +1,54 @@
+name: KAP yeni is topla
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  topla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 130
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - { yil: "2022", bas: "2021-10-01", bit: "2022-12-31" }
+          - { yil: "2023", bas: "2023-01-01", bit: "2023-12-31" }
+          - { yil: "2024", bas: "2024-01-01", bit: "2024-12-31" }
+          - { yil: "2025", bas: "2025-01-01", bit: "2025-12-31" }
+          - { yil: "2026", bas: "2026-01-01", bit: "2026-12-07" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python kap_yeni_is_topla.py --bas ${{ matrix.bas }} --bit ${{ matrix.bit }} --out parca_${{ matrix.yil }}.csv
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: yeni-is-${{ matrix.yil }}
+          path: parca_${{ matrix.yil }}.csv
+  birlestir:
+    needs: topla
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: yeni-is-*
+          path: parcalar
+          merge-multiple: true
+      - run: pip install requests
+      - run: python kap_yeni_is_topla.py --birlestir parcalar --out kap_yeni_is.csv
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add kap_yeni_is.csv
+          git commit -m "KAP yeni is iliskisi kayitlari" || echo "degisiklik yok"
+          git pull --rebase
+          git push
