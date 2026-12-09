@@ -1,0 +1,80 @@
+name: KAP bilanco topla
+on:
+  workflow_dispatch:
+jobs:
+  topla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - yil: "2022"
+            bas: "2022-01-01"
+            bit: "2022-12-31"
+          - yil: "2023"
+            bas: "2023-01-01"
+            bit: "2023-12-31"
+          - yil: "2024"
+            bas: "2024-01-01"
+            bit: "2024-12-31"
+          - yil: "2025"
+            bas: "2025-01-01"
+            bit: "2025-12-31"
+          - yil: "2026"
+            bas: "2026-01-01"
+            bit: "2026-12-09"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - name: Bilanco bildirimlerini topla
+        run: python kap_bilanco_topla.py --bas ${{ matrix.bas }} --bit ${{ matrix.bit }} --out kap_bilanco_${{ matrix.yil }}.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bilanco-${{ matrix.yil }}
+          path: kap_bilanco_${{ matrix.yil }}.csv
+  birlestir:
+    needs: topla
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: bilanco-*
+          merge-multiple: true
+          path: parcalar
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Birlestir
+        run: |
+          python - <<'PY'
+          import csv, glob
+          satirlar, goruldu = [], set()
+          for f in sorted(glob.glob("parcalar/*.csv")):
+              with open(f, encoding="utf-8-sig", newline="") as fh:
+                  for r in csv.DictReader(fh):
+                      if r["no"] in goruldu:
+                          continue
+                      goruldu.add(r["no"])
+                      satirlar.append(r)
+          satirlar.sort(key=lambda r: (r["yayin"][6:10], r["yayin"][3:5], r["yayin"][0:2], r["yayin"][11:]))
+          kol = ["no", "yayin", "kod", "ad", "yil", "donem", "duzeltme", "ozet"]
+          with open("kap_bilanco_olaylar.csv", "w", encoding="utf-8-sig", newline="") as fh:
+              w = csv.DictWriter(fh, fieldnames=kol)
+              w.writeheader()
+              w.writerows(satirlar)
+          print("toplam", len(satirlar))
+          PY
+      - name: Kaydet
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add kap_bilanco_olaylar.csv
+          git diff --cached --quiet || git commit -m "KAP bilanco olaylari"
+          git push
