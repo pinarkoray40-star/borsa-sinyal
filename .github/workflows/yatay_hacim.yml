@@ -1,0 +1,25 @@
+name: Yatay hacim
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Paketleri kur
+        run: pip install pandas numpy yfinance
+      - name: Yatay hacim testini calistir
+        run: python yatay_hacim.py
+      - name: Sinyal listesini kaydet
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: yatay-hacim-rapor
+          path: yatay_hacim_sinyaller.csv
+          if-no-files-found: ignore
