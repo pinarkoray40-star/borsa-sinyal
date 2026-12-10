@@ -1,0 +1,27 @@
+name: KAP iceriden ornek
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  ornek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests pypdf pandas
+      - name: Eski kayit CSV indir (kolonlari gormek icin)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          RUN_ID=$(gh run list --workflow "KAP iceriden topla" --status success --limit 1 --json databaseId --jq '.[0].databaseId' --repo "$GITHUB_REPOSITORY")
+          echo "run: $RUN_ID"
+          gh run download "$RUN_ID" -n kap-icerden-kayit --repo "$GITHUB_REPOSITORY"
+          ls -la
+      - name: Ornekleri goster
+        run: python kap_icerden_ornek.py
