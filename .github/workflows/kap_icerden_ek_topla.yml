@@ -1,0 +1,80 @@
+name: KAP iceriden ek topla
+on:
+  workflow_dispatch:
+jobs:
+  topla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - yil: "2023"
+            bas: "2023-11-01"
+            bit: "2023-12-31"
+          - yil: "2024"
+            bas: "2024-01-01"
+            bit: "2024-12-31"
+          - yil: "2025"
+            bas: "2025-01-01"
+            bit: "2025-12-31"
+          - yil: "2026"
+            bas: "2026-01-01"
+            bit: "2026-12-09"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests pypdf
+      - name: Ek metinlerini topla
+        run: python kap_icerden_ek_topla.py --bas ${{ matrix.bas }} --bit ${{ matrix.bit }} --out kap_ek_${{ matrix.yil }}.csv --sure-dk 170
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iceriden-ek-${{ matrix.yil }}
+          path: kap_ek_${{ matrix.yil }}.csv
+  birlestir:
+    needs: topla
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: iceriden-ek-*
+          merge-multiple: true
+          path: parcalar
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Birlestir
+        run: |
+          python - <<'PY'
+          import csv, glob, sys
+          csv.field_size_limit(10**7)
+          satirlar, goruldu = [], set()
+          for f in sorted(glob.glob("parcalar/*.csv")):
+              with open(f, encoding="utf-8-sig", newline="") as fh:
+                  for r in csv.DictReader(fh):
+                      if r["no"] in goruldu:
+                          continue
+                      goruldu.add(r["no"])
+                      satirlar.append(r)
+          satirlar.sort(key=lambda r: (r["yayin"][6:10], r["yayin"][3:5], r["yayin"][0:2], r["yayin"][11:]))
+          kol = ["no", "yayin", "ilgili", "bildiren", "bofa", "ek_sayi", "ek_uzun", "metin"]
+          with open("kap_icerden_ek.csv", "w", encoding="utf-8-sig", newline="") as fh:
+              w = csv.DictWriter(fh, fieldnames=kol)
+              w.writeheader()
+              w.writerows(satirlar)
+          print("toplam", len(satirlar))
+          PY
+      - name: Kaydet
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add kap_icerden_ek.csv
+          git diff --cached --quiet || git commit -m "KAP iceriden ek metinleri"
+          git push
