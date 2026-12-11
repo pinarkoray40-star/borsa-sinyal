@@ -79,6 +79,8 @@ def main():
     ap.add_argument("--bit", default="2024-12-31")
     ap.add_argument("--out", default="kap_ek.csv")
     ap.add_argument("--sure-dk", type=int, default=150)
+    ap.add_argument("--sadece-liste", action="store_true",
+                    help="sayfa/ek indirme yok; sadece no -> relatedStocks eslemesi (hizli)")
     args = ap.parse_args()
 
     s = requests.Session()
@@ -118,12 +120,21 @@ def main():
                 if str(r.get("stockCodes") or "").strip():
                     continue
                 idx = r.get("disclosureIndex")
+                kodlar = re.findall(r"[A-Z][A-Z0-9]{2,5}", str(r.get("relatedStocks") or ""))
+                if args.sadece_liste:
+                    w.writerow({"no": idx, "yayin": r.get("publishDate", ""), "ilgili": ",".join(kodlar),
+                                "bildiren": "", "bofa": 0, "ek_sayi": 0, "ek_uzun": 0, "metin": ""})
+                    toplam += 1
+                    aylar[iso[:7]] += 1
+                    continue
                 time.sleep(durum["bekle"])
                 resp = get(s, f"https://www.kap.org.tr/tr/Bildirim/{idx}", durum)
                 if resp is None:
                     hata_kayit += 1
                     continue
                 ilgili, bildiren, ekler = sayfa_ayrisir(resp.text)
+                if kodlar:
+                    ilgili = kodlar
                 kayit = {"no": idx, "yayin": r.get("publishDate", ""), "ilgili": ",".join(ilgili),
                          "bildiren": bildiren, "bofa": 0, "ek_sayi": len(ekler), "ek_uzun": 0, "metin": ""}
                 toplam += 1
