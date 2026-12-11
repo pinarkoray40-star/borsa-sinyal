@@ -1,0 +1,128 @@
+name: KAP ilgili esle
+on:
+  workflow_dispatch:
+jobs:
+  liste:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - ad: "2023"
+            bas: "2023-11-01"
+            bit: "2023-12-31"
+          - ad: "2024"
+            bas: "2024-01-01"
+            bit: "2024-12-31"
+          - ad: "2025"
+            bas: "2025-01-01"
+            bit: "2025-12-31"
+          - ad: "2026"
+            bas: "2026-01-01"
+            bit: "2026-12-10"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests pypdf
+      - name: Liste esleme
+        run: python kap_icerden_ek_topla.py --sadece-liste --bas ${{ matrix.bas }} --bit ${{ matrix.bit }} --out liste_${{ matrix.ad }}.csv --sure-dk 80
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: esle-liste-${{ matrix.ad }}
+          path: liste_${{ matrix.ad }}.csv
+  bosluk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - ad: "2025-oc-sub"
+            bas: "2025-01-01"
+            bit: "2025-02-28"
+          - ad: "2026-oc-mar"
+            bas: "2026-01-01"
+            bit: "2026-03-15"
+          - ad: "2026-mar-may"
+            bas: "2026-03-16"
+            bit: "2026-05-31"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests pypdf
+      - name: Eksik donemi tam topla
+        run: python kap_icerden_ek_topla.py --bas ${{ matrix.bas }} --bit ${{ matrix.bit }} --out tam_${{ matrix.ad }}.csv --sure-dk 170
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: esle-tam-${{ matrix.ad }}
+          path: tam_${{ matrix.ad }}.csv
+  birlestir:
+    needs: [liste, bosluk]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: esle-liste-*
+          merge-multiple: true
+          path: liste
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: esle-tam-*
+          merge-multiple: true
+          path: tam
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Birlestir
+        run: |
+          python - <<'PY'
+          import csv, glob
+          csv.field_size_limit(10**7)
+          kol = ["no", "yayin", "ilgili", "bildiren", "bofa", "ek_sayi", "ek_uzun", "metin"]
+          def oku(f):
+              with open(f, encoding="utf-8-sig", newline="") as fh:
+                  return list(csv.DictReader(fh))
+          harita = {}
+          for f in glob.glob("liste/*.csv"):
+              for r in oku(f):
+                  if r["ilgili"]:
+                      harita[r["no"]] = r["ilgili"]
+          rows, gor = [], set()
+          for f in ["kap_icerden_ek.csv"] + sorted(glob.glob("tam/*.csv")):
+              try:
+                  veri = oku(f)
+              except FileNotFoundError:
+                  continue
+              for r in veri:
+                  if r["no"] in gor:
+                      continue
+                  gor.add(r["no"])
+                  if not r["ilgili"] and r["no"] in harita:
+                      r["ilgili"] = harita[r["no"]]
+                  rows.append(r)
+          rows.sort(key=lambda r: (r["yayin"][6:10], r["yayin"][3:5], r["yayin"][0:2], r["yayin"][11:]))
+          dolu = sum(1 for r in rows if r["ilgili"])
+          print("toplam", len(rows), "ilgili dolu", dolu, "harita", len(harita))
+          with open("kap_icerden_ek.csv", "w", encoding="utf-8-sig", newline="") as fh:
+              w = csv.DictWriter(fh, fieldnames=kol)
+              w.writeheader()
+              w.writerows(rows)
+          PY
+      - name: Kaydet
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add kap_icerden_ek.csv
+          git diff --cached --quiet || git commit -m "KAP iceriden ek: hisse kodlari ve eksik donemler"
+          git push
