@@ -1,0 +1,33 @@
+name: KAP iceriden ek test
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install yfinance pandas numpy requests
+      - name: Bilanco verisini indir (fiyat yardimcisi icin, yoksa gec)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          RUN_ID=$(gh run list --workflow "Bilanco topla" --status success --limit 1 --json databaseId --jq '.[0].databaseId' --repo "$GITHUB_REPOSITORY")
+          gh run download "$RUN_ID" -n bilanco-veri --repo "$GITHUB_REPOSITORY"
+          ls -la
+      - name: Iceriden alim olay testini calistir
+        run: python kap_icerden_ek_test.py kap_icerden_ek.csv
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iceriden-ek-olay
+          path: |
+            kap_icerden_ek_olay.csv
+            kap_icerden_ek_sonuc.csv
