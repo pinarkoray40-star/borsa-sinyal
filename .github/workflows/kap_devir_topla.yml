@@ -1,0 +1,73 @@
+name: KAP devir topla
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  topla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 130
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - yil: "2022"
+            bit: "2022-12-31"
+          - yil: "2023"
+            bit: "2023-12-31"
+          - yil: "2024"
+            bit: "2024-12-31"
+          - yil: "2025"
+            bit: "2025-12-31"
+          - yil: "2026"
+            bit: "2026-12-14"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - shell: bash
+        run: python kap_devir_topla.py --bas ${{ matrix.yil }}-01-01 --bit ${{ matrix.bit }} --out kap_devir_${{ matrix.yil }}.csv --sure-dk 110 | tee rapor_${{ matrix.yil }}.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kap-devir-${{ matrix.yil }}
+          path: |
+            kap_devir_${{ matrix.yil }}.csv
+            rapor_${{ matrix.yil }}.txt
+  birlestir:
+    needs: topla
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: kap-devir-*
+          path: parcalar
+          merge-multiple: true
+      - shell: bash
+        run: |
+          python3 - <<'PY'
+          import csv, glob
+          satirlar, goruldu = [], set()
+          for f in sorted(glob.glob("parcalar/kap_devir_*.csv")):
+              with open(f, encoding="utf-8-sig", newline="") as fh:
+                  for r in csv.DictReader(fh):
+                      if r["no"] in goruldu:
+                          continue
+                      goruldu.add(r["no"])
+                      satirlar.append(r)
+          alanlar = ["no", "yayin", "kod", "ilgili", "ad", "ozet", "konu", "sinif", "durum", "anahtar"]
+          with open("kap_devir_olaylar.csv", "w", encoding="utf-8-sig", newline="") as fh:
+              w = csv.DictWriter(fh, fieldnames=alanlar)
+              w.writeheader()
+              w.writerows(satirlar)
+          print("toplam satir:", len(satirlar))
+          PY
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add kap_devir_olaylar.csv
+          git commit -m "KAP devir olaylari" || echo "degisiklik yok"
+          git push
