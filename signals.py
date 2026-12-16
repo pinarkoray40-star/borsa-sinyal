@@ -796,6 +796,17 @@ def main():
     except Exception as exc:
         print(f"kuyruk2 hatası (diğer sekmeler etkilenmedi): {exc}")
         payload["kuyruk2"] = None
+    try:  # Kuyruk 3 (Kuyruk 2'nin kapısız hali: piyasa genişliği kapısı yok)
+        import kuyruk3
+        payload["kuyruk3"] = kuyruk3.kuyruk3_block(close, volume)
+        k3 = payload["kuyruk3"]
+        if k3:
+            print("kuyruk3:", k3["stats"]["n_open"], "açık,", k3["stats"]["n_done"], "kapanan,", len(k3["waiting"]), "giriş yarın")
+        else:
+            print("kuyruk3: sinyal yok")
+    except Exception as exc:
+        print(f"kuyruk3 hatası (diğer sekmeler etkilenmedi): {exc}")
+        payload["kuyruk3"] = None
     try:  # Temettü (KAP ilk nakit kâr payı duyurusu, ex-1 çıkış)
         import kap_temettu
         payload["temettu"] = kap_temettu.temettu_block(close, volume)
