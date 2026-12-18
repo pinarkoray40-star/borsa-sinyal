@@ -1,11 +1,11 @@
-// kuyruk3.js - "Kuyruk 3" sekmesi (Kuyruk 2'nin kapısız hali, 20 pozisyonlu portföy). index.html'deki data, nf, pct, sgn ve tab'ı kullanır.
+// kuyruk3.js - "Kuyruk 3" sekmesi (Kuyruk 2'nin kapısız hali + güç 60g filtresi, 20 pozisyonlu portföy). index.html'deki data, nf, pct, sgn ve tab'ı kullanır.
 (function () {
   const sec = document.getElementById("p-kuyruk3");
   if (!sec) return;
   sec.innerHTML = `
-    <div class="good"><b>Kuyruk 3</b>: <b>Kuyruk 2'nin kapısız hali</b>. Sinyal, giriş (sinyalden <b>ertesi günün kapanışı</b>; ertesi gün kapanış sinyal kapanışının altındaysa alınmaz), pozisyon büyüklüğü (portföy değerinin <b>1/20'si</b>), öncelik (20 günlük medyan işlem hacmi yüksek olan önce), <b>piramit</b> (1,5 katta bir pay daha) ve çıkış (en yüksek kapanıştan <b>%25 düşüş</b> ya da <b>252. işlem günü</b>) Kuyruk 2 ile aynıdır. <b>Tek fark:</b> Kuyruk 2, piyasa genişliği (50 günlük ortalamasının üstündeki hisse oranı) %40'ın altındayken yeni alım yapmaz; Kuyruk 3 <b>her zaman</b> alır. 20 yer doluysa yeni sinyal atlanır.</div>
-    <div class="good"><b>Test (5 yıl, %0,8 maliyet, 20 pozisyon):</b> Kuyruk 3 yıllık yaklaşık <b>+%152</b>, maks düşüş yaklaşık <b>−%28</b>, en kötü yıl +%82. Kuyruk 2'de yıllık +%152, maks düşüş −%23, en kötü yıl +%69. Son ~2,7 yılda (25.03.2024'ten beri) fark büyüdü: yıllık +%111 ve +%114, maks düşüş −%28 ve −%17. BIST 100 yaklaşık +%44.</div>
-    <div class="warn"><b>Önce bunu bil.</b> Kapı olmadığı için zayıf piyasada da alır. Testte giriş günü genişlik %40'ın altındayken sinyallerin 1,5 kata ulaşma oranı %33-39'du (üstünde %47-49) ve bu işlemlerin medyanı negatifti; kapı bu dönemlerde nakitte beklemeyi seçiyor, Kuyruk 3 beklemiyor. Bu da bir <b>kuyruk</b> stratejisi: işlemlerin yaklaşık yarısı zararla kapanır, kazancı birkaç dev işlem getirir. Aşağıdaki portföy, sitedeki son ~3 yıllık veriden <b>geriye dönük hesaplanır</b> ve her gün baştan kurulur; yani geçmiş kısmı bir simülasyondur. Test TL nominal, güncel hisse listesiyle ve kapanış fiyatıyla yapıldı; tavan/taban yüzünden alıp satamama riski var. Asıl kanıt <b>"canlı"</b> işlemler (16.12.2026 sonrası); Kuyruk 2 ile yan yana izlenir. Yatırım tavsiyesi değildir.</div>
+    <div class="good"><b>Kuyruk 3</b>: <b>Kuyruk 2'nin kapısız hali + güç filtresi</b>. Sinyal, giriş (sinyalden <b>ertesi günün kapanışı</b>; ertesi gün kapanış sinyal kapanışının altındaysa alınmaz), pozisyon büyüklüğü (portföy değerinin <b>1/20'si</b>), öncelik (20 günlük medyan işlem hacmi yüksek olan önce), <b>piramit</b> (1,5 katta bir pay daha) ve çıkış (en yüksek kapanıştan <b>%25 düşüş</b> ya da <b>252. işlem günü</b>) Kuyruk 2 ile aynıdır. <b>İki fark:</b> (1) Kuyruk 2, piyasa genişliği (50 günlük ortalamasının üstündeki hisse oranı) %40'ın altındayken yeni alım yapmaz; Kuyruk 3 <b>her zaman</b> alır. (2) Sinyal gününde 60 günlük gücü, tüm hisselerin <b>en az %70'ini geçmeyen</b> sinyaller alınmaz (sinyallerin yaklaşık %12'si elenir). 20 yer doluysa yeni sinyal atlanır.</div>
+    <div class="good"><b>Test (5 yıl, %0,8 maliyet, 20 pozisyon, kapısız):</b> güç filtresiyle yıllık yaklaşık <b>+%167</b>, maks düşüş <b>−%26</b>, en kötü yıl +%105; filtresiz kapısızda +%152, −%28, +%82. Son ~2,7 yılda (25.03.2024'ten beri): +%122 ve +%110, maks düşüş −%27 ve −%28. Yıl yıl 5 yılın 4'ünde filtreli sürüm daha iyi (2026'da −2 puan). Kuyruk 2 (kapılı, filtresiz): yıllık +%152, maks düşüş −%23. BIST 100 yaklaşık +%44.</div>
+    <div class="warn"><b>Önce bunu bil.</b> Güç filtresi aynı veride bulundu, bu yüzden geçmiş sonucu iyimser olabilir. Aynı sayıda sinyali rastgele eleyen kontrolü iki ayarda 20/20 geçti, diğerlerinde 13-16/20; yani fark tesadüfi olabilir, kanıt değil. Kapı olmadığı için zayıf piyasada da alır: testte giriş günü genişlik %40'ın altındayken sinyallerin 1,5 kata ulaşma oranı %33-39'du (üstünde %47-49). Bu da bir <b>kuyruk</b> stratejisi: işlemlerin yaklaşık yarısı zararla kapanır, kazancı birkaç dev işlem getirir. Aşağıdaki portföy, sitedeki son ~3 yıllık veriden <b>geriye dönük hesaplanır</b> ve her gün baştan kurulur; geçmiş kısmı bir simülasyondur. Test TL nominal, güncel hisse listesiyle ve kapanış fiyatıyla yapıldı; tavan/taban yüzünden alıp satamama riski var. Asıl kanıt <b>"canlı"</b> işlemler (17.12.2026 sonrası, kural bu tarihte değişti); Kuyruk 2 ile yan yana izlenir. Yatırım tavsiyesi değildir.</div>
     <div id="k3stats"></div>
     <div class="chips" id="k3chips"></div>
     <div id="k3list"></div>
@@ -52,7 +52,7 @@
         <div class="meta">sinyal ${dmy(e.date)} · kapanış ${nf(e.sig_px)} · hacim ${mn(e.vol_mn)}</div></div>
       <div class="px">—<div class="meta">${free} boş yer</div></div>
     </summary><div class="detail"><ul class="why">
-      <li>Sinyal son kapanmış günde çıktı. Kurala göre giriş bir sonraki işlem gününün <b>kapanışında</b>, portföyün 1/20'si kadar.</li>
+      <li>Sinyal son kapanmış günde çıktı ve güç filtresini geçti. Kurala göre giriş bir sonraki işlem gününün <b>kapanışında</b>, portföyün 1/20'si kadar.</li>
       ${e.not ? `<li><b>${e.not}</b></li>` : ""}
       <li>${e.slot ? `Şu an portföyde ${free} boş yer var. Aynı gün birden çok sinyal varsa işlem hacmi yüksek olan önce alınır; liste o sırayla dizildi. Yarın stopla çıkan olursa yer açılabilir, olmazsa boş yer sayısı kadar sinyal alınır.` : "Portföy dolu (20/20). Yarın kapanışta stop ya da süre dolumuyla bir pozisyon kapanmazsa bu sinyal atlanır."}</li></ul></div></details>`;
   }
@@ -84,7 +84,7 @@
     if (!data) return;
     const D = data.kuyruk3;
     if (!D) { el("k3msg").style.display = "block"; el("k3msg").textContent = "Kuyruk 3 verisi şu an yok. Birkaç dakika sonra tekrar dene."; return; }
-    const P = D.params, S = D.stats, B = S.bist;
+    const P = D.params, S = D.stats, B = S.bist, G = D.guc;
     const lastEv = D.events.length ? D.events[0].date : null;
     const today = D.events.filter(e => e.date === lastEv);
     const F = [
@@ -94,14 +94,16 @@
       ["Canlı", D.open.concat(D.closed, D.skipped, D.waiting).filter(e => e.live).length]];
     el("k3chips").innerHTML = F.map(([t, n]) => `<button aria-pressed="${t === K.st}" data-s="${t}">${t} (${n})</button>`).join("");
 
-    let html = "", list = [];
+    const guc = G && G.uyari ? `<div class="warn"><b>Uyarı:</b> ${G.uyari}</div>` : "";
+    let html = guc, list = [];
     if (K.st === "Bugün") {
       const evs = lastEv === D.last_bar ? today : [];
-      html = `<div class="card"><b>${dmy(D.last_bar)} kapanışında yapılacaklar</b><ul class="why">
+      html += `<div class="card"><b>${dmy(D.last_bar)} kapanışında yapılacaklar</b><ul class="why">
         ${evs.length ? evs.map(v => `<li><b>${v.type}</b> ${v.symbol}${v.pnl != null ? ` (<span class="${sgn(v.pnl)}">${pct(v.pnl, 1)}</span>)` : ""}</li>`).join("")
           : "<li>Bu kapanışta portföyde alım, satım ya da ek alım yok.</li>"}
         <li>Yarın kapanış için: ${D.waiting.length ? D.waiting.length + " yeni sinyal, portföyde " + D.free + " boş yer." : "yeni sinyal yok."}</li>
-        ${S.genislik != null ? `<li>Bilgi: piyasa genişliği bugün %${nf(S.genislik, 0)}. Kuyruk 2'nin kapısı %40'ın altında kapalı olur; Kuyruk 3'te kapı yok.</li>` : ""}</ul></div>`;
+        ${S.genislik != null ? `<li>Bilgi: piyasa genişliği bugün %${nf(S.genislik, 0)}. Kuyruk 2'nin kapısı %40'ın altında kapalı olur; Kuyruk 3'te kapı yok.</li>` : ""}
+        ${G && G.min != null && !G.uyari ? `<li>Güç filtresi: sinyal gününde 60 günlük gücü hisselerin %${nf(G.min * 100, 0)}'ini geçmeyen ${G.elenen} sinyal (tüm geçmişte) alınmadı.</li>` : ""}</ul></div>`;
       list = D.waiting.map(e => rowWait(e, D.free));
     } else if (K.st === "Portföy") list = D.open.map(e => rowOpen(e, P));
     else if (K.st === "Ek alım") list = D.open.filter(e => e.ek_date).map(e => rowOpen(e, P)).concat(D.closed.filter(e => e.ek_date).map(rowDone));
