@@ -2,7 +2,12 @@ name: Sinyalleri güncelle ve siteyi yayınla
 
 on:
   schedule:
-    - cron: "*/15 7-15 * * 1-5"
+    # Gün içi: 10:07-17:37 TR (her 30 dk)
+    - cron: "7,37 7-14 * * 1-5"
+    # Kapanıştan sonra: 18:33, 18:48 TR
+    - cron: "33,48 15 * * 1-5"
+    # Kapanış sonrası ek denemeler: 19:03-20:48 TR (her 15 dk)
+    - cron: "3,18,33,48 16-17 * * 1-5"
   push:
     branches: [main]
   workflow_run:
