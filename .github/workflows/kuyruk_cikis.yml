@@ -1,0 +1,26 @@
+name: Kuyruk cikis
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Kuyruk cikis testi
+        run: python kuyruk_cikis.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kuyruk-cikis-rapor
+          path: kuyruk_cikis_rapor.txt
