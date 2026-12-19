@@ -1,0 +1,24 @@
+name: Kuyruk sektor
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Bagimliliklari kur
+        run: pip install pandas numpy yfinance scipy requests lxml
+      - name: Kuyruk sektor testi
+        run: python kuyruk_sektor.py
+      - name: Raporu yukle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kuyruk-sektor-rapor
+          path: kuyruk_sektor_rapor.txt
