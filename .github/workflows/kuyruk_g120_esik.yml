@@ -1,0 +1,31 @@
+name: Kuyruk g120 esik
+
+on:
+  workflow_dispatch:
+
+jobs:
+  rapor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Paketler
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; else pip install numpy pandas yfinance; fi
+
+      - name: G120 esik testi
+        run: python kuyruk_g120_esik.py
+
+      - name: Raporu sakla
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kuyruk-g120-esik-rapor
+          path: kuyruk_g120_esik_rapor.txt
+          if-no-files-found: ignore
