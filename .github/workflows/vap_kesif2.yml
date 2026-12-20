@@ -6,7 +6,7 @@ on:
 jobs:
   kesif:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -15,4 +15,4 @@ jobs:
       - name: Paketleri kur
         run: pip install requests
       - name: VAP kesif2 calistir
-        run: python vap_kesif2.py
+        run: python -u vap_kesif2.py
