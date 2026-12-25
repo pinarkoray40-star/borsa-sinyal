@@ -15,6 +15,14 @@
   const K = { st: "Bugün", shown: 30, last: null };
   const dmy = s => s ? s.split("-").reverse().join(".") : "";
   const el = id => document.getElementById(id);
+  // Sinyalden sonraki ilk işlem günü (hafta sonu ve sabit resmi tatiller atlanır; dini bayramlar hesaba katılmaz).
+  const TATIL = ["01-01", "04-23", "05-01", "05-19", "07-15", "08-30", "10-29"];
+  const ertesi = s => {
+    const d = new Date(s + "T12:00:00Z");
+    do d.setUTCDate(d.getUTCDate() + 1);
+    while (d.getUTCDay() === 0 || d.getUTCDay() === 6 || TATIL.includes(d.toISOString().slice(5, 10)));
+    return dmy(d.toISOString().slice(0, 10));
+  };
   const mn = v => v == null ? "—" : nf(v, 1) + " mn TL";
   const tag = e => e.live ? '<span class="tag">canlı</span>' : "";
 
@@ -48,13 +56,13 @@
 
   function rowWait(e, free) {
     return `<details class="row"><summary>
-      <div><span class="badge ${e.slot ? "AL" : "BEKLE"}">${e.slot ? "Giriş yarın" : "Yer yok"}</span><span class="sym">${e.symbol}</span>${tag(e)}
+      <div><span class="badge ${e.slot ? "AL" : "BEKLE"}">${e.slot ? "Giriş " + ertesi(e.date) : "Yer yok"}</span><span class="sym">${e.symbol}</span>${tag(e)}
         <div class="meta">sinyal ${dmy(e.date)} · kapanış ${nf(e.sig_px)} · hacim ${mn(e.vol_mn)}</div></div>
       <div class="px">—<div class="meta">${free} boş yer</div></div>
     </summary><div class="detail"><ul class="why">
-      <li>Sinyal son kapanmış günde çıktı ve güç filtresini geçti. Kurala göre giriş bir sonraki işlem gününün <b>kapanışında</b>, portföyün 1/20'si kadar.</li>
-      ${e.not ? `<li><b>${e.not}</b></li>` : ""}
-      <li>${e.slot ? `Şu an portföyde ${free} boş yer var. Aynı gün birden çok sinyal varsa işlem hacmi yüksek olan önce alınır; liste o sırayla dizildi. Yarın stopla çıkan olursa yer açılabilir, olmazsa boş yer sayısı kadar sinyal alınır.` : "Portföy dolu (20/20). Yarın kapanışta stop ya da süre dolumuyla bir pozisyon kapanmazsa bu sinyal atlanır."}</li></ul></div></details>`;
+      <li>Sinyal son kapanmış günde çıktı ve güç filtresini geçti. Kurala göre giriş <b>${ertesi(e.date)} kapanışında</b>, portföyün 1/20'si kadar.</li>
+      ${e.not ? `<li><b>${e.not.replace(/yarın/gi, ertesi(e.date))}</b></li>` : ""}
+      <li>${e.slot ? `Şu an portföyde ${free} boş yer var. Aynı gün birden çok sinyal varsa işlem hacmi yüksek olan önce alınır; liste o sırayla dizildi. ${ertesi(e.date)} günü stopla çıkan olursa yer açılabilir, olmazsa boş yer sayısı kadar sinyal alınır.` : "Portföy dolu (20/20). " + ertesi(e.date) + " kapanışında stop ya da süre dolumuyla bir pozisyon kapanmazsa bu sinyal atlanır."}</li></ul></div></details>`;
   }
 
   function rowDone(e) {
@@ -101,8 +109,8 @@
       html += `<div class="card"><b>${dmy(D.last_bar)} kapanışında yapılacaklar</b><ul class="why">
         ${evs.length ? evs.map(v => `<li><b>${v.type}</b> ${v.symbol}${v.pnl != null ? ` (<span class="${sgn(v.pnl)}">${pct(v.pnl, 1)}</span>)` : ""}</li>`).join("")
           : "<li>Bu kapanışta portföyde alım, satım ya da ek alım yok.</li>"}
-        <li>Yarın kapanış için: ${D.waiting.length ? D.waiting.length + " yeni sinyal, portföyde " + D.free + " boş yer." : "yeni sinyal yok."}</li>
-        ${S.genislik != null ? `<li>Bilgi: piyasa genişliği bugün %${nf(S.genislik, 0)}. Kuyruk 2'nin kapısı %40'ın altında kapalı olur; Kuyruk 3'te kapı yok.</li>` : ""}
+        <li>${ertesi(D.last_bar)} kapanışı için: ${D.waiting.length ? D.waiting.length + " yeni sinyal, portföyde " + D.free + " boş yer." : "yeni sinyal yok."}</li>
+        ${S.genislik != null ? `<li>Bilgi: piyasa genişliği ${dmy(D.last_bar)} kapanışında %${nf(S.genislik, 0)}. Kuyruk 2'nin kapısı %40'ın altında kapalı olur; Kuyruk 3'te kapı yok.</li>` : ""}
         ${G && G.min != null && !G.uyari ? `<li>Güç filtresi: sinyal gününde 60 günlük gücü hisselerin %${nf(G.min * 100, 0)}'ini geçmeyen ${G.elenen} sinyal (tüm geçmişte) alınmadı.</li>` : ""}</ul></div>`;
       list = D.waiting.map(e => rowWait(e, D.free));
     } else if (K.st === "Portföy") list = D.open.map(e => rowOpen(e, P));
