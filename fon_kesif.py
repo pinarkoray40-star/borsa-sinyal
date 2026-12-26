@@ -83,6 +83,12 @@ def satir_analiz(metin, semboller):
     return bulunan, ornek
 
 
+def pdf_ayikla(icerik):
+    """KAP eki Java serilestirmis byte dizisi olarak verebiliyor: icindeki PDF'i ayir."""
+    bas = icerik.find(b"%PDF", 0, 2048)
+    return icerik[bas:] if bas >= 0 else None
+
+
 def pdf_metin(icerik):
     with pdfplumber.open(io.BytesIO(icerik)) as pdf:
         return "\n".join((sayfa.extract_text() or "") for sayfa in pdf.pages[:25])
@@ -132,12 +138,13 @@ def main():
         kodlar, ornek, durum = set(), [], "ek yok"
         for u in linkler[:2]:
             e = istek(s, "GET", kp.BASE + u)
-            if e is None or e.content[:4] != b"%PDF":
+            pdf = pdf_ayikla(e.content) if e is not None else None
+            if pdf is None:
                 durum = "PDF degil"
                 print("  PDF degil:", None if e is None else e.content[:20])
                 continue
             try:
-                metin = pdf_metin(e.content)
+                metin = pdf_metin(pdf)
             except Exception as hata:  # noqa: BLE001
                 durum = "PDF acilmadi"
                 print("  PDF acilmadi", type(hata).__name__)
@@ -149,6 +156,9 @@ def main():
         print(f"  {durum}, hisse {len(kodlar)}: {' '.join(sorted(kodlar)[:12])}")
         for x in ornek:
             print("   |", x)
+        if not kodlar and durum.startswith("metin"):
+            for x in metin.splitlines()[:25]:
+                print("   ?", x[:120])
         sonuc.append((baslik, len(kodlar), durum))
 
     print("\n===== OZET =====")
