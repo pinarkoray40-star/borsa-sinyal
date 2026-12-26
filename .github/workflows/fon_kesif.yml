@@ -1,6 +1,8 @@
 name: Fon kesif
 on:
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   kesif:
     runs-on: ubuntu-latest
@@ -13,3 +15,14 @@ jobs:
       - run: pip install requests pdfplumber
       - name: Fon raporu kesfini calistir
         run: python fon_kesif.py
+      - name: Ornek dosyalari kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add fon_ornek
+          git commit -m "Fon kesif ornekleri" || exit 0
+          for i in 1 2 3 4 5; do
+            git pull --rebase && git push && exit 0
+            sleep 10
+          done
+          exit 1
