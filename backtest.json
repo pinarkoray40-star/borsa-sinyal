@@ -1,46 +1,46 @@
 {
   "Sinyal (RSI+MACD+SMA)": {
-    "toplam_getiri_%": -32.5,
-    "yillik_%": -3.2,
+    "toplam_getiri_%": -39.1,
+    "yillik_%": -4.0,
     "max_dusus_%": -85.5,
     "40g_medyan_%": 0.1,
     "40g_hedefi_tutan_%": 5.5,
-    "40g_-10_alti_%": 17.0,
-    "40g_en_kotu_%": -48.0,
+    "40g_-10_alti_%": 17.2,
+    "40g_en_kotu_%": -48.1,
     "40g_en_iyi_%": 48.4
   },
   "Momentum": {
-    "toplam_getiri_%": -79.9,
-    "yillik_%": -12.4,
+    "toplam_getiri_%": -79.2,
+    "yillik_%": -12.1,
     "max_dusus_%": -93.6,
     "40g_medyan_%": 0.0,
-    "40g_hedefi_tutan_%": 17.0,
-    "40g_-10_alti_%": 26.6,
+    "40g_hedefi_tutan_%": 16.9,
+    "40g_-10_alti_%": 26.5,
     "40g_en_kotu_%": -88.6,
     "40g_en_iyi_%": 88.5
   },
   "Momentum + trend filtresi": {
-    "toplam_getiri_%": 211.0,
-    "yillik_%": 9.8,
-    "max_dusus_%": -85.7,
+    "toplam_getiri_%": 222.3,
+    "yillik_%": 10.1,
+    "max_dusus_%": -86.1,
     "40g_medyan_%": 0.0,
-    "40g_hedefi_tutan_%": 17.5,
-    "40g_-10_alti_%": 25.8,
+    "40g_hedefi_tutan_%": 17.4,
+    "40g_-10_alti_%": 25.7,
     "40g_en_kotu_%": -63.4,
     "40g_en_iyi_%": 144.3
   },
   "Tüm hisseler eşit ağırlık (kıyas)": {
-    "toplam_getiri_%": 9129.5,
-    "yillik_%": 45.4,
-    "max_dusus_%": -50.2,
+    "toplam_getiri_%": 8993.6,
+    "yillik_%": 45.1,
+    "max_dusus_%": -52.4,
     "40g_medyan_%": 3.4,
     "40g_hedefi_tutan_%": 11.2,
-    "40g_-10_alti_%": 5.0,
+    "40g_-10_alti_%": 5.1,
     "40g_en_kotu_%": -39.3,
-    "40g_en_iyi_%": 66.1
+    "40g_en_iyi_%": 65.6
   },
   "BIST 100 endeksi (kıyas)": {
-    "toplam_getiri_%": 1188.3,
+    "toplam_getiri_%": 1195.8,
     "yillik_%": 23.5,
     "max_dusus_%": -31.8,
     "40g_medyan_%": 1.7,
@@ -50,7 +50,7 @@
     "40g_en_iyi_%": 41.7
   },
   "Dolar/TL (kıyas)": {
-    "toplam_getiri_%": 2105.2,
+    "toplam_getiri_%": 2114.2,
     "yillik_%": 29.1,
     "max_dusus_%": -34.9,
     "40g_medyan_%": 2.1,
