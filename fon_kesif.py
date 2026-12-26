@@ -2,10 +2,12 @@
 1) Kasim 2026 raporlarinin yayinlandigi gunleri tarar (iki liste adresini de dener).
 2) Farkli portfoy sirketlerinden hisse fonu raporu secer.
 3) PDF'i indirir, hisse kodu ve ISIN satirlarini sayar, ornek satir basar.
+Ornek PDF ve metinleri fon_ornek/ klasorune kaydeder.
 kap_probe2.py ve bist_symbols.txt ayni klasorde olmali. Yatirim tavsiyesi degildir."""
 import functools
 import io
 import logging
+import os
 import re
 import time
 from collections import Counter
@@ -20,6 +22,7 @@ logging.getLogger("pdfminer").setLevel(logging.ERROR)
 
 GUNLER = ["2026-12-03", "2026-12-04", "2026-12-07", "2026-12-08", "2026-12-09"]
 HEDEF = 12
+ORNEK = "fon_ornek"
 ADRESLER = {
     "uye": kp.BASE + "/tr/api/disclosure/members/byCriteria",
     "fon": kp.BASE + "/tr/api/disclosure/funds/byCriteria",
@@ -94,7 +97,13 @@ def pdf_metin(icerik):
         return "\n".join((sayfa.extract_text() or "") for sayfa in pdf.pages[:25])
 
 
+def kaydet(ad, veri):
+    with open(os.path.join(ORNEK, ad), "wb") as f:
+        f.write(veri)
+
+
 def main():
+    os.makedirs(ORNEK, exist_ok=True)
     semboller = sembol_oku()
     print("sembol sayisi:", len(semboller))
     s = requests.Session()
@@ -149,6 +158,8 @@ def main():
                 durum = "PDF acilmadi"
                 print("  PDF acilmadi", type(hata).__name__)
                 continue
+            kaydet(f"{idx}.pdf", pdf)
+            kaydet(f"{idx}.txt", metin.encode("utf-8"))
             kodlar, ornek = satir_analiz(metin, semboller)
             durum = f"metin {len(metin)} karakter"
             if kodlar:
@@ -156,17 +167,15 @@ def main():
         print(f"  {durum}, hisse {len(kodlar)}: {' '.join(sorted(kodlar)[:12])}")
         for x in ornek:
             print("   |", x)
-        if not kodlar and durum.startswith("metin"):
-            for x in metin.splitlines()[:25]:
-                print("   ?", x[:120])
-        sonuc.append((baslik, len(kodlar), durum))
+        sonuc.append((baslik, len(kodlar), durum, idx))
 
+    satirlar = [f"{idx} | {n:3d} hisse | {baslik[:40]} | {durum}" for baslik, n, durum, idx in sonuc]
+    okunan = sum(1 for _, n, _, _ in sonuc if n >= 5)
+    satirlar.append(f"OKUNAN (en az 5 hisse): {okunan}/{len(sonuc)}")
+    satirlar.append(f"Toplam rapor ({len(GUNLER)} gun): {len(raporlar)}, hisse baslikli: {len(hisse)}")
     print("\n===== OZET =====")
-    for baslik, n, durum in sonuc:
-        print(f"{n:4d} hisse | {baslik[:40]} | {durum}")
-    okunan = sum(1 for _, n, _ in sonuc if n >= 5)
-    print(f"OKUNAN (en az 5 hisse): {okunan}/{len(sonuc)}")
-    print(f"Toplam rapor ({len(GUNLER)} gun): {len(raporlar)}, hisse baslikli: {len(hisse)}")
+    print("\n".join(satirlar))
+    kaydet("ozet.txt", "\n".join(satirlar).encode("utf-8"))
 
 
 if __name__ == "__main__":
