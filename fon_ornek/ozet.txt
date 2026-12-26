@@ -1,0 +1,14 @@
+1706266 |   3 hisse | İSTANBUL PORTFÖY DÖRDÜNCÜ HİSSE SENEDİ F | metin 16928 karakter
+1706123 |   1 hisse | DESTEK PORTFÖY HİSSE SENEDİ FONU (HİSSE  | metin 17771 karakter
+1706049 |   1 hisse | BULLS PORTFÖY HİSSE SENEDİ (TL) FONU (Hİ | metin 7985 karakter
+1705984 |   2 hisse | İŞ PORTFÖY BIST BANKA ENDEKSİ HİSSE SENE | metin 9493 karakter
+1705979 |   1 hisse |  İŞ PORTFÖY DM HİSSE SENEDİ ÖZEL FON (Hİ | metin 9099 karakter
+1705901 |   1 hisse | KARE PORTFÖY BİST 100 DIŞI ŞİRKETLER HİS | metin 7020 karakter
+1705765 |   1 hisse | MT PORTFÖY KATILIM HİSSE SENEDİ (TL) FON | metin 6717 karakter
+1706922 |   0 hisse | NEO PORTFÖY KATILIM HİSSE SENEDİ FONU (H | metin 8392 karakter
+1706880 |   0 hisse | OSMANLI PORTFÖY BİRİNCİ HİSSE SENEDİ FON | metin 111705 karakter
+1706728 |   0 hisse | EMAA BLUE PORTFÖY SÜRDÜRÜLEBİLİRLİK HİSS | metin 9 karakter
+1707956 |   2 hisse | AZİMUT PORTFÖY İKİNCİ HİSSE SENEDİ FONU  | metin 8082 karakter
+1707936 |   1 hisse | AZİMUT PYŞ BİRİNCİ HİSSE SENEDİ FONU (Hİ | metin 7703 karakter
+OKUNAN (en az 5 hisse): 0/12
+Toplam rapor (5 gun): 962, hisse baslikli: 217
