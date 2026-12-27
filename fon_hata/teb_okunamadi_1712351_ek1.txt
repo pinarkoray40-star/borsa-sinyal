@@ -1,0 +1,83 @@
+MGH-TEB PYŞ MTLK GTR HED HİS SND SRBT FN (HS YG)
+07/12/2026 - 11/12/2026
+I-FONU TANITICI BİLGİLER
+A-)Fonun Adı : MGH-TEB PYŞ MTLK GTR HED HİS SND SRBT FN (HS YG)
+B-)Kurucunun Ünvanı : TEB PORTFÖY YÖNETİMİ A.Ş.
+C-)Yöneticinin Ünvanı : TEB PORTFÖY YÖNETİMİ A.Ş.
+D-)Toplam Değer/Net Varlık Değeri : 411.879.112,06
+E-) Katılma Payı Sayısı : 172.063.336,000
+F-)Fonun Kuruluş Tarihi : 08 Mart 2024
+G-)Fonun Süresi : Süresizdir.
+II-FONUN PERFORMANSINA İLİŞKİN BİLGİLER
+A-)Haftalık Pay Fiyatı (TL) : 2,393765
+B-)Önceki Hafta Pay Fiyatı (TL) : 2,361978
+C-)Haftalik Pay Fiyatı Artış Oranı (TL) : 1,35
+D-)Yılbaşına Göre Fiyat Artış Oranı : 24,45
+E-)Yıllık Pay Fiyatı Artış Oranı : 26,31
+F-)Haftalık Ortalama Portföydeki Menkul Kıymetler Yüzdesi
+a-)Hisse Senedi : 84,15
+b-)Hazine Bonosu : 0,00
+c-)Devlet Tahvili : 0,00
+d-)Özel Sektör Tahvili : 0,00
+e-)Kira Sertifikaları : 0,00
+f-)Finansman Bonusu : 0,00
+g-)TPP-TPP Borçlanma : 0,00
+g2-)BPP-BPP Borçlanma : 0,00
+h-)Opsiyon : 0,00
+i-) Varant : 0,00
+j-)Değerli Maden : 0,00
+k-)Mevduat : 0,07
+l-) Katilim Hesabı : 0,00
+m-)Diğer : 0,00
+n-)Teminat : 15,78
+o-)Yatırım Fonu : 0,00
+p-)Borsa Yatırım Fonu : 0,00
+r-)Repo-Trepo : 0,00
+s-)Taahhütlü Alış-Satış İşlemleri : 0,00
+t-) Vaad Sözleşmesi İşlemleri : 0
+G-)Haftalık Ortalama Portföy Devir Hızı (TL)
+a-)Hisse Senedi : 0,00
+b-)Hazine Bonosu : 0,00
+c-)Devlet Tahvili : 0,00
+d-)Opsiyon : 0,00
+e-)Varant : 0,00
+f-)Diğer : 0,00
+H-)Portföyün Ortalama Vadesi : 0,00
+I-)Katılma Payı İhraçlarından Kaynaklanan Nakit Girişleri (TL) : 0,00
+İ-)Katılma Payı İadelerinden Kaynaklanan Nakit Çıkışları (TL) : 0,00
+III-FON PORTFÖY DEĞERİ TABLOSU
+15/12/2026 16:37
+MENKUL KIYMET C D İ Ö N Z V S İ İ İ K H U R R A U Ç M CI T V A A R D İH E İ V K A A D E LA E N Y ISIN KODU NOM O İN R A A L N F I AİZ Ö S F D A A E Y İ M I Z S E I NOMİNAL DEĞER BİR F İ İ M YA A T L I IŞ T S A A A L R T I İ Ş I H N İ İS O K R O İÇ A N N T I O REP T O U T T E A M R İ I NAT SÖZ B L O EŞ R M SA E NO NE T T U D T Ö A N R Ü I Ş GÜ D N E L Ğ Ü E K R BR TOPLAM DEĞER GRUP (%) (F T P O D P G L Ö A R M E ) T G O ( Ö F P T R L D A E M )
+HİSSE SENETLERİ
+Hisse Türk
+AKBNK TL AK T. B A A .Ş N . K TRAA N KB 6 NK91 350.000,00 62,399169 08/07/26 801 8 0 9 0 4 5 1 1 8 1 0 1 0 1 6 8 0 35 56,650000 19.827.500,00 5,68 4,79 4,81
+ASELSAN
+ASELS TL ELE N K İK TR O TRAA H S 2 ELS91 100.000,00 207,341477 19/11/26 801 7 0 0 0 0 5 3 1 4 1 0 1 0 4 6 2 0 29 349,000000 34.900.000,00 10,00 8,43 8,47
+SANAYİ
+ASTOR TL E A N S A T E .Ş O R . R Jİ TREAS 3 TR0001 64.145,00 301,508750 20/08/26 801 0 0 6 0 2 5 1 1 7 1 0 1 0 2 6 6 0 79 155,300000 9.961.718,50 2,85 2,41 2,42
+BİM
+BIMAS TL B M İR A L Ğ E A Ş Z İ A K TREBIM 8 M0001 102.620,00 271,627839 23/09/26 801 2 0 6 0 2 5 1 1 6 1 0 1 0 3 6 3 0 82 375,750000 38.559.465,00 11,04 9,31 9,36
+LAR A.Ş.
+ISCTR TL BA A T N . . K I S Ş A . SI TRAISC 2 TR91N 2.800.000,00 13,000090 02/12/26 11,230000 31.444.000,00 9,01 7,59 7,63
+KCHOL TL HO K A L O . D Ş Ç İ . N G TRAK Q C 8 HOL91 200.000,00 191,439537 02/12/26 178,600000 35.720.000,00 10,23 8,62 8,67
+PEGASU
+PGSUS TL T S A Ş H I A M V A A C TREPE 6 GS0001 150.000,00 186,562236 02/12/26 158,900000 23.835.000,00 6,83 5,76 5,79
+ILIĞI A.Ş.
+HACI
+SAHOL TL SA Ö B M A E N R C I TRAS Q AH 5 OL91 450.000,00 83,965947 02/12/26 73,350000 33.007.500,00 9,45 7,97 8,01
+HOLDİNG
+TAB GIDA
+TABGD TL SA V N E A Yİ TRETA 0 BG0002 40.479,00 236,554334 31/07/26 8 1 0 1 1 3 0 2 0 7 5 0 1 3 1 0 2 6 2 0 5 0 0 6 1 0 166,000000 6.719.514,00 1,92 1,62 1,63
+TİCARET
+TURK
+THYAO TL YO H L A L V A A R I TRAT M HY 5 AO91 220.484,00 306,856023 02/12/26 334,000000 73.641.656,00 21,08 17,78 17,88
+A.O.
+TUPRAS-
+TUPRS TL T P U E R T K R I O Y L E TRATU E8 PRS91 66.700,00 279,358651 03/11/26 8 2 0 6 1 1 0 4 0 4 5 7 1 4 1 8 2 8 2 0 5 0 0 6 1 0 317,500000 21.177.250,00 6,07 5,11 5,14
+RAFINEL
+TURSG TL S T İ Ü G R O K R İY T E A TRAG O US 3 GR91 2.309.313,44 6,214812 13/07/26 8 0 0 8 1 0 0 9 0 6 5 3 1 6 1 2 2 6 2 0 5 0 0 6 1 0 2,700000 6.235.146,29 1,79 1,51 1,51
+YAPI VE
+YKBNK TL B K A R N E K D AS İ I TRAY N KB 6 NK91 450.000,00 32,602023 02/12/26 31,400000 14.130.000,00 4,05 3,41 3,43
+A.Ş.
+GRUP TOPLAMI 7.303.741,44 349.158.749,79 100,00 84,31 84,75
+GRUP TOPLAMI 7.303.741,44 349.158.749,79 100,00 84,31 84,75

@@ -1,0 +1,84 @@
+BOE-AK PY BIST 30 ENDEKSI HİSSE SENEDİ YOĞUN BYF
+Temmuz-2026
+I-FONU TANITICI BİLGİLER
+A-)Fonun Adı : BOE-AK PY BIST 30 ENDEKSI HİSSE SENEDİ YOĞUN BYF
+B-)Kurucunun Ünvanı : AK PORTFÖY YÖNETİMİ A.Ş.
+C-)Yöneticinin Ünvanı : AK PORTFÖY YÖNETİMİ A.Ş.
+D-)Toplam Değer/Net Varlık Değeri : 1.303.098.741,27
+E-) Katılma Payı Sayısı : 33.900.000,000
+F-)Fonun Kuruluş Tarihi : 06 Eylül 2023
+G-)Fonun Süresi : Süresizdir.
+II-FONUN PERFORMANSINA İLİŞKİN BİLGİLER
+A-)Ay Sonu Pay Fiyatı (TL) : 0,000000
+B-)Önceki Ay Pay Fiyatı (TL) : 38,439491
+C-)Aylık Pay Fiyatı Artış Oranı (TL) : -100,00
+D-)Yılbaşına Göre Fiyat Artış Oranı : -100,00
+E-)Yıllık Pay Fiyatı Artış Oranı : -100,00
+F-)Aylık Ortalama Portföydeki Menkul Kıymetler Yüzdesi
+a-)Hisse Senedi : 100,00
+b-)Hazine Bonosu : 0,00
+c-)Devlet Tahvili : 0,00
+d-)Özel Sektör Tahvili : 0,00
+e-)Kira Sertifikaları : 0,00
+f-)Finansman Bonusu : 0,00
+g-)TPP-TPP Borçlanma : 0,00
+g2-)BPP-BPP Borçlanma : 0,00
+h-)Opsiyon : 0,00
+i-) Varant : 0,00
+j-)Değerli Maden : 0,00
+k-)Mevduat : 0,00
+l-) Katilim Hesabı : 0,00
+m-)Diğer : 0,00
+n-)Teminat : 0,00
+o-)Yatırım Fonu : 0,00
+p-)Borsa Yatırım Fonu : 0,00
+r-)Repo-Trepo : 0,00
+s-)Taahhütlü Alış-Satış İşlemleri : 0,00
+t-) Vaad Sözleşmesi İşlemleri : 0.00
+G-)Aylık Ortalama Portföy Devir Hızı
+a-)Hisse Senedi : 0,00
+b-)Hazine Bonosu : 0,00
+c-)Devlet Tahvili : 0,00
+d-)Opsiyon : 0,00
+e-)Varant : 0,00
+f-)Diğer : 0,00
+H-)Portföyün Ortalama Vadesi :
+I-)Katılma Payı İhraçlarından Kaynaklanan Nakit Girişleri (TL) : 0,00
+İ-)Katılma Payı İadelerinden Kaynaklanan Nakit Çıkışları (TL) : 0,00
+III-FON PORTFÖY DEĞERİ TABLOSU
+VADEYE NOMİNAL FAİZ SATIN İÇ BORSA TOPLAMTOPLAM
+DÖVİZ İHRAÇCI VADE BİRİM ALIŞ REPO TEMİNAT NET DÖNÜŞ GÜNLÜK BR GRUP
+MENKUL KIYMET KALAN ISIN KODU FAİZ ÖDEME NOMİNAL DEĞER ALIŞ İSKONTO SÖZLEŞM TOPLAM DEĞER (FPD (FTD
+CİNSİ KURUM TARİHİ FİYATI TUTARI TUTARI DEĞER (%)
+GÜN ORANI SAYISI TARİHİ ORANI (%) E NO GÖRE) GÖRE)
+Nakit Teminatı
+Nakit Teminatı 0,00
+GRUP TOPLAMI 0,00
+GRUP TOPLAMI 0,00
+FON PORTFÖY DEĞERİ 0,00
+IV-FON TOPLAM DEĞERİ TABLOSU
+AÇIKLAMA TUTAR ORAN%
+A-)FON PORTFÖY DEĞERİ 1.295.156.818,89 99,39 %
+B-)HAZIR DEĞERLER 8.555.525,33 0,66 %
+C-)ALACAKLAR 0,30 0,00 %
+D-)DİĞER VARLIKLAR 0,00 0,00 %
+E-)BORÇLAR -613.603,25 -0,05 %
+F-)İHTİYAT 0,00 0,00 %
+G-)VERGİ 0,00 0,00 %
+BOE-AK PY BIST 30 ENDEKSI HİSSE SENEDİ YOĞUN BYF
+Temmuz-2026
+IV-FON TOPLAM DEĞERİ TABLOSU
+AÇIKLAMA TUTAR ORAN%
+FON TOPLAM DEĞERİ 1.303.098.741,27 100,00 %
+V-AY İÇİNDE YAPILAN GİDERLER
+AÇIKLAMA TUTAR ORAN%
+Portföye Alımlarda ve portföyden 0,00 0,0000 %
+Satımlarda Ödenen Komisyonlar
+Mevzuat Gereği Yapılması Zorunlu Tescil 123,00 0,0000 %
+ve İlan Giderleri
+Bağımsız Denetim Kuruluşlarına Ödenen 929,64 0,0001 %
+Denetim Ücreti
+1.052,64 0,0001 %
+VI-A-GEÇEN AY İÇİNDE RÜÇHAN HAKKI KULLANIMI,BEDELSİZ HİSSE SENEDİ ALIMI, TEMMETTÜ VE ANAPARA TAHSİLATINA İLİŞKİN AÇIKLAMALAR
+Sirketin Unvani İşlem Tipi BDL-BDZ Tarihi Nominal Değeri TUTAR
+B-Geçen Ay İçinde Yatırım Fonlarına İlişkin Mevzuatta Meydana Gelen Değişme ve Hukuki İhtilaflarla İlgili Açıklamalar

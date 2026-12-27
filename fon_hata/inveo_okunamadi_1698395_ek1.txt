@@ -1,0 +1,120 @@
+IHV INVEO PORTFÖY BEŞİNCİ HİSSE SENEDİ SERBEST FON (HİSSE SENEDİ YOĞUN FON)
+09/11/2026 - 13/11/2026
+I-FONU TANITICI BİLGİLER
+A-)Fonun Adı : IHV INVEO PORTFÖY BEŞİNCİ HİSSE SENEDİ SERBEST FON (HİSSE
+B-)Kurucunun Ünvanı : SENEDİ YOĞUN FON)
+INVEO PORTFÖY YÖNETİMİ A.Ş.
+C-)Yöneticinin Ünvanı : INVEO PORTFÖY YÖNETİMİ A.Ş.
+D-)Toplam Değer/Net Varlık Değeri : 163.168.226,13
+E-) Katılma Payı Sayısı : 99.518.662,000
+F-)Fonun Kuruluş Tarihi : 11 Haziran 2025
+G-)Fonun Süresi : Süresizdir.
+II-FONUN PERFORMANSINA İLİŞKİN BİLGİLER
+A-)Haftalık Pay Fiyatı (TL) : 1,639574
+B-)Önceki Hafta Pay Fiyatı (TL) : 1,660617
+C-)Haftalik Pay Fiyatı Artış Oranı (TL) : -1,27
+D-)Yılbaşına Göre Fiyat Artış Oranı : -7,02
+E-)Yıllık Pay Fiyatı Artış Oranı :
+F-)Haftalık Ortalama Portföydeki Menkul Kıymetler Yüzdesi
+a-)Hisse Senedi : 81,65
+b-)Hazine Bonosu : 0,00
+c-)Devlet Tahvili : 0,00
+d-)Özel Sektör Tahvili : 0,00
+e-)Kira Sertifikaları : 0,00
+f-)Finansman Bonusu : 0,00
+g-)TPP-TPP Borçlanma : 0,00
+g2-)BPP-BPP Borçlanma : 0,00
+h-)Opsiyon : 0,00
+i-) Varant : 0,00
+j-)Değerli Maden : 0,00
+k-)Mevduat : 0,00
+l-) Katilim Hesabı : 0,00
+m-)Diğer : 0,00
+n-)Teminat : 18,32
+o-)Yatırım Fonu : 0,03
+p-)Borsa Yatırım Fonu : 0,00
+r-)Repo-Trepo : 0,00
+s-)Taahhütlü Alış-Satış İşlemleri : 0,00
+t-) Vaad Sözleşmesi İşlemleri : 0.00
+G-)Haftalık Ortalama Portföy Devir Hızı (TL)
+a-)Hisse Senedi : 0,00
+b-)Hazine Bonosu : 0,00
+c-)Devlet Tahvili : 0,00
+d-)Opsiyon : 0,00
+e-)Varant : 0,00
+f-)Diğer : 0,00
+H-)Portföyün Ortalama Vadesi :
+I-)Katılma Payı İhraçlarından Kaynaklanan Nakit Girişleri (TL) : 0,00
+: 161,36
+III-FON PORTFÖY DEĞERİ TABLOSU
+MENKUL KIYMET D C Ö İN V S İZ İ İ K H U R R A U Ç M CI T V A A R D İH E İ V K A G A D Ü L E A N Y N E ISIN KODU N O O F R M A A İ İ N Z N A I L Ö S D F A A E Y İ M I Z S E I NOMİNAL DEĞER BİR F İ İ M YA A T L I IŞ T S A A A L R T I İ Ş I H N İ O İS R K A O İ N Ç N I T (% O ) REP T O U T T E A M RI İNAT SÖ B Z O N L R E O S Ş A ME NE T T U D T Ö AR N I ÜŞ GÜ D N E L Ğ Ü E K R BR TOPLAM DEĞER G ( R % U ) P T G O ( Ö F P P R L D A E M ) T G O ( Ö F P T R L D A E M )
+HİSSE SENETLERİ
+Hisse Türk
+ASELS TL ASELSAN 22.000,00 364,22727309/11/26 80100511 345,500000 7.601.000,00 5,71 4,65 4,66
+ELEKTRONIK
+SANAYI VE TRAASELS91H2
+TICARET
+A.Ş.
+ASTOR TL EN A E S R T J O İ A R .Ş. TREASTR00013 25.000,00 234,50664005/11/26 80100511 163,800000 4.095.000,00 3,08 2,51 2,51
+GEDIK TL GEDİK 4.000.000,00 5,05131014/07/26 80100517 4,930000 19.720.000,00 14,81 12,07 12,09
+YATIRIM
+MENKUL TREGDKM00012
+DEĞERLER
+A.Ş.
+GOZDE TL GÖZDE 1.451.215,00 22,11962623/09/26 80100517 16,040000 23.277.488,60 17,48 14,25 14,27
+GIRISIM
+SE Y R A M TI A R Y IM ESI TREGZDF00014
+ORTAKLIGI
+A.Ş.
+KCHOL TL KOÇ 25.000,00 215,86985609/11/26 80100511 207,500000 5.187.500,00 3,90 3,17 3,18
+HOLDING TRAKCHOL91Q8
+A.Ş.
+SAHOL TL HACI ÖMER 780.000,00 86,46902023/09/26 80100511 85,200000 66.456.000,00 49,91 40,67 40,73
+H S O AB LD AN IN C G I TRASAHOL91Q5
+A.Ş.
+YKBNK TL YAPI VE 180.000,00 35,70921409/11/26 80100511 37,780000 6.800.400,00 5,11 4,16 4,17
+KREDI TRAYKBNK91N6
+IHV INVEO PORTFÖY BEŞİNCİ HİSSE SENEDİ SERBEST FON (HİSSE SENEDİ YOĞUN FON)
+09/11/2026 - 13/11/2026
+MENKUL KIYMET D C Ö İN V S İZ İ İ K H U R R A U Ç M CI T V A A R D İH E İ V K A G A D Ü L E A N Y N E ISIN KODU N O O F R M A A İ İ N Z N A I L Ö S D F A A E Y İ M I Z S E I NOMİNAL DEĞER BİR F İ İ M YA A T L I IŞ T S A A A L R T I İ Ş I H N İ O İS R K A O İ N Ç N I T (% O ) REP T O U T T E A M RI İNAT SÖ B Z O N L R E O S Ş A ME NE T T U D T Ö AR N I ÜŞ GÜ D N E L Ğ Ü E K R BR TOPLAM DEĞER G ( R % U ) P T G O ( Ö F P P R L D A E M ) T G O ( Ö F P T R L D A E M )
+BANKASI
+A.Ş.
+GRUP TOPLAMI 6.483.215,00 133.137.388,60 100,00 81,48 81,61
+GRUP TOPLAMI 6.483.215,00 133.137.388,60100,00 81,48 81,61
+VIOP Nakit Teminatı
+VIOP Nakit Teminatı 30.210.757,79 30.210.757,79 100,00 18,49
+GRUP TOPLAMI 30.210.757,79 30.210.757,79 100,00 18,49
+GRUP TOPLAMI 30.210.757,79 30.210.757,79100,00 18,49
+DİĞER
+Y.Fonu Türk
+G P V A F A O O R Y D N A L R E Ç U T - L F L IN İ A Ö B V R Y O E I K O R (T I Ç S L L A ) ANMA TL Y P Ö O IN N R A V . T E Ş E F T . O Ö İM Y İ TRMGD2WWWWW8 3.449,00 15,70982912/11/26 15,815519 54.547,73 100,00 0,03 0,03
+GRUP TOPLAMI 3.449,00 54.547,73 100,00 0,03 0,03
+GRUP TOPLAMI 3.449,00 54.547,73100,00 0,03 0,03
+FON PORTFÖY DEĞERİ 163.402.694,12 100,00
+IV-FON TOPLAM DEĞERİ TABLOSU
+AÇIKLAMA TUTAR ORAN%
+A-)FON PORTFÖY DEĞERİ 163.402.694,12 100,14 %
+B-)HAZIR DEĞERLER 44.939,81 0,03 %
+C-)ALACAKLAR 0,00 0,00 %
+D-)DİĞER VARLIKLAR 0,00 0,00 %
+E-)BORÇLAR -279.407,80 -0,17 %
+F-)İHTİYAT 0,00 0,00 %
+G-)VERGİ 0,00 0,00 %
+FON TOPLAM DEĞERİ 163.168.226,13 100,00 %
+V-HAFTA İÇİNDE YAPILAN GİDERLER
+AÇIKLAMA TUTAR ORAN%
+Fon Yönetim Ücreti 78.669,89 0,0482 %
+Mevzuat Gereği Yapılması Zorunlu Tescil 3.437,00 0,0021 %
+ve İlan Giderleri
+Kayda Alma Ücreti 640,02 0,0004 %
+Portföydeki Varlıkların Saklanması 5.972,31 0,0037 %
+Hizmetleri İçin Ödenen Ücretler
+Portföye Alımlarda ve portföyden 7,37 0,0000 %
+Satımlarda Ödenen Komisyonlar
+Bağımsız Denetim Kuruluşlarına Ödenen 1.659,28 0,0010 %
+Denetim Ücreti
+Diğer Harcamalar 810,04 0,0005 %
+91.195,91 0,0559 %
+VI-A-GEÇEN HAFTA İÇİNDE RÜÇHAN HAKKI KULLANIMI,BEDELSİZ HİSSE SENEDİ ALIMI, TEMMETTÜ VE ANAPARA TAHSİLATINA İLİŞKİN AÇIKLAMALAR
+Sirketin Unvani İşlem Tipi BDL-BDZ Tarihi Nominal Değeri TUTAR
+B-Geçen Hafta İçinde Yatırım Fonlarına İlişkin Mevzuatta Meydana Gelen Değişme ve Hukuki İhtilaflarla İlgili Açıklamalar

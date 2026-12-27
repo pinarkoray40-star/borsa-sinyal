@@ -1,0 +1,96 @@
+DJA-QNB PORTFÖY QNB TEMİZ ENERJİ ENDEKSİ HİSSE SENEDİ YOĞUN BORSA YATIRIM FONU
+Ocak-2026
+I-FONU TANITICI BİLGİLER
+A-)Fonun Adı : DJA-QNB PORTFÖY QNB TEMİZ ENERJİ ENDEKSİ HİSSE SENEDİ YOĞUN BORSA YATIRIM FONU
+B-)Kurucunun Ünvanı : QNB PORTFÖY YÖNETİMİ A.Ş.
+C-)Yöneticinin Ünvanı : QNB PORTFÖY YÖNETİMİ A.Ş.
+D-)Toplam Değer/Net Varlık Değeri : 60,976,063.10
+E-) Katılma Payı Sayısı : 195,000.000
+F-)Fonun Kuruluş Tarihi : 20 Temmuz 2022
+G-)Fonun Süresi : Süresizdir.
+II-FONUN PERFORMANSINA İLİŞKİN BİLGİLER
+A-)Ay Sonu Pay Fiyatı (TL) : 312.697759
+B-)Önceki Ay Pay Fiyatı (TL) : 288.624457
+C-)Aylık Pay Fiyatı Artış Oranı (TL) : 8.34
+D-)Yılbaşına Göre Fiyat Artış Oranı : 8.34
+E-)Yıllık Pay Fiyatı Artış Oranı : 10.36
+F-)Aylık Ortalama Portföydeki Menkul Kıymetler Yüzdesi
+a-)Hisse Senedi : 99.74
+b-)Hazine Bonosu : 0.00
+c-)Devlet Tahvili : 0.00
+d-)Özel Sektör Tahvili : 0.00
+e-)Kira Sertifikaları : 0.00
+f-)Finansman Bonusu : 0.00
+g-)TPP-TPP Borçlanma : 0.26
+h-)Opsiyon : 0.00
+i-) Varant : 0.00
+j-)Değerli Maden : 0.00
+k-)Mevduat : 0.00
+l-) Katilim Hesabı : 0.00
+m-)Diğer : 0.00
+n-)Teminat : 0.00
+o-)Yatırım Fonu : 0.00
+p-)Borsa Yatırım Fonu : 0.00
+r-)Repo-Trepo : 0.00
+s-)Taahhütlü Alış-Satış İşlemleri : 0.00
+t-) Vaad Sözleşmesi İşlemleri : 0
+G-)Aylık Ortalama Portföy Devir Hızı
+a-)Hisse Senedi : 0.00
+b-)Hazine Bonosu : 0.00
+c-)Devlet Tahvili : 0.00
+d-)Opsiyon : 0.00
+e-)Varant : 0.00
+f-)Diğer : 0.05
+H-)Portföyün Ortalama Vadesi : 0.00
+I-)Katılma Payı İhraçlarından Kaynaklanan Nakit Girişleri (TL) : 0.00
+: 0.00
+İ-)Katılma Payı İadelerinden Kaynaklanan Nakit Çıkışları (TL)
+K-) AYLIK TAKİP HATASI 0.0410000%
+L-) AYLIK TAKİP HATASI (Yıllıklandırılmış) 0.6490000%
+M-) AYLIK TAKİP FARKI -0.8800000%
+N-) GEÇEN AYKİ TAKİP HATASI 0.0390000%
+O-) GEÇEN AYKİ TAKİP HATASI (Yıllıklandırılmış) 0.6180000%
+P-) GEÇEN AYKİ TAKİP FARKI -0.6400000%
+III-FON PORTFÖY DEĞERİ TABLOSU
+02/02/2026 15:46
+MENKUL KIYMET DÖVİZ CİNSİ İHRAÇCI KURUM T V A A R D İH E İ V K A A D E LA E N Y ISIN KODU A N O L O R F M A A N İN İZ I Ö S D F A A E Y İ M I Z S E I N D O E M Ğ İN E A R L BİR F İ İ M YA A T L I IŞ SA T T A IN R İ A H L İ IŞ İS O K R O İÇ A N N T I O REP T O U T T E A M R İ I NAT S B M Ö O E Z R L N S E O A Ş NE T T U D T Ö A N R Ü I Ş GÜ D N E L Ğ Ü E K R BR TOPLAM DEĞER GRUP (%) (F T P O D P G L Ö AM RE )(F T T O D P G L Ö A R M E )
+HİSSE SENETLERİ
+Hisse Türk
+AKFYE TL AKFEN YENİLENEBİLİR ENERJİ A.Ş. TREAKFY00015 331,500.00 23.909280 12/12/25 8 1 0 7 1 7 0 1 0 4 5 0 1 9 18.700000 6,199,050.00 10.17 10.14 10.17
+ALFAS TL ALFA SOLAR Enerji A.Ş TREALFS00023 75,595.00 80.408474 06/11/25 41.160000 3,111,490.20 5.10 5.09 5.10
+C BI W OE E N NE T T L L BIO C T W RE E N n D er Ç ji E M V ü R he E n V di E s l E ik N T E ic R a J re İ t Y v A e T S IR a I n M a L y A i A R . I Ş A . .Ş. T T R R E E C B W IO E N N 0 0 0 0 0 0 1 1 2 2 3 1 7 9 7 5 , , 0 1 0 4 0 3 . . 0 0 0 0 2 1 8 9 . . 9 6 8 7 8 4 3 8 4 7 3 4 1 0 2 6 / / 1 1 2 1 / / 2 2 5 5 8 1 0 7 1 7 0 1 0 4 5 2 1 5 1 3 9 2 . . 0 4 7 2 0 0 0 0 0 0 0 0 1 3 2 , , 7 2 2 22 1, , 3 3 7 4 7 0 . . 0 0 1 0 2 6 0 . . 1 0 0 5 2 6 0 . . 0 0 9 0 2 6 0 . . 1 0 0 4
+ENTRA TL IC ENTERRA YENİLENEBİLİR ENERJİ TREICNT00027 379,002.00 10.277908 06/11/25 11.100000 4,206,922.20 6.90 6.88 6.90
+ESEN TL Esenboga Elektrik Uretim AS TREESEN00024 691,665.00 12.387525 06/11/25 3.930000 2,718,243.45 4.46 4.45 4.46
+T S M G A M W A T R G E IN T E N D G N T T T T L L L L Smart Gü M ne A ş R E G n Ü e N rj is E i N T G T E e A a R k t L n l J ı A p o İ ı T l Ü n o A a R ji T l r W E e i E c r T i a I n İ N A M r e e D r r t a j S i E A ş A Ü t . N ı Ş N r r e m E . A t R i a Y m J İ G İ V A A e E . l . Ş i Ş ş T . t . i İ r C m A e R Ü E r T e t A im .Ş S . anayi ve T T T T R R R R E E E E S M G T M A A W A R T I L N R N 0 0 0 0 0 0 0 0 0 0 0 0 2 1 2 2 2 4 6 7 2 6 3 1 7 6 8 6 3 3 3 6 , , , , 0 0 5 3 0 0 0 8 0 0 0 7 . . . . 0 0 0 0 0 0 0 0 2 1 1 2 0 4 3 6 . . . . 0 5 0 2 0 5 0 3 5 1 2 9 9 3 9 8 6 9 7 4 1 3 5 8 1 1 1 0 2 2 2 6 / / / / 1 1 1 1 2 2 2 1 / / / / 2 2 2 2 5 5 5 5 8 1 8 1 6 8 1 0 2 0 2 2 0 0 1 2 1 2 6 1 0 0 5 0 5 1 0 0 0 0 0 0 4 0 1 5 6 5 6 0 5 8 1 8 1 8 3 1 3 2 4 1 6 1 8 1 . . . . 4 3 1 5 6 0 5 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 4 5 5 3 , , , , 4 8 4 1 0 3 0 3 8 2 3 9 , , , , 6 5 4 5 0 5 5 0 0 0 0 0 . . . . 0 0 0 0 2 0 0 0 2 7 5 8 5 . . . . 2 9 8 1 2 9 6 5 2 7 5 8 5 . . . . 2 9 8 1 0 2 4 4 2 7 5 8 5 . . . . 2 9 8 1 2 8 6 5
+GRUP TOPLAMI 3,535,792.00 60,963,522.88 100.00 99.75 99.98
+GRUP TOPLAMI 3,535,792.00 60,963,522.88 100.00 99.75 99.98
+TPP
+TPP 02/02/26 36.85 149,451.29 36.850000 30/01/26 31822 149,451.29 36.850000 149,451.29 100.00 0.25 0.25
+GRUP TOPLAMI 149,451.29 149,451.29 100.00 0.25 0.25
+GRUP TOPLAMI 149,451.29 149,451.29 100.00 0.25 0.25
+FON PORTFÖY DEĞERİ 61,112,974.17 100.00
+IV-FON TOPLAM DEĞERİ TABLOSU
+AÇIKLAMA TUTAR ORAN%
+A-)FON PORTFÖY DEĞERİ 61,112,974.17 100.22 %
+B-)HAZIR DEĞERLER 20,317.19 0.03 %
+C-)ALACAKLAR 0.00 0.00 %
+D-)DİĞER VARLIKLAR 0.00 0.00 %
+E-)BORÇLAR -157,228.26 -0.26 %
+F-)İHTİYAT 0.00 0.00 %
+G-)VERGİ 0.00 0.00 %
+FON TOPLAM DEĞERİ 60,976,063.10 100,00 %
+V-AY İÇİNDE YAPILAN GİDERLER
+AÇIKLAMA TUTAR ORAN%
+Portföye Alımlarda ve portföyden Satımlarda Ödenen Komisyonlar 99.13 0.0002 %
+Fon Yönetim Ücreti 36,976.78 0.0606 %
+Mevzuat Gereği Yapılması Zorunlu Tescil ve İlan Giderleri 2,786.90 0.0046 %
+Kayda Alma Ücreti 1,023.84 0.0017 %
+Portföydeki Varlıkların Saklanması Hizmetleri İçin Ödenen Ücretler 4,525.07 0.0074 %
+Fonun Mükellefi Olduğu Vergi Ödemeleri 791.00 0.0013 %
+Bağımsız Denetim Kuruluşlarına Ödenen Denetim Ücreti 20,233.00 0.0332 %
+Diğer Harcamalar 1,717.84 0.0028 %
+Otomatik BPP Faiz BSMV 51.57 0.0001 %
+68,205.13 0.1119 %
+VI-A-GEÇEN AY İÇİNDE RÜÇHAN HAKKI KULLANIMI,BEDELSİZ HİSSE SENEDİ ALIMI, TEMMETTÜ VE ANAPARA TAHSİLATINA İLİŞKİN AÇIKLAMALAR
+Sirketin Unvani İşlem Tipi BDL-BDZ Tarihi Nominal Değeri TUTAR
+B-Geçen Ay İçinde Yatırım Fonlarına İlişkin Mevzuatta Meydana Gelen Değişme ve Hukuki İhtilaflarla İlgili Açıklamalar

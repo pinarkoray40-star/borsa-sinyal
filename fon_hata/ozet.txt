@@ -1,0 +1,90 @@
+a1 capital | ek yok | 2026-08 SEH 1659464 | ek linki yok (sayfa 187742 karakter)
+a1 capital | eksik | 2026-07 HFR 1642896 | 1 ek; ek1: 10446 karakter, 31 hisse, eksik
+ahlatci | eksik | 2026-06 LTL 1623052 | 1 ek; ek1: 10108 karakter, 33 hisse, eksik
+ak | eksik | 2026-11 APX30 1704778 | 1 ek; ek1: 7271 karakter, 16 hisse, eksik
+ak | okunamadi | 2026-06 APX30 1622645 | 1 ek; ek1: 3012 karakter, 0 hisse, okunamadi
+aktif | eksik | 2026-08 MPS 1660013 | 1 ek; ek1: 6410 karakter, 24 hisse, eksik
+aktif | okunamadi | 2026-03 MMH 1583958 | 1 ek; ek1: 8840 karakter, 0 hisse, okunamadi
+albaraka | okunamadi | 2026-11 RBH 1707318 | 1 ek; ek1: 5 karakter, 0 hisse, okunamadi
+allbatros | eksik | 2026-05 IHA 1612929 | 1 ek; ek1: 6473 karakter, 22 hisse, eksik
+allbatross | ek yok | 2026-09 LLA 1679259 | ek linki yok (sayfa 186480 karakter)
+allbatross | eksik | 2026-07 KST 1642193 | 1 ek; ek1: 6792 karakter, 21 hisse, eksik
+astra | okunamadi | 2026-11 ELZ 1705692 | 1 ek; ek1: 4852 karakter, 0 hisse, okunamadi
+ata | okunamadi | 2026-11 TLZ 1708681 | 1 ek; ek1: 6638 karakter, 0 hisse, okunamadi
+atlas | okunamadi | 2026-11 KHJ 1708779 | 1 ek; ek1: 7642 karakter, 0 hisse, okunamadi
+aura | eksik | 2026-06 TLH 1622505 | 1 ek; ek1: 10671 karakter, 30 hisse, eksik
+azimut | eksik | 2026-11 SPN 1712285 | 1 ek; ek1: 2955 karakter, 4 hisse, eksik
+azimut | okunamadi | 2026-09 MCU 1681988 | 1 ek; ek1: 2985 karakter, 0 hisse, okunamadi
+bulls | ek yok | 2026-10 YLZ 1696384 | ek linki yok (sayfa 187528 karakter)
+bulls | eksik | 2026-07 BHA 1643529 | 1 ek; ek1: 10504 karakter, 32 hisse, eksik
+bulls | okunamadi | 2026-11 BOS 1712297 | 1 ek; ek1: 3398 karakter, 0 hisse, okunamadi
+bv | eksik | 2026-11 BHI 1712574 | 1 ek; ek1: 11632 karakter, 32 hisse, eksik
+deniz | eksik | 2026-11 DPI 1711197 | 1 ek; ek1: 7303 karakter, 28 hisse, eksik
+deniz | okunamadi | 2026-11 DZE 1707230 | 2 ek; ek1: 29242 karakter, 0 hisse, okunamadi; ek2: 2169 karakter, 0 hisse, okunamadi
+destek | eksik | 2026-08 DEH 1658823 | 1 ek; ek1: 9617 karakter, 19 hisse, eksik
+emaa blue | okunamadi | 2026-11 SUR 1706728 | 1 ek; ek1: 9 karakter, 0 hisse, okunamadi
+fiba | eksik | 2026-07 FSG 1645651 | 1 ek; ek1: 7381 karakter, 29 hisse, eksik
+fonmap | eksik | 2025-12 FRC 1539601 | 1 ek; ek1: 3964 karakter, 15 hisse, eksik
+garanti | okunamadi | 2026-11 MUT 1712815 | 1 ek; ek1: 30959 karakter, 0 hisse, okunamadi
+global md | okunamadi | 2026-11 GNH 1707539 | 1 ek; ek1: 30260 karakter, 0 hisse, okunamadi
+hedef | eksik | 2026-11 NNF 1704637 | 1 ek; ek1: 6622 karakter, 21 hisse, eksik
+hedef | okunamadi | 2026-01 HNC 1553843 | 1 ek; ek1: 9005 karakter, 0 hisse, okunamadi
+hsbc | eksik | 2026-08 HKR 1663926 | 1 ek; ek1: 7000 karakter, 17 hisse, eksik
+icbc turkey | eksik | 2025-12 IFN 1532507 | 3 ek; ek1: 20183 karakter, 65 hisse, eksik; ek2: 8883 karakter, 0 hisse, okunamadi; ek3: 7460 karakter, 0 hisse, okunamadi
+icbc turkey | okunamadi | 2025-12 ICF 1532504 | 3 ek; ek1: 5938 karakter, 0 hisse, okunamadi; ek2: 6609 karakter, 0 hisse, okunamadi; ek3: 20183 karakter, 65 hisse, eksik
+incir | eksik | 2026-10 IH1 1693078 | 1 ek; ek1: 10884 karakter, 47 hisse, eksik
+incir | okunamadi | 2026-08 IH1 1657233 | 1 ek; ek1: 13 karakter, 0 hisse, okunamadi
+inveo | eksik | 2026-11 ITC 1708800 | 1 ek; ek1: 6329 karakter, 20 hisse, eksik
+inveo | okunamadi | 2026-10 IHV 1698395 | 1 ek; ek1: 5400 karakter, 0 hisse, okunamadi
+is | eksik | 2026-11 TPR 1705936 | 1 ek; ek1: 10560 karakter, 11 hisse, eksik
+is | okunamadi | 2026-10 TTE 1692331 | 1 ek; ek1: 9330 karakter, 0 hisse, okunamadi
+istanbul | ek yok | 2025-11 SRH 1524063 | ek linki yok (sayfa 185779 karakter)
+istanbul | eksik | 2026-11 IVF 1705053 | 2 ek; ek1: 7054 karakter, 21 hisse, eksik; ek2: 6428 karakter, 0 hisse, okunamadi
+istanbul | okunamadi | 2025-11 IEN 1525025 | 2 ek; ek1: 5765 karakter, 0 hisse, okunamadi; ek2: 4044 karakter, 0 hisse, okunamadi
+kare | eksik | 2026-06 KYA 1627507 | 1 ek; ek1: 6567 karakter, 25 hisse, eksik
+kuveyt turk | eksik | 2026-02 KPU 1568390 | 1 ek; ek1: 7719 karakter, 31 hisse, eksik
+marmara capital | eksik | 2026-10 MAS 1696520 | 1 ek; ek1: 6747 karakter, 21 hisse, eksik
+marmara capital | okunamadi | 2026-11 MAC 1708639 | 1 ek; ek1: 84056 karakter, 0 hisse, okunamadi
+mt | eksik | 2026-09 MHF 1673991 | 1 ek; ek1: 6933 karakter, 23 hisse, eksik
+neo | ek yok | 2026-10 NKH 1695095 | ek linki yok (sayfa 188768 karakter)
+neo | eksik | 2026-11 NHY 1706915 | 1 ek; ek1: 9312 karakter, 21 hisse, eksik
+nurol | okunamadi | 2026-11 NSH 1710925 | 1 ek; ek1: 7 karakter, 0 hisse, okunamadi
+one | okunamadi | 2026-11 GO9 1707534 | 1 ek; ek1: 6561 karakter, 0 hisse, okunamadi
+osmanli | eksik | 2026-11 OPX30 1706873 | 1 ek; ek1: 7163 karakter, 29 hisse, eksik
+osmanli | okunamadi | 2026-10 OPI 1694625 | 1 ek; ek1: 8203 karakter, 0 hisse, okunamadi
+oyak | okunamadi | 2026-09 OHK 1675465 | 1 ek; ek1: 18414 karakter, 0 hisse, okunamadi
+pardus | ek yok | 2026-08 SHI 1658568 | ek linki yok (sayfa 187674 karakter)
+pardus | eksik | 2026-11 BIH 1704803 | 1 ek; ek1: 22182 karakter, 31 hisse, eksik
+pardus | okunamadi | 2026-09 IAU 1672924 | 1 ek; ek1: 3500 karakter, 0 hisse, okunamadi
+perform | okunamadi | 2026-11 PUH 1712178 | 1 ek; ek1: 5403 karakter, 0 hisse, okunamadi
+phillip | eksik | 2026-09 PPB 1673915 | 1 ek; ek1: 7077 karakter, 19 hisse, eksik
+piramit | eksik | 2026-08 PHI 1658943 | 1 ek; ek1: 6863 karakter, 29 hisse, eksik
+piramit | okunamadi | 2026-11 PPM 1712462 | 1 ek; ek1: 4 karakter, 0 hisse, okunamadi
+pusula | ek yok | 2026-07 PKZ 1643433 | ek linki yok (sayfa 187496 karakter)
+pusula | eksik | 2026-08 PHE 1660304 | 1 ek; ek1: 8433 karakter, 8 hisse, eksik
+qinvest | okunamadi | 2026-04 ELZ 1600637 | 1 ek; ek1: 5839 karakter, 0 hisse, okunamadi
+qnb | eksik | 2026-11 FYD 1708254 | 1 ek; ek1: 7290 karakter, 20 hisse, eksik
+qnb | okunamadi | 2026-01 QTEMZ 1551491 | 1 ek; ek1: 5929 karakter, 0 hisse, okunamadi
+re-pie | eksik | 2026-08 BRC 1663169 | 1 ek; ek1: 2723 karakter, 1 hisse, eksik
+rota | okunamadi | 2026-11 RYF 1711776 | 1 ek; ek1: 5726 karakter, 0 hisse, okunamadi
+sparta | eksik | 2026-07 SBH 1647418 | 1 ek; ek1: 6964 karakter, 10 hisse, eksik
+sparta | okunamadi | 2026-11 SBH 1709526 | 1 ek; ek1: 5143 karakter, 0 hisse, okunamadi
+statech | ek yok | 2026-11 SFA 1704224 | ek linki yok (sayfa 187490 karakter)
+statech | eksik | 2026-08 LPH 1662212 | 1 ek; ek1: 17576 karakter, 47 hisse, eksik
+statech | okunamadi | 2026-06 LPH 1628583 | 1 ek; ek1: 4 karakter, 0 hisse, okunamadi
+strateji | okunamadi | 2026-11 ST1 1705260 | 1 ek; ek1: 3 karakter, 0 hisse, okunamadi
+tacirler | eksik | 2026-06 TKF 1629271 | 1 ek; ek1: 7312 karakter, 25 hisse, eksik
+tacirler | okunamadi | 2026-01 TKF 1554394 | 1 ek; ek1: 7420 karakter, 0 hisse, okunamadi
+teb | eksik | 2026-10 IFN 1693939 | 1 ek; ek1: 7684 karakter, 4 hisse, eksik
+teb | okunamadi | 2026-11 MGH 1712351 | 1 ek; ek1: 4200 karakter, 0 hisse, okunamadi
+tera | ek yok | 2026-08 T3B 1661175 | ek linki yok (sayfa 187766 karakter)
+tera | eksik | 2026-07 THF 1642299 | 1 ek; ek1: 8853 karakter, 28 hisse, eksik
+trive | eksik | 2025-10 THT 1514058 | 1 ek; ek1: 5402 karakter, 10 hisse, eksik
+trive | okunamadi | 2026-10 THT 1694934 | 1 ek; ek1: 5479 karakter, 0 hisse, okunamadi
+unlu | okunamadi | 2026-11 UPH 1708165 | 1 ek; ek1: 6866 karakter, 0 hisse, okunamadi
+v | eksik | 2026-11 VPH 1707305 | 1 ek; ek1: 6399 karakter, 24 hisse, eksik
+vakif katilim | okunamadi | 2026-11 VHS 1705063 | 1 ek; ek1: 9409 karakter, 0 hisse, okunamadi
+vega | eksik | 2026-02 VPS 1566338 | 1 ek; ek1: 6466 karakter, 7 hisse, eksik
+vega | okunamadi | 2026-11 VPS 1711684 | 1 ek; ek1: 9258 karakter, 0 hisse, okunamadi
+yapi kredi | okunamadi | 2026-11 YUB 1712486 | 1 ek; ek1: 4285 karakter, 0 hisse, okunamadi
+ziraat | okunamadi | 2026-11 ZTV 1708327 | 1 ek; ek1: 14420 karakter, 0 hisse, okunamadi

@@ -1,0 +1,125 @@
+9.11.2026 09:20 Fon Aylık Raporu
+THT-TRİVE PORTFÖY HİSSE SENEDİ SERBEST FON (HSY)
+Ekim-2026
+I-FONU TANITICI BİLGİLER
+A-)Fonun Adı : THT-TRİVE PORTFÖY HİSSE SENEDİ SERBEST FON (HSY)
+B-)Kurucunun Ünvanı : TRIVE PORTFÖY YÖNETİMİ A.Ş.
+C-)Yöneticinin Ünvanı : TRIVE PORTFÖY YÖNETİMİ A.Ş.
+D-)Toplam Değer/Net Varlık Değeri : 1.115.530,30
+E-) Katılma Payı Sayısı : 9.038.579,000
+F-)Fonun Kuruluş Tarihi : 22 Mayıs 2024
+G-)Fonun Süresi : Süresizdir.
+II-FONUN PERFORMANSINA İLİŞKİN BİLGİLER
+A-)Haftalık Pay Fiyatı (TL) : 0,123419
+B-)Önceki Hafta Pay Fiyatı (TL) : 0,127016
+C-)Haftalik Pay Fiyatı Artış Oranı (TL) : -2,83
+D-)Yılbaşına Göre Fiyat Artış Oranı : -37,48
+E-)Yıllık Pay Fiyatı Artış Oranı : -34,20
+F-)Haftalık Ortalama Portföydeki Menkul Kıymetler Yüzdesi
+a-)Hisse Senedi : 92,00
+b-)Hazine Bonosu : 0,00
+c-)Devlet Tahvili : 0,00
+d-)Özel Sektör Tahvili : 0,00
+e-)Kira Sertifikaları : 0,00
+f-)Finansman Bonusu : 0,00
+g-)TPP-TPP Borçlanma : 0,00
+g2-)BPP-BPP Borçlanma : 0,00
+h-)Opsiyon : 0,00
+i-) Varant : 0,00
+j-)Değerli Maden : 0,00
+k-)Mevduat : 0,00
+l-) Katilim Hesabı : 0,00
+m-)Diğer : 0,00
+n-)Teminat : 8,00
+o-)Yatırım Fonu : 0,00
+p-)Borsa Yatırım Fonu : 0,00
+r-)Repo-Trepo : 0,00
+s-)Taahhütlü Alış-Satış İşlemleri : 0,00
+t-) Vaad Sözleşmesi İşlemleri : 0.00
+G-)Haftalık Ortalama Portföy Devir Hızı (TL)
+a-)Hisse Senedi : 0,00
+b-)Hazine Bonosu : 0,00
+c-)Devlet Tahvili : 0,00
+d-)Opsiyon : 0,00
+e-)Varant : 0,00
+f-)Diğer : 0,00
+H-)Portföyün Ortalama Vadesi :
+I-)Katılma Payı İhraçlarından Kaynaklanan Nakit Girişleri (TL) : 5.370,57
+İ-)Katılma Payı İadelerinden Kaynaklanan Nakit Çıkışları (TL) : 199,33
+III-FON PORTFÖY DEĞERİ TABLOSU
+MENKUL KIYMET D C Ö İN V S İZ İ İ K H U R R A U Ç M CI T V A A R D İH E İ V K A G A D Ü L E A N Y N E ISIN KODU N O O F R M A A İ İ N Z N A I L Ö S F D A A E Y İ M I Z S E I NOMİNAL DEĞER BİR F İ İ M YA A T L I IŞ T S A A A L R T I İ Ş I H N İ O İS R K A O İ N Ç N I T (% O ) REP T O U T T E A M RI İNAT SÖ B Z O N L R E O S Ş A ME NE T T U D T Ö AR N I ÜŞ GÜ D N E L Ğ Ü E K R BR TOPLAM DEĞER G ( R % U ) PT G O ( Ö F P P R L D A E M ) T G O ( Ö F P T R L D A E M )
+HİSSE SENETLERİ
+Hisse Türk
+AKBNK TL AKBANK T.A.Ş. TRAAKBNK91N6 1.803,00 71,85000024/09/26 80100511 60,900000 109.802,70 10,67 9,79 9,84
+ASELS TL 340,00 349,50000009/10/26 80100511 347,000000 117.980,00 11,46 10,52 10,58
+ASELSAN
+E S LE A K N T A R Yİ O V N E İK TRAASELS91H2
+TİCARET A.Ş.
+BIMAS TL BİM BİRLEŞİK 300,00 395,50000009/10/26 80100511 347,500000 104.250,00 10,13 9,30 9,35
+MAĞAZALAR TREBIMM00018
+A.Ş.
+CWENE TL 0,24 36,21848702/09/26 80100511 13,640000 3,25 0,00 0,00 0,00
+CW ENERJİ
+M T Ü İC H A E R N E D T İS V L E İK TRECWEN00012
+SANAYİ A.Ş.
+EKGYO TL 6.000,00 19,68000013/10/26 80100517 16,190000 97.140,00 9,44 8,66 8,71
+EMLAK KONUT
+GAYRİMENKUL
+YATIRIM TREEGYO00017
+ORTAKLIĞI
+A.Ş.
+ENKAI TL ENKA İNŞAAT 1.400,00 81,77917914/10/26 80100517 76,650000 107.310,00 10,43 9,57 9,62
+VE SANAYİ TREENKA00011
+A.Ş.
+FROTO TL FORD 1.600,00 74,00000009/10/26 80100517 65,450000 104.720,00 10,17 9,34 9,39
+OTOMOTİV TRAOTOSN91H6
+SANAYİ A.Ş.
+ISCTR TL T B Ü A R N K K İ A Y S E I A İŞ . TRAISCTR91N2 11.100,00 12,59496824/09/26 80100517 11,650000 129.315,00 12,56 11,52 11,59
+10.29.0.149:8080/infleks/rapor/fn/fonAylikRaporu.xhtml 1/2
+9.11.2026 09:20 Fon Aylık Raporu
+THT-TRİVE PORTFÖY HİSSE SENEDİ SERBEST FON (HSY)
+Ekim-2026
+MENKUL KIYMET D C Ö İN V S İZ İ İ K H U R R A U Ç M CI T V A A R D İH E İ V K A G A D Ü L E A N Y N E ISIN KODU N O O F R M A A İ İ N Z N A I L Ö S F D A A E Y İ M I Z S E I NOMİNAL DEĞER BİR F İ İ M YA A T L I IŞ T S A A A L R T I İ Ş I H N İ O İS R K A O İ N Ç N I T (% O ) REP T O U T T E A M RI İNAT SÖ B Z O N L R E O S Ş A ME NE T T U D T Ö AR N I ÜŞ GÜ D N E L Ğ Ü E K R BR TOPLAM DEĞER G ( R % U ) P T G O ( Ö F P P R L D A E M ) T G O ( Ö F P T R L D A E M )
+Ş. B
+KCHOL TL KOÇ H A O .Ş L . DİNG TRAKCHOL91Q8 435,00 215,52898923/09/26 80100511 192,800000 83.868,00 8,15 7,48 7,52
+KRDMD TL 2.070,00 43,38000013/10/26 80100511 36,160000 74.851,20 7,27 6,68 6,71
+KARDEMİR
+KARABÜK
+DEMİR ÇELİK TRAKRDMR91G7
+SANAYİ VE
+TİCARET A.Ş.
+TAVHL TL 400,00 274,25000009/10/26 80100511 250,000000 100.000,00 9,72 8,92 8,96
+TAV
+HAVALİMANLARI TRETAVH00018
+HOLDİNG A.Ş.
+GRUP TOPLAMI 25.448,24 1.029.240,15 100,00 91,78 92,27
+GRUP TOPLAMI 25.448,24 1.029.240,15100,00 91,78 92,27
+VIOP Nakit Teminatı
+VIOP Nakit Teminatı 92.131,23 92.131,23 100,00 8,22
+GRUP TOPLAMI 92.131,23 92.131,23 100,00 8,22
+GRUP TOPLAMI 92.131,23 92.131,23100,00 8,22
+FON PORTFÖY DEĞERİ 1.121.371,38 100,00
+IV-FON TOPLAM DEĞERİ TABLOSU
+AÇIKLAMA TUTAR ORAN%
+A-)FON PORTFÖY DEĞERİ 1.121.371,38 100,52 %
+B-)HAZIR DEĞERLER 25.690,43 2,30 %
+C-)ALACAKLAR 0,00 0,00 %
+D-)DİĞER VARLIKLAR 0,00 0,00 %
+E-)BORÇLAR -31.531,51 -2,83 %
+F-)İHTİYAT 0,00 0,00 %
+G-)VERGİ 0,00 0,00 %
+FON TOPLAM DEĞERİ 1.115.530,30 100,00 %
+V-HAFTA İÇİNDE YAPILAN GİDERLER
+AÇIKLAMA TUTAR ORAN%
+Portföye Alimlarda ve portföyden Satimlarda 0,00 0,0000 %
+Ödenen Komisyonlar
+Fon Yönetim Ücreti 545,33 0,0489 %
+Kayda Alma Ücreti 4,49 0,0004 %
+Bagimsiz Denetim Kuruluslarina Ödenen 3.046,40 0,2731 %
+Denetim Ücreti
+Diger Harcamalar 349,07 0,0313 %
+3.945,29 0,3537 %
+VI-A-GEÇEN HAFTA İÇİNDE RÜÇHAN HAKKI KULLANIMI,BEDELSİZ HİSSE SENEDİ ALIMI, TEMMETTÜ VE ANAPARA TAHSİLATINA İLİŞKİN AÇIKLAMALAR
+Sirketin Unvani İşlem Tipi BDL-BDZ Tarihi Nominal Değeri TUTAR
+B-Geçen Hafta İçinde Yatırım Fonlarına İlişkin Mevzuatta Meydana Gelen Değişme ve Hukuki İhtilaflarla İlgili Açıklamalar
+10.29.0.149:8080/infleks/rapor/fn/fonAylikRaporu.xhtml 2/2

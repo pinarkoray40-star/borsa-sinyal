@@ -1,0 +1,85 @@
+BRC-RE-PIE PORTFÖY BİRİNCİ İSTATİSTİKSEL ARBİTRAJ HİSSE SENEDİ SERBEST FON
+Eylül-2026
+I-FONU TANITICI BİLGİLER
+A-)Fonun Adı : BRC-RE-PIE PORTFÖY BİRİNCİ İSTATİSTİKSEL ARBİTRAJ HİSSE
+SENEDİ SERBEST FON
+B-)Kurucunun Ünvanı :
+RE-PIE PORTFÖY YÖNETİMİ A.Ş.
+C-)Yöneticinin Ünvanı :
+RE-PIE PORTFÖY YÖNETİMİ A.Ş.
+D-)Toplam Değer/Net Varlık Değeri :
+119.384.824,11
+E-) Katılma Payı Sayısı :
+86.895.685,000
+F-)Fonun Kuruluş Tarihi :
+19 Ağustos 2025
+G-)Fonun Süresi :
+19 Ağustos 2050
+II-FONUN PERFORMANSINA İLİŞKİN BİLGİLER
+A-)Haftalık Pay Fiyatı (TL) : 1,373887
+B-)Önceki Hafta Pay Fiyatı (TL) : 1,365550
+C-)Haftalik Pay Fiyatı Artış Oranı (TL) : 0,61
+D-)Yılbaşına Göre Fiyat Artış Oranı : 24,36
+E-)Yıllık Pay Fiyatı Artış Oranı : 34,46
+F-)Haftalık Ortalama Portföydeki Menkul Kıymetler Yüzdesi
+a-)Hisse Senedi : 76,34
+b-)Hazine Bonosu : 0,00
+c-)Devlet Tahvili : 0,00
+d-)Özel Sektör Tahvili : 0,00
+e-)Kira Sertifikaları : 0,00
+f-)Finansman Bonusu : 0,00
+g-)TPP-TPP Borçlanma : 0,00
+g2-)BPP-BPP Borçlanma : 0,00
+h-)Opsiyon : 0,00
+i-) Varant : 0,00
+j-)Değerli Maden : 0,00
+k-)Mevduat : 0,00
+l-) Katilim Hesabı : 0,00
+m-)Diğer : 0,00
+n-)Teminat : 23,66
+o-)Yatırım Fonu : 0,00
+p-)Borsa Yatırım Fonu : 0,00
+r-)Repo-Trepo : 0,00
+s-)Taahhütlü Alış-Satış İşlemleri : 0,00
+t-) Vaad Sözleşmesi İşlemleri : 0.00
+G-)Haftalık Ortalama Portföy Devir Hızı (TL)
+a-)Hisse Senedi : 0,02
+b-)Hazine Bonosu : 0,00
+c-)Devlet Tahvili : 0,00
+d-)Opsiyon : 0,00
+e-)Varant : 0,00
+f-)Diğer : 13,07
+H-)Portföyün Ortalama Vadesi :
+I-)Katılma Payı İhraçlarından Kaynaklanan Nakit Girişleri (TL) : 1.497,66
+: 1.095,68
+III-FON PORTFÖY DEĞERİ TABLOSU
+VADEYE NOMİNAL FAİZ SATIN İÇ BORSA TOPLAMTOPLAM
+DÖVİZ İHRAÇCI VADE BİRİM ALIŞ REPO TEMİNAT NET DÖNÜŞ GÜNLÜK BR GRUP
+MENKUL KIYMET KALAN ISIN KODU FAİZ ÖDEME NOMİNAL DEĞER ALIŞ İSKONTO SÖZLEŞM TOPLAM DEĞER (FPD (FTD
+CİNSİ KURUM TARİHİ FİYATI TUTARI TUTARI DEĞER (%)
+GÜN ORANI SAYISI TARİHİ ORANI (%) E NO GÖRE) GÖRE)
+HİSSE SENETLERİ
+Hisse Türk
+KCHOL _VIOP Tem. TL KOÇ 230.000,00 205,220776 10/09/26 80100511 225,500000 51.865.000,00 57,35 43,34 43,44
+Miktarı(200000) HOLDİNG TRAKCHOL91Q8
+A.Ş.
+SAHOL _VIOP Tem. TL HACI 404.700,00 92,057201 24/08/26 80100511 95,300000 38.567.910,00 42,65 32,23 32,31
+Miktarı(400000) ÖMER
+SABANCI TRASAHOL91Q5
+HOLDİNG
+A.Ş.
+TUPRS TL TUPRAS- 2.500,00 397,750000 04/09/26 80100511 413,500000 1.033.750,00 1,14 0,86 0,87
+TURKIYE
+PETROL TRATUPRS91E8
+RAFINELE
+RI A.S.
+GRUP TOPLAMI 637.200,00 91.466.660,00 101,14 76,43 76,62
+GRUP TOPLAMI 637.200,00 91.466.660,00 101,14 76,43 76,62
+AÇIĞA SATIŞ
+Hisse Türk
+TUPRS TL TUPRAS- -2.500,00 02/09/26 80100511 413,500000 -1.033.750,00 -1,14 -0,86 -0,87
+TURKIYE
+PETROL TRATUPRS91E8
+RAFINELE
+RI A.S.
+GRUP TOPLAMI -2.500,00 -1.033.750,00 -1,14 -0,86 -0,87

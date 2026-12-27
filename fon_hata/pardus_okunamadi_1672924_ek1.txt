@@ -1,0 +1,97 @@
+IAU-PARDUS PYŞ İKİNCİ İSTATİSTİKSEL ARBİTRAJ HİSSE SENEDİ SERBEST (TL) FON (HİSSE SENEDİ YOĞUN FON)
+28/09/2026 - 02/10/2026
+I-FONU TANITICI BİLGİLER
+A-)Fonun Adı : IAU-PARDUS PYŞ İKİNCİ İSTATİSTİKSEL ARBİTRAJ HİSSE SENEDİ
+SERBEST (TL) FON (HİSSE SENEDİ YOĞUN FON)
+B-)Kurucunun Ünvanı :
+PARDUS PORTFÖY YÖNETİMİ A.Ş.
+C-)Yöneticinin Ünvanı :
+PARDUS PORTFÖY YÖNETİMİ A.Ş.
+D-)Toplam Değer/Net Varlık Değeri :
+19.457.611,24
+E-) Katılma Payı Sayısı :
+7.094.208,000
+F-)Fonun Kuruluş Tarihi :
+28 Temmuz 2023
+G-)Fonun Süresi :
+Süresizdir.
+II-FONUN PERFORMANSINA İLİŞKİN BİLGİLER
+A-)Haftalık Pay Fiyatı (TL) : 2,742746
+B-)Önceki Hafta Pay Fiyatı (TL) : 2,733931
+C-)Haftalik Pay Fiyatı Artış Oranı (TL) : 0,32
+D-)Yılbaşına Göre Fiyat Artış Oranı : 26,60
+E-)Yıllık Pay Fiyatı Artış Oranı : 37,01
+F-)Haftalık Ortalama Portföydeki Menkul Kıymetler Yüzdesi
+a-)Hisse Senedi : 34,93
+b-)Hazine Bonosu : 0,00
+c-)Devlet Tahvili : 0,00
+d-)Özel Sektör Tahvili : 0,00
+e-)Kira Sertifikaları : 0,00
+f-)Finansman Bonusu : 0,00
+g-)TPP-TPP Borçlanma : 0,00
+g2-)BPP-BPP Borçlanma : 0,00
+h-)Opsiyon : 0,00
+i-) Varant : 0,00
+j-)Değerli Maden : 0,00
+k-)Mevduat : 0,00
+l-) Katilim Hesabı : 0,00
+m-)Diğer : 0,00
+n-)Teminat : 65,07
+o-)Yatırım Fonu : 0,00
+p-)Borsa Yatırım Fonu : 0,00
+r-)Repo-Trepo : 0,00
+s-)Taahhütlü Alış-Satış İşlemleri : 0,00
+t-) Vaad Sözleşmesi İşlemleri : 0.00
+G-)Haftalık Ortalama Portföy Devir Hızı (TL)
+a-)Hisse Senedi : 2,62
+b-)Hazine Bonosu : 0,00
+c-)Devlet Tahvili : 0,00
+d-)Opsiyon : 0,00
+e-)Varant : 0,00
+f-)Diğer : 2,62
+H-)Portföyün Ortalama Vadesi :
+I-)Katılma Payı İhraçlarından Kaynaklanan Nakit Girişleri (TL) : 0,00
+: 0,00
+III-FON PORTFÖY DEĞERİ TABLOSU
+VADEYE NOMİNAL FAİZ SATIN İÇ BORSA TOPLAMTOPLAM
+DÖVİZ İHRAÇCI VADE BİRİM ALIŞ REPO TEMİNAT NET DÖNÜŞ GÜNLÜK BR GRUP
+MENKUL KIYMET KALAN ISIN KODU FAİZ ÖDEME NOMİNAL DEĞER ALIŞ İSKONTO SÖZLEŞM TOPLAM DEĞER (FPD (FTD
+CİNSİ KURUM TARİHİ FİYATI TUTARI TUTARI DEĞER (%)
+GÜN ORANI SAYISI TARİHİ ORANI (%) E NO GÖRE) GÖRE)
+VIOP Nakit Teminatı
+VIOP Nakit Teminatı 3.050.237,21 3.050.237,21 100,00 100,00
+GRUP TOPLAMI 3.050.237,21 3.050.237,21 100,00 100,00
+GRUP TOPLAMI 3.050.237,21 3.050.237,21 100,00100,00
+FON PORTFÖY DEĞERİ 3.050.237,21 100,00
+IV-FON TOPLAM DEĞERİ TABLOSU
+AÇIKLAMA TUTAR ORAN%
+IAU-PARDUS PYŞ İKİNCİ İSTATİSTİKSEL ARBİTRAJ HİSSE SENEDİ SERBEST (TL) FON (HİSSE SENEDİ YOĞUN FON)
+28/09/2026 - 02/10/2026
+IV-FON TOPLAM DEĞERİ TABLOSU
+AÇIKLAMA TUTAR ORAN%
+A-)FON PORTFÖY DEĞERİ 3.050.237,21 15,68 %
+B-)HAZIR DEĞERLER 16.701.875,00 85,84 %
+C-)ALACAKLAR 0,00 0,00 %
+D-)DİĞER VARLIKLAR 0,00 0,00 %
+E-)BORÇLAR -294.500,97 -1,51 %
+F-)İHTİYAT 0,00 0,00 %
+G-)VERGİ 0,00 0,00 %
+FON TOPLAM DEĞERİ 19.457.611,24 100,00 %
+V-HAFTA İÇİNDE YAPILAN GİDERLER
+AÇIKLAMA TUTAR ORAN%
+Portföye Alimlarda ve portföyden 0,00 0,0000 %
+Satimlarda Ödenen Komisyonlar
+Fon Yönetim Ücreti 5.593,53 0,0287 %
+Mevzuat Geregi Yapilmasi Zorunlu Tescil 735,00 0,0038 %
+ve Ilan Giderleri
+Kayda Alma Ücreti -536,17 -0,0028 %
+Portföydeki Varliklarin Saklanmasi 78,61 0,0004 %
+Hizmetleri Için Ödenen Ücretler
+Bagimsiz Denetim Kuruluslarina Ödenen 2.940,00 0,0151 %
+Denetim Ücreti
+Diger Harcamalar 1.080,80 0,0056 %
+BIST KYD Ücreti 322,21 0,0017 %
+10.213,98 0,0525 %
+VI-A-GEÇEN HAFTA İÇİNDE RÜÇHAN HAKKI KULLANIMI,BEDELSİZ HİSSE SENEDİ ALIMI, TEMMETTÜ VE ANAPARA TAHSİLATINA İLİŞKİN AÇIKLAMALAR
+Sirketin Unvani İşlem Tipi BDL-BDZ Tarihi Nominal Değeri TUTAR
+B-Geçen Hafta İçinde Yatırım Fonlarına İlişkin Mevzuatta Meydana Gelen Değişme ve Hukuki İhtilaflarla İlgili Açıklamalar

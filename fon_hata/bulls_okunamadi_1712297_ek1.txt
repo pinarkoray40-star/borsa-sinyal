@@ -1,0 +1,96 @@
+BOS-BULLS PORTFÖY ALTINCI SERBEST FON(HİSSE SENEDİ YOĞUN FON)
+07/12/2026 - 11/12/2026
+I-FONU TANITICI BİLGİLER
+A-)Fonun Adı : BOS-BULLS PORTFÖY ALTINCI SERBEST FON(HİSSE SENEDİ YOĞUN
+FON)
+B-)Kurucunun Ünvanı :
+BULLS PORTFÖY YÖNETİMİ A.Ş.
+C-)Yöneticinin Ünvanı :
+BULLS PORTFÖY YÖNETİMİ A.Ş.
+D-)Toplam Değer/Net Varlık Değeri :
+1.111.944,89
+E-) Katılma Payı Sayısı :
+41.879.045,000
+F-)Fonun Kuruluş Tarihi :
+20 Ekim 2025
+G-)Fonun Süresi :
+Süresizdir.
+II-FONUN PERFORMANSINA İLİŞKİN BİLGİLER
+A-)Haftalık Pay Fiyatı (TL) : 0,026551
+B-)Önceki Hafta Pay Fiyatı (TL) : 0,026337
+C-)Haftalik Pay Fiyatı Artış Oranı (TL) : 0,81
+D-)Yılbaşına Göre Fiyat Artış Oranı : -98,19
+E-)Yıllık Pay Fiyatı Artış Oranı : -98,11
+F-)Haftalık Ortalama Portföydeki Menkul Kıymetler Yüzdesi
+a-)Hisse Senedi : 0,00
+b-)Hazine Bonosu : 0,00
+c-)Devlet Tahvili : 0,00
+d-)Özel Sektör Tahvili : 0,00
+e-)Kira Sertifikaları : 0,00
+f-)Finansman Bonusu : 0,00
+g-)TPP-TPP Borçlanma : 0,00
+g2-)BPP-BPP Borçlanma : 0,00
+h-)Opsiyon : 0,00
+i-) Varant : 0,00
+j-)Değerli Maden : 0,00
+k-)Mevduat : 100,00
+l-) Katilim Hesabı : 0,00
+m-)Diğer : 0,00
+n-)Teminat : 0,00
+o-)Yatırım Fonu : 0,00
+p-)Borsa Yatırım Fonu : 0,00
+r-)Repo-Trepo : 0,00
+s-)Taahhütlü Alış-Satış İşlemleri : 0,00
+t-) Vaad Sözleşmesi İşlemleri : 0.00
+G-)Haftalık Ortalama Portföy Devir Hızı (TL)
+a-)Hisse Senedi : 0,00
+b-)Hazine Bonosu : 0,00
+c-)Devlet Tahvili : 0,00
+d-)Opsiyon : 0,00
+e-)Varant : 0,00
+f-)Diğer : 5,01
+H-)Portföyün Ortalama Vadesi : 0,00
+I-)Katılma Payı İhraçlarından Kaynaklanan Nakit Girişleri (TL) : 0,00
+: 0,00
+III-FON PORTFÖY DEĞERİ TABLOSU
+VADEYE NOMİNAL FAİZ SATIN İÇ BORSA TOPLAMTOPLAM
+DÖVİZ İHRAÇCI VADE BİRİM ALIŞ REPO TEMİNAT NET DÖNÜŞ GÜNLÜK BR GRUP
+MENKUL KIYMET KALAN ISIN KODU FAİZ ÖDEME NOMİNAL DEĞER ALIŞ İSKONTO SÖZLEŞM TOPLAM DEĞER (FPD (FTD
+CİNSİ KURUM TARİHİ FİYATI TUTARI TUTARI DEĞER (%)
+GÜN ORANI SAYISI TARİHİ ORANI (%) E NO GÖRE) GÖRE)
+MEVDUAT
+T.C. ZİRAAT TL 14/12/26 0 36,00 2.299.906,11 11/12/26 2.306.711,31 36,000000 2.306.711,31 100,00 100,00 207,45
+BANKASI A.Ş.
+GRUP TOPLAMI 2.299.906,11 2.306.711,31 100,00 100,00 207,45
+GRUP TOPLAMI 2.299.906,11 2.306.711,31 100,00100,00207,45
+FON PORTFÖY DEĞERİ 2.306.711,31 100,00
+IV-FON TOPLAM DEĞERİ TABLOSU
+AÇIKLAMA TUTAR ORAN%
+BOS-BULLS PORTFÖY ALTINCI SERBEST FON(HİSSE SENEDİ YOĞUN FON)
+07/12/2026 - 11/12/2026
+IV-FON TOPLAM DEĞERİ TABLOSU
+AÇIKLAMA TUTAR ORAN%
+A-)FON PORTFÖY DEĞERİ 2.306.711,31 207,45 %
+B-)HAZIR DEĞERLER 0,00 0,00 %
+C-)ALACAKLAR 0,00 0,00 %
+D-)DİĞER VARLIKLAR 0,00 0,00 %
+E-)BORÇLAR -1.194.766,42 -107,45 %
+F-)İHTİYAT 0,00 0,00 %
+G-)VERGİ 0,00 0,00 %
+FON TOPLAM DEĞERİ 1.111.944,89 100,00 %
+V-HAFTA İÇİNDE YAPILAN GİDERLER
+AÇIKLAMA TUTAR ORAN%
+Portföye Alimlarda ve portföyden 0,00 0,0000 %
+Satimlarda Ödenen Komisyonlar
+Fon Yönetim Ücreti 669,85 0,0602 %
+Mevzuat Geregi Yapilmasi Zorunlu Tescil 2.928,94 0,2634 %
+ve Ilan Giderleri
+Kayda Alma Ücreti 4,34 0,0004 %
+Portföydeki Varliklarin Saklanmasi 1.150,55 0,1035 %
+Hizmetleri Için Ödenen Ücretler
+Fonun Mükellefi Oldugu Vergi Ödemeleri 791,00 0,0711 %
+Diger Harcamalar 1.464,19 0,1317 %
+7.008,87 0,6303 %
+VI-A-GEÇEN HAFTA İÇİNDE RÜÇHAN HAKKI KULLANIMI,BEDELSİZ HİSSE SENEDİ ALIMI, TEMMETTÜ VE ANAPARA TAHSİLATINA İLİŞKİN AÇIKLAMALAR
+Sirketin Unvani İşlem Tipi BDL-BDZ Tarihi Nominal Değeri TUTAR
+B-Geçen Hafta İçinde Yatırım Fonlarına İlişkin Mevzuatta Meydana Gelen Değişme ve Hukuki İhtilaflarla İlgili Açıklamalar

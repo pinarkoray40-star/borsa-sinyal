@@ -1,0 +1,84 @@
+MCU-AZİMUT PORTFÖY MUTLAK GETİRİ HEDEFLİ HİSSE SENEDİ SERBEST FON (HİSSE SENEDİ YOĞUN FON)
+05/10/2026 - 09/10/2026
+I-FONU TANITICI BİLGİLER
+A-)Fonun Adı : MCU-AZİMUT PORTFÖY MUTLAK GETİRİ HEDEFLİ HİSSE SENEDİ
+SERBEST FON (HİSSE SENEDİ YOĞUN FON)
+B-)Kurucunun Ünvanı :
+AZİMUT PORTFÖY YÖNETİMİ A.Ş.
+C-)Yöneticinin Ünvanı :
+AZİMUT PORTFÖY YÖNETİMİ A.Ş.
+D-)Toplam Değer/Net Varlık Değeri :
+235.666.623,87
+E-) Katılma Payı Sayısı :
+161.686.326,000
+F-)Fonun Kuruluş Tarihi :
+16 Temmuz 2025
+G-)Fonun Süresi :
+Süresizdir.
+II-FONUN PERFORMANSINA İLİŞKİN BİLGİLER
+A-)Haftalık Pay Fiyatı (TL) : 1,457554
+B-)Önceki Hafta Pay Fiyatı (TL) : 1,442406
+C-)Haftalik Pay Fiyatı Artış Oranı (TL) : 1,05
+D-)Yılbaşına Göre Fiyat Artış Oranı : 34,39
+E-)Yıllık Pay Fiyatı Artış Oranı : 34,06
+F-)Haftalık Ortalama Portföydeki Menkul Kıymetler Yüzdesi
+a-)Hisse Senedi : 83,19
+b-)Hazine Bonosu : 0,00
+c-)Devlet Tahvili : 0,00
+d-)Özel Sektör Tahvili : 0,00
+e-)Kira Sertifikaları : 0,00
+f-)Finansman Bonusu : 0,00
+g-)TPP-TPP Borçlanma : 0,00
+g2-)BPP-BPP Borçlanma : 0,00
+h-)Opsiyon : 1,79
+i-) Varant : 0,00
+j-)Değerli Maden : 0,00
+k-)Mevduat : 0,00
+l-) Katilim Hesabı : 0,00
+m-)Diğer : 0,00
+n-)Teminat : 10,22
+o-)Yatırım Fonu : 4,80
+p-)Borsa Yatırım Fonu : 0,00
+r-)Repo-Trepo : 0,00
+s-)Taahhütlü Alış-Satış İşlemleri : 0,00
+t-) Vaad Sözleşmesi İşlemleri : 0.00
+G-)Haftalık Ortalama Portföy Devir Hızı (TL)
+a-)Hisse Senedi : 0,00
+b-)Hazine Bonosu : 0,00
+c-)Devlet Tahvili : 0,00
+d-)Opsiyon : 0,02
+e-)Varant : 0,00
+f-)Diğer : 0,38
+H-)Portföyün Ortalama Vadesi :
+I-)Katılma Payı İhraçlarından Kaynaklanan Nakit Girişleri (TL) : 0,00
+: 0,00
+III-FON PORTFÖY DEĞERİ TABLOSU
+VADEYE NOMİNAL FAİZ SATIN İÇ BORSA TOPLAMTOPLAM
+DÖVİZ İHRAÇCI VADE BİRİM ALIŞ REPO TEMİNAT NET DÖNÜŞ GÜNLÜK BR GRUP
+MENKUL KIYMET KALAN ISIN KODU FAİZ ÖDEME NOMİNAL DEĞER ALIŞ İSKONTO SÖZLEŞM TOPLAM DEĞER (FPD (FTD
+CİNSİ KURUM TARİHİ FİYATI TUTARI TUTARI DEĞER (%)
+GÜN ORANI SAYISI TARİHİ ORANI (%) E NO GÖRE) GÖRE)
+HİSSE SENETLERİ
+Hisse Türk
+AKBNK TL AKBANK TRAAKBNK91N6 750.000,00 70,922429 02/10/26 67,850000 50.887.500,00 26,41 21,57 21,59
+T.A.Ş.
+YKBNK TL YAPI VE 4.000.000,00 34,739019 02/10/26 35,440000 141.760.000,00 73,59 60,09 60,15
+KREDİ
+TRAYKBNK91N6
+BANKASI
+A.Ş.
+GRUP TOPLAMI 4.750.000,00 192.647.500,00 100,00 81,66 81,74
+GRUP TOPLAMI 4.750.000,00 192.647.500,00 100,00 81,66 81,74
+TÜREV
+Futures
+Kısa
+F_AKBNK1026 TL F_AKBNK1026 7.500,00 69,550000 09/10/26 80105125 69,120000 51.840.000,00 0,00 0,00 0,00
+F_XU0301226 TL F_XU0301226 478,00 16.161,000000 09/10/26 80170126 16.161,000000 77.249.580,00 0,00 0,00 0,00
+F_YKBNK1026 TL F_YKBNK1026 40.000,00 36,340000 09/10/26 80105125 36,120000 144.480.000,00 0,00 0,00 0,00
+GRUP TOPLAMI 47.978,00 273.569.580,00 0,00 0,00 0,00
+Option
+Call Alım
+O_XU030E1226C1550 TL 31/12/26 O_XU030E1226C 1 500,00 1.000,000000 06/10/26 80170128 1.015,120000 5.075.600,00 100,00 2,15 2,15
+0.00 15500.00
+GRUP TOPLAMI 500,00 5.075.600,00 100,00 2,15 2,15
+GRUP TOPLAMI 48.478,00 278.645.180,00 100,00 2,15 2,15

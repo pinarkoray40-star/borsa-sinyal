@@ -1,0 +1,98 @@
+SBH-SPARTA PORTFÖY BİRİNCİ HİSSE SENEDİ SERBEST (TL) FON (HSYF)
+30/11/2026 - 04/12/2026
+I-FONU TANITICI BİLGİLER
+A-)Fonun Adı : SBH-SPARTA PORTFÖY BİRİNCİ HİSSE SENEDİ SERBEST (TL) FON (HSYF)
+B-)Kurucunun Ünvanı :
+SPARTA PORTFÖY YÖNETİMİ A.Ş.
+C-)Yöneticinin Ünvanı :
+SPARTA PORTFÖY YÖNETİMİ A.Ş.
+D-)Toplam Değer/Net Varlık Değeri :
+181,232,614.38
+E-) Katılma Payı Sayısı :
+95,776,303.000
+F-)Fonun Kuruluş Tarihi :
+10 Haziran 2025
+G-)Fonun Süresi :
+Süresizdir.
+II-FONUN PERFORMANSINA İLİŞKİN BİLGİLER
+A-)Haftalık Pay Fiyatı (TL) : 1.892249
+B-)Önceki Hafta Pay Fiyatı (TL) : 1.852664
+C-)Haftalik Pay Fiyatı Artış Oranı (TL) : 2.14
+D-)Yılbaşına Göre Fiyat Artış Oranı : 25.60
+E-)Yıllık Pay Fiyatı Artış Oranı : 29.69
+F-)Haftalık Ortalama Portföydeki Menkul Kıymetler Yüzdesi
+a-)Hisse Senedi : 86.42
+b-)Hazine Bonosu : 0.00
+c-)Devlet Tahvili : 0.00
+d-)Özel Sektör Tahvili : 0.00
+e-)Kira Sertifikaları : 0.00
+f-)Finansman Bonusu : 0.00
+g-)TPP-TPP Borçlanma : 0.00
+g2-)BPP-BPP Borçlanma : 0.00
+h-)Opsiyon : 0.00
+i-) Varant : 0.00
+j-)Değerli Maden : 0.00
+k-)Mevduat : 0.00
+l-) Katilim Hesabı : 0.00
+m-)Diğer : 0.00
+n-)Teminat : 0.00
+o-)Yatırım Fonu : 13.58
+p-)Borsa Yatırım Fonu : 0.00
+r-)Repo-Trepo : 0.00
+s-)Taahhütlü Alış-Satış İşlemleri : 0.00
+t-) Vaad Sözleşmesi İşlemleri : 0
+G-)Haftalık Ortalama Portföy Devir Hızı (TL)
+a-)Hisse Senedi : 0.00
+b-)Hazine Bonosu : 0.00
+c-)Devlet Tahvili : 0.00
+d-)Opsiyon : 0.00
+e-)Varant : 0.00
+f-)Diğer : 0.03
+H-)Portföyün Ortalama Vadesi :
+I-)Katılma Payı İhraçlarından Kaynaklanan Nakit Girişleri (TL) : 372.80
+: 4,099,100.49
+III-FON PORTFÖY DEĞERİ TABLOSU
+07/12/2026 09:38
+MENKUL KIYMET D C Ö İN V S İZ İ İHRAÇCI KURUM T V A A R D İH E İ V K A G A D Ü L E A N Y N E ISIN KODU N O O F R M A A İ İ N Z N A I L Ö S F D A A E Y İ M I Z S E I NOMİNAL DEĞER BİR F İ İ M YA A T L I IŞ T S A A A L R T I İ Ş I H N İ O İS R K A O İ N Ç N I T (% O ) REP T O U T T E A M R İ I NAT BORSA SÖZLEŞME NO NE T T U D T Ö AR N I ÜŞ GÜ D N E L Ğ Ü E K R BR TOPLAM DEĞER G ( R % U ) P T G O ( Ö F P P R L D A E M ) T G O ( Ö F P T R L D A E M )
+HİSSE SENETLERİ
+Hisse Türk
+ATAGY TL YA A T T IR A I M G A O Y R R T İ A M K E L N IĞ KU I A L . Ş. TRAATAYO91Q1 1,500,000.00 12.488924 10/11/26 8010051114084928810060 6.100000 9,150,000.00 5.79 5.04 5.05
+BMSCH TL BMS V Ç E E L T İ İ K C A H R A E S T IR A S .Ş A . NAYİ TREBMSC00018 150,000.00 14.440188 17/11/26 8010051114173464280060 7.300000 1,095,000.00 0.69 0.60 0.60
+DMSAS TL D M E A M M İ Ü SA LL Ş E D R Ö İ S K A Ü N M A E Y M İ A A . Y Ş E . TRADMSAS91E9 3,962,523.00 7.168100 04/12/26 8010051750013788632370060 6.300000 24,963,894.90 15.80 13.76 13.77
+DMSAS TL D M E A M M İ Ü SA LL Ş E D R Ö İ S K A Ü N M A E Y M İ A A . Y Ş E . TRADMSAS91E9 2,000.00 7.167214 03/12/26 8010051750013846132330060 6.300000 12,600.00 0.01 0.01 0.01
+ÖZYAŞAR TEL VE
+OZYSR TL GALVANİZLEME SANAYİ TREOZYS00025 8,298,103.40 12.444227 04/12/26 80100511000115719901230060 14.790000 122,728,949.29 77.71 67.65 67.72
+A.Ş.
+GRUP TOPLAMI 13,912,626.40 157,950,444.19 100.00 87.06 87.15
+GRUP TOPLAMI 13,912,626.40 157,950,444.19 100.00 87.06 87.15
+DİĞER
+Y.Fonu Türk
+S A G A T İR H V İ E Ş - N İ S M A P S A S E R A R T V M A U A N P Y M O E R A S T V İ F Y E Ö A H Y T A I Y R V Ö I A M N C E F IL T I İ K M İ A.Ş. TL SP Y A Ö R N T E A T P İM O İ R A T . F Ş Ö . Y TRYSPRT00100 10,000.00 1,001.867681 03/07/26 1,154.918246 11,549,182.46 49.21 6.37 6.37
+S B FO P İR F N İN U - C S İ P G A İ R R T İŞ A İ M P O S R E T R F M Ö A Y Y Y E Ö Sİ N Y E A T T İM IR İ I A M . Ş. TL SP Y A Ö R N T E A T P İM O İ R A T . F Ş Ö . Y TRYSPRT00076 474.00 13.856603 30/11/26 10.260725 4,863.58 0.02 0.00 0.00
+S P P İY P A - S S A P S A I ( R T T L A ) F P O O N R U TFÖY BİRİNCİ PARA TL SP Y A Ö R N T E A T P İM O İ R A T . F Ş Ö . Y TRYSPRT00027 6,716,194.00 1.682433 04/12/26 1.774121 11,915,340.82 50.77 6.57 6.57
+GRUP TOPLAMI 6,726,668.00 23,469,386.86 100.00 12.94 12.94
+GRUP TOPLAMI 6,726,668.00 23,469,386.86 100.00 12.94 12.94
+FON PORTFÖY DEĞERİ 181,419,831.05 100.00
+IV-FON TOPLAM DEĞERİ TABLOSU
+AÇIKLAMA TUTAR ORAN%
+A-)FON PORTFÖY DEĞERİ 181,419,831.05 100.10 %
+B-)HAZIR DEĞERLER 82,877.32 0.05 %
+C-)ALACAKLAR 12,620.00 0.01 %
+D-)DİĞER VARLIKLAR 0.00 0.00 %
+E-)BORÇLAR -282,713.99 -0.16 %
+F-)İHTİYAT 0.00 0.00 %
+G-)VERGİ 0.00 0.00 %
+FON TOPLAM DEĞERİ 181,232,614.38 100,00 %
+V-HAFTA İÇİNDE YAPILAN GİDERLER
+AÇIKLAMA TUTAR ORAN%
+Portföye Alımlarda ve portföyden Satımlarda Ödenen Komisyonlar 67.56 0.0000 %
+Fon Portföyünün Yönetimi İle İlgili Ödenecek Fon İşletim Giderleri 62,044.19 0.0342 %
+Kayda Alma Ücreti 706.27 0.0004 %
+Portföydeki Varlıkların Saklanması Hizmetleri İçin Ödenen Ücretler 14,802.96 0.0082 %
+Fonun Mükellefi Olduğu Vergi Ödemeleri 1,127.60 0.0006 %
+Bağımsız Denetim Kuruluşlarına Ödenen Denetim Ücreti 1,380.89 0.0008 %
+Diğer Harcamalar 3,315.95 0.0018 %
+83,445.42 0.0460 %
+VI-A-GEÇEN HAFTA İÇİNDE RÜÇHAN HAKKI KULLANIMI,BEDELSİZ HİSSE SENEDİ ALIMI, TEMMETTÜ VE ANAPARA TAHSİLATINA İLİŞKİN AÇIKLAMALAR
+Sirketin Unvani İşlem Tipi BDL-BDZ Tarihi Nominal Değeri TUTAR
+B-Geçen Hafta İçinde Yatırım Fonlarına İlişkin Mevzuatta Meydana Gelen Değişme ve Hukuki İhtilaflarla İlgili Açıklamalar
