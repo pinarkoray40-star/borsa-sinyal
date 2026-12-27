@@ -23,7 +23,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: fon-${{ matrix.donem }}
-          path: fon_veri/
+          path: |
+            fon_veri/${{ matrix.donem }}.csv
+            fon_veri/${{ matrix.donem }}_durum.csv
   kaydet:
     needs: topla
     if: ${{ !cancelled() }}
