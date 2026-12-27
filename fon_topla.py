@@ -1,5 +1,7 @@
 """Fon Radari veri toplayici: KAP'taki aylik hisse fonu "Portfoy Dagilim Raporu" PDF'lerinden
 her fonun elindeki hisseleri okur.
+durum sutunu: tamam = satirlarin toplami rapordaki toplamla tutuyor; eksik = tutmuyor.
+yuzde sutunu = hissenin tutari / fonun toplam degeri. bist_symbols.txt ayni klasorde olmali.
 Kullanim: python fon_topla.py --donem 2026-11
 Cikti: fon_veri/<donem>.csv (fon-hisse satirlari), fon_veri/<donem>_durum.csv (hangi fon okundu).
 kap_probe2.py ayni klasorde olmali. Yatirim tavsiyesi degildir."""
@@ -25,57 +27,160 @@ LISTE = kp.BASE + "/tr/api/disclosure/funds/byCriteria"
 TARAMA_GUN = 16          # donemi izleyen ayin ilk kac gunu taranacak
 AZAMI_SAYFA = 40
 
-# Yaygin bicim: "AKBNK TL AKBANK TRAAKBNK91N6 8.000,00 54,170093 27/11/26 80100511 59,45 475.627,00 25,94 24,09 23,94"
-SATIR_A = re.compile(
-    r"^([A-Z][A-Z0-9]{2,5})(?:\.E)? (?:TL|TRY) .*?(-?[\d.]*\d,\d\d) [\d.]*\d,\d{4,} \d\d/\d\d/\d\d \S+ "
-    r"[\d.]*\d,\d+ (-?[\d.]*\d,\d\d) -?[\d.]*\d,\d\d -?[\d.]*\d,\d\d (-?[\d.]*\d,\d\d)\b")
-# Ikinci bicim: "TRY AKBANK T.A.S. 0 AKBNK 0.00 0 424,300.00 70.32 29/09/2026 ... 25,224,635.00 4.79% 4.70% 4.78"
-SATIR_B = re.compile(
-    r"^TRY .*? \d+ ([A-Z][A-Z0-9]{2,5}) [\d.]+ \d+ (-?[\d,]*\d\.\d\d) [\d,]*\d\.\d+ \d\d/\d\d/\d{4} .*?"
-    r"(-?[\d,]*\d\.\d\d) -?[\d.]+% -?[\d.]+% (-?[\d.]+)$")
-BASLIK = re.compile(r"H[İIi]SSE SENETLER[İIi]")
-TOPLAM = re.compile(r"^GRUP TOPLAMI (-?[\d.,]+) (-?[\d.,]+)")
+TARIH = re.compile(r"\d{1,2}[./]\d\d[./](?:20\d\d|\d\d)")
+ISIN = re.compile(r"\bTR[AET][A-Z0-9]{8,9}\b")
+SAYI = {
+    "tr": re.compile(r"-?(?:\d{1,3}(?:\.\d{3})+|\d+)(?:,(?:\d{6}|\d{1,5}(?!\d)|\d+))?"),
+    "en": re.compile(r"-?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.(?:\d{6}|\d{1,5}(?!\d)|\d+))?"),
+}
+ZIRAAT = re.compile(r"^[A-Z][A-Z0-9]{3,5}\.E .*?(?<= )((?:\d )?\d{1,3}(?:\.\d{3})+(?:,\d*)?) \d+,\d{5,6} (\d+,\d{4,6}) \d{1,3}\.\d{3}\.\d*(?= )")
+BASLIK = re.compile(r"H[İIi]SSE SENETLER[İIi]|^A\s?[.)-]\s?PAY\b|^HİSSE\b|^Hisse Senedi$|PORTFÖY DEĞER[İI] TABLOSU", re.M)
+TOPLAM_SATIRI = re.compile(r"TOPLAM|Toplam")
 
 
-def sayi_tr(x):
-    return float(x.replace(".", "").replace(",", "."))
+def semboller_oku():
+    with open("bist_symbols.txt", encoding="utf-8") as f:
+        kodlar = {t.upper().replace(".IS", "") for t in re.split(r"[\s,;]+", f.read()) if t.strip()}
+    return kodlar
 
 
-def sayi_en(x):
-    return float(x.replace(",", ""))
+SEMBOLLER = semboller_oku()
+
+
+def bicim(metin):
+    """Rapor Turkce (1.234,56) mi Ingilizce (1,234.56) mi yaziyor."""
+    if len(re.findall(r"^[A-Z0-9]{4,6}\.E .* \d+,\d{4,6} ", metin, re.M)) > 3:
+        return "tr"
+    tr = len(re.findall(r"\d\.\d{3},\d\d(?!\d)", metin))
+    en = len(re.findall(r"\d,\d{3}\.\d\d(?!\d)", metin))
+    tr += len(re.findall(r"\d,\d{6}(?!\d)", metin))     # 6 haneli ondalik fiyat (Ziraat)
+    en += len(re.findall(r"\d\.\d{6}(?!\d)", metin))
+    return "en" if en > tr else "tr"
+
+
+def cevir(x, dil):
+    x = x.replace(".", "").replace(",", ".") if dil == "tr" else x.replace(",", "")
+    try:
+        return float(x)
+    except ValueError:
+        return float("nan")
+
+
+def kod_bul(satir):
+    # yeni halka arzlar sembol listesinde olmayabilir: kesin bicimlerde listeye bakma
+    m = (re.match(r"^(?:Tem\.Ver\. )?([A-Z][A-Z0-9]{3,5}) (?:TL|TRY) ", satir)
+         or re.match(r"^([A-Z][A-Z0-9]{3,5})\.E ", satir)
+         or re.match(r"^TRY .*? 0 ([A-Z][A-Z0-9]{3,5}) [\d.,]+ \d+ ", satir))
+    if m:
+        return m.group(1)
+    for desen in (r"^(?:Tem\.Ver\. |Pay )?([A-Z][A-Z0-9]{3,5})(?:\.E)?(?= )", r" \d+ ([A-Z][A-Z0-9]{3,5}) "):
+        m = re.search(desen, satir)
+        if m and m.group(1) in SEMBOLLER:
+            return m.group(1)
+    for m in re.finditer(r"\b([A-Z][A-Z0-9]{3,5})(?:\.E)?\b", satir):
+        if m.group(1) in SEMBOLLER and (ISIN.search(satir) or satir.startswith(("TRY", "TL"))):
+            return m.group(1)
+    return None
+
+
+def satir_oku(satir, dil):
+    """(adet, tutar) ya da None. Temel kural: adet x gunluk fiyat = toplam deger."""
+    z = ZIRAAT.match(satir)     # sutunlar alt satira tasiyor: deger = adet x gunluk fiyat
+    if z:
+        adet = float(z.group(1).split(",")[0].replace(".", "").replace(" ", ""))
+        return adet, round(adet * float(z.group(2).replace(",", ".")), 2)
+    kod_siz = TARIH.sub(" ", ISIN.sub(" ", satir))
+    ham = SAYI[dil].findall(kod_siz)
+    try:
+        s = [cevir(x, dil) for x in ham]
+    except ValueError:
+        return None
+    ondalik = "," if dil == "tr" else "."
+    n = len(s)
+    for k in range(n - 1, 1, -1):                 # deger
+        if abs(s[k]) < 10 or ondalik not in ham[k]:
+            continue
+        for j in range(k - 1, 0, -1):             # fiyat
+            if s[j] <= 0 or ondalik not in ham[j]:
+                continue
+            for i in range(j):                    # adet
+                if abs(s[i]) >= 1 and abs(s[i] * s[j] - s[k]) <= max(0.02, abs(s[k]) * 2e-5):
+                    return s[i], s[k]
+    # sonda yuzdeler: ... deger grup% toplam% [net%]
+    m = re.search(r"(-?[\d.,]*\d[.,]\d\d)\s+%?\s?-?\d{1,3}[.,]\d\d\s?%?(?:\s+-?\d{1,3}[.,]\d\d\s?%?){0,2}$", kod_siz)
+    if m and n >= 3:
+        tutar = cevir(m.group(1), dil)
+        adet = next((x for x in s if abs(x) >= 1), None)
+        if adet is not None and adet != tutar and abs(tutar) >= 100:
+            return adet, tutar
+    # yalniz adet ve deger veren listeler (kod, ad, adet, tutar, [yuzde])
+    m = re.search(r" (-?[\d.,]*\d[.,]\d\d) (-?[\d.,]*\d[.,]\d\d)(?: %?-?\d{1,3}[.,]\d+%?)?$", kod_siz)
+    if m:
+        adet, tutar = cevir(m.group(1), dil), cevir(m.group(2), dil)
+        if adet and 0.3 < tutar / adet < 100000:
+            return adet, tutar
+    return None
+
+
+def toplam_tutuyor(satir, toplam, dil):
+    for x in SAYI[dil].findall(satir):
+        try:
+            v = cevir(x, dil)
+        except ValueError:
+            continue
+        if abs(v - toplam) <= max(1.0, abs(toplam) * 0.005):
+            return True
+    # Ziraat: toplam sag taraftan kesik yazilmis (orn "436.874.")
+    bas = str(int(abs(toplam)))
+    return any(len(p) >= 6 and bas.startswith(p) and len(bas) - len(p) <= 3
+               for p in (re.sub(r"\D", "", t) for t in re.findall(r"\d{1,3}(?:\.\d{3})+\.(?!\d)", satir)))
+
+
+def fon_degeri(metin, dil):
+    m = re.search(r"(?:TOPLAM DEĞER\s?/\s?NET|Toplam Değer\s?/\s?Net|FON TOPLAM DEĞERİ|D\. TOPLAM DEĞER: \(TL\))"
+                  r"[^\d\n]*(\d[\d.,]*\d)", metin)
+    if not m:
+        return None
+    try:
+        return cevir(m.group(1), dil)
+    except ValueError:
+        return None
 
 
 def oku(metin):
-    """Hisse bolumunu okur: ({kod: [adet, tutar, yuzde]}, rapordaki grup toplami)."""
-    hisse, icinde, rapor_toplami = {}, False, None
-    for satir in metin.splitlines():
-        satir = satir.strip()
-        if not icinde:
-            # tablo basligi "A) HİSSE SENETLERİ" ya da tek basina "HİSSE SENETLERİ"
-            if BASLIK.search(satir) and len(satir) < 25:
-                icinde = True
+    """({kod: [adet, tutar, yuzde]}, durum). durum: tamam / eksik / okunamadi."""
+    dil = bicim(metin)
+    satirlar = [x.strip() for x in metin.replace("Ġ", "İ").splitlines()]
+    en_iyi = {}
+    for bas, s0 in enumerate(satirlar):
+        if not (BASLIK.search(s0) and len(s0) < 60):
             continue
-        t = TOPLAM.match(satir)
-        if t:
-            ham = t.group(2)
-            rapor_toplami = sayi_tr(ham) if re.search(r",\d\d$", ham) else sayi_en(ham)
-            break
-        m, cevir = SATIR_A.match(satir), sayi_tr
-        if not m:
-            m, cevir = SATIR_B.match(satir), sayi_en
-        if m:
-            d = hisse.setdefault(m.group(1), [0.0, 0.0, 0.0])
-            d[0] += cevir(m.group(2))     # eksi satirlar (valorde satis) net dusulur
-            d[1] += cevir(m.group(3))
-            d[2] += cevir(m.group(4))
-    return hisse, rapor_toplami
+        hisse, toplam = {}, 0.0
+        for satir in satirlar[bas + 1:]:
+            if TOPLAM_SATIRI.search(satir):
+                if hisse and toplam_tutuyor(satir, toplam, dil):
+                    return yuzdele(hisse, metin, dil), "tamam"
+                continue
+            kod = kod_bul(satir)
+            sonuc = satir_oku(satir, dil) if kod else None
+            if sonuc:
+                d = hisse.setdefault(kod, [0.0, 0.0, 0.0])
+                d[0] += sonuc[0]
+                d[1] += sonuc[1]
+                toplam += sonuc[1]
+        if len(hisse) > len(en_iyi):
+            en_iyi = hisse
+    if not en_iyi:
+        return {}, "okunamadi"
+    return yuzdele(en_iyi, metin, dil), "eksik"
 
 
-def kontrol(hisse, rapor_toplami):
-    if not hisse or not rapor_toplami:
-        return "okunamadi"
-    fark = abs(sum(v[1] for v in hisse.values()) - rapor_toplami) / abs(rapor_toplami)
-    return "tamam" if fark < 0.01 else "eksik"
+def yuzdele(hisse, metin, dil):
+    """Yuzde = hissenin tutari / fonun toplam degeri."""
+    deger = fon_degeri(metin, dil) or sum(v[1] for v in hisse.values())
+    for v in hisse.values():
+        v[2] = v[1] / deger * 100 if deger else 0.0
+    return hisse
 
 
 def istek(s, yontem, url, **kw):
@@ -105,42 +210,52 @@ def liste(s, gun):
 
 
 def pdf_metin(icerik):
-    """Hisse tablosu bitince durur (buyuk PDF'lerde sure kazandirir)."""
+    """Hisse toplami tutunca durur (buyuk PDF'lerde sure kazandirir)."""
     parcalar = []
     with pdfplumber.open(io.BytesIO(icerik)) as pdf:
         for sayfa in pdf.pages[:AZAMI_SAYFA]:
             parcalar.append(sayfa.extract_text() or "")
             sayfa.close()
-            if oku("\n".join(parcalar))[1] is not None:
+            if oku("\n".join(parcalar))[1] == "tamam":
                 break
     return "\n".join(parcalar)
 
 
 def rapor_oku(s, idx):
-    r = istek(s, "GET", f"{kp.BASE}/tr/Bildirim/{idx}")
-    if r is None:
-        return {}, "indirilemedi"
-    linkler = sorted(set(re.findall(r"/tr/api/file/download/[0-9a-fA-F]+", r.text)))
-    sonuc, durum = {}, "ek yok"
-    for u in linkler[:2]:
+    for deneme in range(3):       # KAP bazen sayfayi ek linki olmadan donduruyor
+        r = istek(s, "GET", f"{kp.BASE}/tr/Bildirim/{idx}")
+        if r is None:
+            return {}, "indirilemedi"
+        linkler = sorted(set(re.findall(r"/tr/api/file/download/[0-9a-fA-F]+", r.text)))
+        if linkler:
+            break
+        time.sleep(5 * (deneme + 1))
+    else:
+        return {}, "ek yok"
+    en_iyi, en_durum = {}, "okunamadi"
+    for u in linkler[:4]:
         e = istek(s, "GET", kp.BASE + u)
         if e is None:
-            durum = "indirilemedi"
+            en_durum = en_durum if en_iyi else "indirilemedi"
             continue
         bas = e.content.find(b"%PDF", 0, 2048)   # KAP eki Java sarmaliyla veriyor
         if bas < 0:
-            durum = "PDF degil"
+            en_durum = en_durum if en_iyi else "PDF degil"
             continue
         try:
-            hisse, toplam = oku(pdf_metin(e.content[bas:]))
+            metin = pdf_metin(e.content[bas:])
         except Exception as hata:  # noqa: BLE001
-            durum = "PDF acilmadi"
+            en_durum = en_durum if en_iyi else "PDF acilmadi"
             print("  PDF acilmadi", idx, type(hata).__name__)
             continue
-        durum = kontrol(hisse, toplam)
-        if hisse:
+        hisse, durum = oku(metin)
+        if durum == "tamam":
             return hisse, durum
-    return sonuc, durum
+        if len(hisse) > len(en_iyi):
+            en_iyi, en_durum = hisse, durum
+        elif not en_iyi and len(metin.strip()) < 50:
+            en_durum = "taranmis PDF"
+    return en_iyi, en_durum
 
 
 def tarama_gunleri(donem, bugun=None):
