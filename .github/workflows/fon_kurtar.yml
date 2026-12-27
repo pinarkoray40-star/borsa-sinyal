@@ -1,0 +1,32 @@
+name: Fon kurtar
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  kurtar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Artifactleri indir ve dogru dosyalari al
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          ID=$(gh run list --workflow=fon_topla.yml --limit 30 --json databaseId,number -q '.[] | select(.number==3) | .databaseId')
+          echo "Kosu: $ID"
+          gh run download "$ID" -D /tmp/fon
+          for d in /tmp/fon/fon-*; do
+            donem=${d##*/fon-}
+            cp "$d/$donem.csv" "$d/${donem}_durum.csv" fon_veri/
+            echo "alindi $donem"
+          done
+      - name: Repoya yaz
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add fon_veri
+          git commit -m "Fon verisi kurtarildi" || exit 0
+          git pull --rebase
+          git push
