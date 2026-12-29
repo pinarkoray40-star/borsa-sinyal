@@ -17,9 +17,15 @@ her ayarda SAĞLAM çıkan "işlem hacmi yüksek + piramit" kuralı):
   dayanıklılık: SADECE BİLGİ (8 Aralık 2026'da eklendi), alım kuralını ve portföyü DEĞİŞTİRMEZ. Her sinyale sinyal günü
               dayanıklılık sırası yazılır, 90 ve üstü yıldızlıdır (testlerde geçmedi, yeni veriyle izleniyor).
               Kapı kapalıyken gelen yıldızlı sinyaller "izleme" listesinde tek tek takip edilir (ek alım yok).
+  fon alıyor: SADECE BİLGİ (29 Aralık 2026'da eklendi), alım kuralını ve portföyü DEĞİŞTİRMEZ. Sinyal gününden ÖNCE
+              görülebilen son "Fon Radarı" listesinde (fon_radar.json) olan hisse işaretlenir. 29.12.2026'dan sonraki
+              teyitli sinyallerin hepsi (alınsın alınmasın) "fonlu / fonsuz" diye ayrı ayrı izlenir.
 Portföy, eldeki verideki ilk sinyalden başlatılır (geçmiş simülasyon) ve her gün devam eder; canlı başlangıç
 03.12.2026'dan sonraki işlemler "canlı" işaretlenir. Kayıt tutmaz: her seferinde günlük veriden yeniden hesaplanır.
 """
+import json
+import os
+
 import numpy as np
 import pandas as pd
 
@@ -27,7 +33,10 @@ import buyuk as BY
 
 PARAM = {"K": 20, "sl": 25.0, "hold": 252, "cooldown": 21, "delay": 1, "pyr": 1.5, "cost": 0.8,
          "teyit": 0.0, "genislik": 40.0, "live_from": "2026-12-03",
-         "yildiz": 90, "izle_from": "2026-12-08"}
+         "yildiz": 90, "izle_from": "2026-12-08",
+         "fon_from": "2026-12-29", "fon_gun": 45}
+
+FON_DOSYA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fon_radar.json")
 
 
 def _bist(close):
@@ -49,6 +58,32 @@ def _dayaniklilik(close):
     except Exception as exc:
         print("kuyruk2: dayanıklılık hesaplanamadı:", exc)
         return None
+
+
+def _fon_listeleri():
+    """fon_radar.json -> [(görülebildiği gün, dönem, {hisse: (net, seri)})], eskiden yeniye."""
+    try:
+        with open(FON_DOSYA, encoding="utf-8") as f:
+            data = json.load(f)
+        return sorted(((pd.Timestamp(x["kayit"]), x["donem"],
+                        {h["s"]: (h["net"], h.get("seri", 1)) for h in x["hisseler"]})
+                       for x in data["lists"]), key=lambda v: (v[0], v[1]))
+    except Exception as exc:
+        print("kuyruk2: fon_radar.json okunamadı:", exc)
+        return []
+
+
+def _fon(listeler, symbol, gun, P):
+    """Sinyal gününden önce görülebilen son liste. Liste yoksa ya da eskiyse None (bilinmiyor)."""
+    gun = pd.Timestamp(gun)
+    onceki = [v for v in listeler if v[0] < gun]
+    if not onceki or (gun - onceki[-1][0]).days > P["fon_gun"]:
+        return None
+    _, donem, hisseler = onceki[-1]
+    if symbol not in hisseler:
+        return {"fon": False}
+    net, seri = hisseler[symbol]
+    return {"fon": True, "fon_net": net, "fon_seri": seri, "fon_donem": donem}
 
 
 def _izle(rec, C, Cf, t, j, T, P, ds):
@@ -116,6 +151,8 @@ def kuyruk2_block(close: pd.DataFrame, volume: pd.DataFrame, now=None, P: dict =
 
     DR = _dayaniklilik(close)
     by_day, waiting, teyitsiz, kapi_list, izleme = {}, [], [], [], []
+    FON = _fon_listeleri()
+    fon_izle = []
     teyit = P.get("teyit")
     for i, j in sig:
         t = i + P["delay"]
@@ -125,6 +162,7 @@ def kuyruk2_block(close: pd.DataFrame, volume: pd.DataFrame, now=None, P: dict =
         if DR is not None and np.isfinite(DR[i, j]):
             rec["dn"] = int(DR[i, j] + 1e-9)
             rec["yildiz"] = bool(DR[i, j] >= P["yildiz"])
+        rec.update(_fon(FON, cols[j], dates[i].date(), P) or {})
         if teyit is not None and np.isfinite(C[i, j]):
             rec["teyit_px"] = round(float(C[i, j]) * (1 + teyit / 100.0), 2)
         if t >= T:
@@ -146,6 +184,10 @@ def kuyruk2_block(close: pd.DataFrame, volume: pd.DataFrame, now=None, P: dict =
                     rec.update({"st": "teyitsiz", "edate": ds(t)})
                     teyitsiz.append(rec)
                     continue
+        if "fon" in rec and rec["date"] >= P["fon_from"]:
+            w = _izle(rec, C, Cf, t, j, T, P, ds)
+            if w:
+                fon_izle.append(w)
         if kapali[t]:
             rec.update({"st": "kapı kapalı", "edate": ds(t),
                         "genislik": round(float(gen[t]), 1) if np.isfinite(gen[t]) else None})
@@ -281,7 +323,9 @@ def kuyruk2_block(close: pd.DataFrame, volume: pd.DataFrame, now=None, P: dict =
     yeni = [r for r in done + opn if r["date"] >= P["izle_from"] and "yildiz" in r]
     karne = {"yildiz": _ozet([r for r in yeni if r["yildiz"]]), "diger": _ozet([r for r in yeni if not r["yildiz"]]),
              "izleme": _ozet([r for r in izleme if r["yeni"]])}
-    return {"izleme": izleme[:100], "karne": karne, "params": P, "last_bar": f"{dates[-1]:%Y-%m-%d}", "dropped_partial": dropped,
+    fon_karne = {"var": _ozet([r for r in fon_izle if r["fon"]]), "yok": _ozet([r for r in fon_izle if not r["fon"]])}
+    fon_son = {"donem": FON[-1][1], "kayit": f"{FON[-1][0]:%Y-%m-%d}"} if FON else None
+    return {"fon_karne": fon_karne, "fon_son": fon_son, "izleme": izleme[:100], "karne": karne, "params": P, "last_bar": f"{dates[-1]:%Y-%m-%d}", "dropped_partial": dropped,
             "stats": stats, "path": path, "bpath": bp, "yearly": yearly, "free": free,
             "waiting": sorted(waiting, key=lambda r: -(r["vol_mn"] or -1)),
             "open": sorted([r for r in trades if r["st"] == "açık"], key=lambda r: -r["pnl"]),
