@@ -28,10 +28,12 @@
 
   const dn = e => e.dn == null ? "" : `<span class="tag">${e.yildiz ? "⭐ " : ""}dayanıklılık ${e.dn}</span>`;
 
+  const fn = e => !e.fon ? "" : `<span class="tag">🏦 Fon alıyor +${e.fon_net}${e.fon_seri >= 2 ? " · " + e.fon_seri + (e.fon_seri >= 3 ? "+" : "") + " ay" : ""}</span>`;
+
   function rowWatch(e) {
     const lbl = e.st === "açık" ? "İzlemede" : e.st === "stop" ? "İzleyen stop" : "Süre doldu";
     return `<details class="row"><summary>
-      <div><span class="badge ${e.st === "açık" ? "BEKLE" : "SAT"}">${lbl}</span><span class="sym">${e.symbol}</span>${dn(e)}${e.yeni ? '<span class="tag">yeni veri</span>' : '<span class="tag">geçmiş</span>'}
+      <div><span class="badge ${e.st === "açık" ? "BEKLE" : "SAT"}">${lbl}</span><span class="sym">${e.symbol}</span>${dn(e)}${fn(e)}${e.yeni ? '<span class="tag">yeni veri</span>' : '<span class="tag">geçmiş</span>'}
         <div class="meta">giriş ${dmy(e.edate)} ${nf(e.entry)} · ${e.st === "açık" ? "şimdi" : "çıkış " + dmy(e.xdate)} ${nf(e.cur)} · ${e.days} gün</div></div>
       <div class="px"><span class="${sgn(e.pnl)}">${pct(e.pnl, 1)}</span><div class="meta">${e.st === "açık" ? "stop " + nf(e.stop_px) : "kapandı"}</div></div>
     </summary><div class="detail"><ul class="why">
@@ -57,7 +59,7 @@
       : e.ek_miss ? `<li>Fiyat ${dmy(e.ek_miss)} günü 1,5 kata çıktı ama nakit yetmediği için ek alım yapılamadı.</li>`
       : `<li>Ek alım seviyesi: kapanış <b>${nf(e.ek_px_hedef)}</b> ve üstü (giriş × 1,5). O gün kapanıştan bir pay daha eklenir.</li>`;
     return `<details class="row"><summary>
-      <div><span class="badge BEKLE">Portföyde</span><span class="sym">${e.symbol}</span>${tag(e)}${dn(e)}${ek}
+      <div><span class="badge BEKLE">Portföyde</span><span class="sym">${e.symbol}</span>${tag(e)}${dn(e)}${fn(e)}${ek}
         <div class="meta">giriş ${dmy(e.edate)} ${nf(e.entry)} · şimdi ${nf(e.cur)} · ağırlık %${nf(e.now_w, 1)}</div></div>
       <div class="px"><span class="${sgn(e.pnl)}">${pct(e.pnl, 1)}</span><div class="meta">stop ${nf(e.stop_px)}</div></div>
     </summary><div class="detail"><ul class="why">
@@ -69,7 +71,7 @@
 
   function rowWait(e, free) {
     return `<details class="row"><summary>
-      <div><span class="badge ${e.slot ? "AL" : "BEKLE"}">${e.slot ? "Giriş " + ertesi(e.date) : "Yer yok"}</span><span class="sym">${e.symbol}</span>${tag(e)}${dn(e)}
+      <div><span class="badge ${e.slot ? "AL" : "BEKLE"}">${e.slot ? "Giriş " + ertesi(e.date) : "Yer yok"}</span><span class="sym">${e.symbol}</span>${tag(e)}${dn(e)}${fn(e)}
         <div class="meta">sinyal ${dmy(e.date)} · kapanış ${nf(e.sig_px)} · hacim ${mn(e.vol_mn)}</div></div>
       <div class="px">—<div class="meta">${free} boş yer</div></div>
     </summary><div class="detail"><ul class="why">
@@ -81,7 +83,7 @@
   function rowDone(e) {
     const lbl = e.st === "stop" ? "İzleyen stop" : "Süre doldu";
     return `<details class="row"><summary>
-      <div><span class="badge SAT">${lbl}</span><span class="sym">${e.symbol}</span>${tag(e)}${dn(e)}${e.ek_date ? '<span class="tag">ek alındı</span>' : ""}
+      <div><span class="badge SAT">${lbl}</span><span class="sym">${e.symbol}</span>${tag(e)}${dn(e)}${fn(e)}${e.ek_date ? '<span class="tag">ek alındı</span>' : ""}
         <div class="meta">giriş ${dmy(e.edate)} ${nf(e.entry)} · çıkış ${dmy(e.xdate)} ${nf(e.xpx)} · ${e.days} gün</div></div>
       <div class="px"><span class="${sgn(e.pnl)}">${pct(e.pnl, 1)}</span><div class="meta">%${nf(e.w, 1)} ağırlık</div></div>
     </summary><div class="detail"><ul class="why">
@@ -93,7 +95,7 @@
   function rowSkip(e) {
     const z = e.st === "zaten", k = e.st === "kapı kapalı";
     return `<details class="row"><summary>
-      <div><span class="badge BEKLE">${z ? "Zaten portföyde" : k ? "Kapı kapalı" : "Atlandı"}</span><span class="sym">${e.symbol}</span>${tag(e)}${dn(e)}
+      <div><span class="badge BEKLE">${z ? "Zaten portföyde" : k ? "Kapı kapalı" : "Atlandı"}</span><span class="sym">${e.symbol}</span>${tag(e)}${dn(e)}${fn(e)}
         <div class="meta">sinyal ${dmy(e.date)} · kapanış ${nf(e.sig_px)} · hacim ${mn(e.vol_mn)}</div></div>
       <div class="px">—<div class="meta">${dmy(e.edate)}</div></div>
     </summary><div class="detail"><ul class="why"><li>${z
@@ -139,6 +141,15 @@
     }
     else list = D.waiting.filter(e => e.live).map(e => rowWait(e, D.free)).concat(
       D.open.filter(e => e.live).map(e => rowOpen(e, P)), D.closed.filter(e => e.live).map(rowDone), D.skipped.filter(e => e.live).map(rowSkip));
+
+    if (K.st === "Bugün") {
+      const R = D.fon_karne, o = x => x && x.n ? `${x.n} sinyal, ort. ${pct(x.avg, 1)}` : "henüz yok";
+      html += D.fon_son
+        ? `<div class="card"><b>🏦 Fon alıyor karnesi</b> (29.12.2026'dan beri)<ul class="why">
+            <li>Fonların aldığı: ${o(R && R.var)}</li><li>Diğerleri: ${o(R && R.yok)}</li>
+            <li>Sadece bilgi: alım kuralını değiştirmez, henüz kanıtlanmadı. Son fon listesi: ${dmy(D.fon_son.kayit)}.</li></ul></div>`
+        : `<div class="warn">Fon listesi okunamadı (fon_radar.json), "Fon alıyor" işareti şu an gösterilemiyor.</div>`;
+    }
 
     el("k2list").innerHTML = html + list.slice(0, K.shown).join("");
     el("k2more").hidden = list.length <= K.shown;
