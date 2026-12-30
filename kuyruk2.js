@@ -3,9 +3,9 @@
   const sec = document.getElementById("p-kuyruk2");
   if (!sec) return;
   sec.innerHTML = `
-    <div class="good"><b>Kuyruk 2</b>: Kuyruk ile aynı sinyal ve aynı çıkış, ama <b>gerçek bir 20 pozisyonluk portföy</b> gibi yürür. Giriş = sinyalden <b>ertesi günün kapanışı</b>, her pozisyon o günkü portföy değerinin <b>1/20'si</b>. 20 yer doluysa yeni sinyal <b>atlanır</b>; aynı gün birden çok sinyal varsa 20 günlük medyan işlem hacmi (TL) <b>yüksek olan önce</b> alınır. <b>Piramit</b>: fiyat giriş fiyatının <b>1,5 katına</b> ilk çıktığı gün kapanıştan bir pay daha eklenir (nakit varsa). Çıkış: girişten sonraki en yüksek kapanıştan <b>%25 düşüş</b> ya da <b>252. işlem günü</b>, tüm pozisyon birden.</div>
-    <div class="good"><b>Test (5 yıl, %0,8 maliyet, 20 farklı sıralamayla sağlamlık):</b> yıllık yaklaşık <b>+%144</b>, maks düşüş yaklaşık −%37; aynı kural öncelik ve piramit olmadan +%126, BIST 100 +%44. 20 sıralamanın 20'sinde de düz kuraldan iyi çıktı; iki yarıda da (Y1 +%128, Y2 +%160) çalıştı.</div>
-    <div class="warn"><b>Önce bunu bil.</b> Bu da bir <b>kuyruk</b> stratejisi: işlemlerin yaklaşık yarısı zararla kapanır, kazancı birkaç dev işlem getirir. Aşağıdaki portföy, sitedeki son ~3 yıllık veriden <b>geriye dönük hesaplanır</b> ve her gün baştan kurulur; yani geçmiş kısmı bir simülasyondur. Piramit ve öncelik geçmiş performansı artırdı ama düşüşü de biraz derinleştirdi. Test TL nominal, güncel hisse listesiyle ve kapanış fiyatıyla yapıldı; tavan/taban yüzünden alıp satamama riski var. Asıl kanıt <b>"canlı"</b> işlemler (03.12.2026 sonrası). Yatırım tavsiyesi değildir.</div>
+    <div class="good"><b>Kuyruk 2</b>: Büyük Hareket sinyali, <b>gerçek bir 20 pozisyonluk portföy</b> gibi yürür. Giriş = sinyalden <b>ertesi günün kapanışı</b>; o kapanış sinyal kapanışının <b>altındaysa alınmaz</b>. <b>Kapı</b>: giriş günü piyasa genişliği (50 günlük ortalamasının üstündeki hisse oranı) <b>%40'ın altındaysa yeni alım yapılmaz</b>; eldekiler, stop ve ek alım aynen devam eder. Her pozisyon o günkü portföy değerinin <b>1/20'si</b>. 20 yer doluysa yeni sinyal <b>atlanır</b>; aynı gün birden çok sinyal varsa 20 günlük medyan işlem hacmi (TL) <b>yüksek olan önce</b> alınır. <b>Piramit</b>: fiyat giriş fiyatının <b>1,5 katına</b> ilk çıktığı gün kapanıştan bir pay daha eklenir (nakit varsa). Çıkış: girişten sonraki en yüksek kapanıştan <b>%25 düşüş</b> ya da <b>252. işlem günü</b>, tüm pozisyon birden.</div>
+    <div class="good"><b>Test (5 yıl, %0,8 maliyet, 20 pozisyon):</b> yıllık yaklaşık <b>+%152</b>, maks düşüş yaklaşık <b>−%23</b>, en kötü yıl +%69. 10 / 15 / 30 pozisyonda +%161 / +%154 / +%130; maliyet %1,5 olursa +%148; iki yarıda +%163 ve +%141. Kapısız aynı kuralda maks düşüş −%28. BIST 100 yaklaşık +%44.</div>
+    <div class="warn"><b>Önce bunu bil.</b> Bu da bir <b>kuyruk</b> stratejisi: işlemlerin yaklaşık yarısı zararla kapanır, kazancı birkaç dev işlem getirir. Teyit ve kapı kuralları aynı veride bulundu, bu yüzden geçmiş sonuç iyimser olabilir; denenen kapı eşiklerinden yalnız %40 tüm sınavı geçti. Aşağıdaki portföy, sitedeki son ~3 yıllık veriden <b>geriye dönük hesaplanır</b> ve her gün baştan kurulur; yani geçmiş kısmı bir simülasyondur. Test TL nominal, güncel hisse listesiyle ve kapanış fiyatıyla yapıldı; tavan/taban yüzünden alıp satamama riski var. Asıl kanıt <b>"canlı"</b> işlemler (03.12.2026 sonrası). Yatırım tavsiyesi değildir.</div>
     <div id="k2stats"></div>
     <div class="chips" id="k2chips"></div>
     <div id="k2list"></div>
@@ -69,15 +69,25 @@
       <li>Kâr/zarar, yatırılan toplam tutara göre (ek alım dahil, maliyet düşülmüş).</li></ul></div></details>`;
   }
 
-  function rowWait(e, free) {
+  // G: son kapanıştaki kapı durumu. Kural giriş gününe bakar; bu yüzden kapalıyken "şimdiki duruma göre alınmaz" denir.
+  function rowWait(e, free, G) {
+    const gun = ertesi(e.date);
+    const badge = G.kapali ? "Kapı kapalı" : e.slot ? "Giriş " + gun : "Yer yok";
+    const cls = !G.kapali && e.slot ? "AL" : "BEKLE";
+    const uyari = G.kapali
+      ? `<div class="meta"><b>${gun} kapanışında genişlik %${nf(G.esik, 0)}'ın altında kalırsa ALINMAZ</b> (son: %${nf(G.g, 0)})</div>` : "";
+    const durum = G.kapali
+      ? `Kapı şu an kapalı: ${dmy(G.gun)} kapanışında piyasa genişliği %${nf(G.g, 0)}. Kural giriş gününe bakar; ${gun} kapanışında genişlik %${nf(G.esik, 0)} ve üstüne çıkmazsa bu sinyal "Atlanan" listesine "Kapı kapalı" olarak geçer.`
+      : e.slot ? `Şu an portföyde ${free} boş yer var. Aynı gün birden çok sinyal varsa işlem hacmi yüksek olan önce alınır; liste o sırayla dizildi. ${gun} günü stopla çıkan olursa yer açılabilir, olmazsa boş yer sayısı kadar sinyal alınır.`
+      : `Portföy dolu (20/20). ${gun} kapanışında stop ya da süre dolumuyla bir pozisyon kapanmazsa bu sinyal atlanır.`;
     return `<details class="row"><summary>
-      <div><span class="badge ${e.slot ? "AL" : "BEKLE"}">${e.slot ? "Giriş " + ertesi(e.date) : "Yer yok"}</span><span class="sym">${e.symbol}</span>${tag(e)}${dn(e)}${fn(e)}
-        <div class="meta">sinyal ${dmy(e.date)} · kapanış ${nf(e.sig_px)} · hacim ${mn(e.vol_mn)}</div></div>
+      <div><span class="badge ${cls}">${badge}</span><span class="sym">${e.symbol}</span>${tag(e)}${dn(e)}${fn(e)}
+        <div class="meta">sinyal ${dmy(e.date)} · kapanış ${nf(e.sig_px)} · hacim ${mn(e.vol_mn)}</div>${uyari}</div>
       <div class="px">—<div class="meta">${free} boş yer</div></div>
     </summary><div class="detail"><ul class="why">
-      <li>Sinyal son kapanmış günde çıktı. Kurala göre giriş <b>${ertesi(e.date)} kapanışında</b>, portföyün 1/20'si kadar.</li>
-      ${e.not ? `<li><b>${e.not.replace(/yarın/gi, ertesi(e.date))}</b></li>` : ""}
-      <li>${e.slot ? `Şu an portföyde ${free} boş yer var. Aynı gün birden çok sinyal varsa işlem hacmi yüksek olan önce alınır; liste o sırayla dizildi. ${ertesi(e.date)} günü stopla çıkan olursa yer açılabilir, olmazsa boş yer sayısı kadar sinyal alınır.` : "Portföy dolu (20/20). " + ertesi(e.date) + " kapanışında stop ya da süre dolumuyla bir pozisyon kapanmazsa bu sinyal atlanır."}</li></ul></div></details>`;
+      <li>Sinyal son kapanmış günde çıktı. Giriş günü <b>${gun} kapanışı</b>, portföyün 1/20'si kadar.</li>
+      <li>Şart: ${gun} kapanışı <b>${nf(e.teyit_px == null ? e.sig_px : e.teyit_px)}</b> ve üstünde olmalı.</li>
+      <li>${durum}</li></ul></div></details>`;
   }
 
   function rowDone(e) {
@@ -109,6 +119,7 @@
     const D = data.kuyruk2;
     if (!D) { el("k2msg").style.display = "block"; el("k2msg").textContent = "Kuyruk 2 verisi şu an yok. Birkaç dakika sonra tekrar dene."; return; }
     const P = D.params, S = D.stats, B = S.bist;
+    const G = { kapali: S.kapi === "KAPALI", g: S.genislik, esik: S.genislik_esik, gun: D.last_bar };
     const lastEv = D.events.length ? D.events[0].date : null;
     const today = D.events.filter(e => e.date === lastEv);
     const F = [
@@ -122,11 +133,14 @@
     let html = "", list = [];
     if (K.st === "Bugün") {
       const evs = lastEv === D.last_bar ? today : [];
+      const kapiLi = G.esik == null || G.g == null ? ""
+        : `<li><b>Kapı ${G.kapali ? "KAPALI" : "açık"}</b>: piyasa genişliği ${dmy(D.last_bar)} kapanışında %${nf(G.g, 0)} (eşik %${nf(G.esik, 0)}).${G.kapali ? " Giriş günü eşik aşılmazsa yeni alım yapılmaz." : ""}</li>`;
       html = `<div class="card"><b>${dmy(D.last_bar)} kapanışında yapılacaklar</b><ul class="why">
         ${evs.length ? evs.map(v => `<li><b>${v.type}</b> ${v.symbol}${v.pnl != null ? ` (<span class="${sgn(v.pnl)}">${pct(v.pnl, 1)}</span>)` : ""}</li>`).join("")
           : "<li>Bu kapanışta portföyde alım, satım ya da ek alım yok.</li>"}
-        <li>${ertesi(D.last_bar)} kapanışı için: ${D.waiting.length ? D.waiting.length + " yeni sinyal, portföyde " + D.free + " boş yer." : "yeni sinyal yok."}</li></ul></div>`;
-      list = D.waiting.map(e => rowWait(e, D.free));
+        <li>${ertesi(D.last_bar)} kapanışı için: ${D.waiting.length ? D.waiting.length + " yeni sinyal, portföyde " + D.free + " boş yer." : "yeni sinyal yok."}</li>
+        ${kapiLi}</ul></div>`;
+      list = D.waiting.map(e => rowWait(e, D.free, G));
     } else if (K.st === "Portföy") list = D.open.map(e => rowOpen(e, P));
     else if (K.st === "Ek alım") list = D.open.filter(e => e.ek_date).map(e => rowOpen(e, P)).concat(D.closed.filter(e => e.ek_date).map(rowDone));
     else if (K.st === "Kapanan") list = D.closed.map(rowDone);
@@ -139,7 +153,7 @@
           <li>İzlemedeki ⭐ (alınmayan): ${o(R.izleme)}</li></ul></div>` : ""}`;
       list = (D.izleme || []).map(rowWatch);
     }
-    else list = D.waiting.filter(e => e.live).map(e => rowWait(e, D.free)).concat(
+    else list = D.waiting.filter(e => e.live).map(e => rowWait(e, D.free, G)).concat(
       D.open.filter(e => e.live).map(e => rowOpen(e, P)), D.closed.filter(e => e.live).map(rowDone), D.skipped.filter(e => e.live).map(rowSkip));
 
     if (K.st === "Bugün") {
