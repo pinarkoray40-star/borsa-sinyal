@@ -16,7 +16,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -38,11 +38,22 @@ jobs:
         run: |
           mkdir _site
           python signals.py --out _site/signals.json
+          python sinyal_kaydi.py _site/signals.json
           cp index.html backtest.html buyuk.js buyuk2.js buyuk3.js onay.js ayakta.js deger.js kuyruk.js kuyruk2.js kuyruk3.js kap_temettu.js fon.js _site/
           if [ -f fon_radar.json ]; then cp fon_radar.json _site/; fi
           if [ -f backtest.json ]; then cp backtest.json _site/; fi
           if [ -d takip ]; then cp -r takip _site/takip; fi
           for f in takip_pozisyon.csv takip_gunluk.csv; do if [ -f "$f" ]; then cp "$f" _site/; fi; done
+      - name: Sinyal kaydını repoya yaz
+        continue-on-error: true
+        run: |
+          git add sinyal_kaydi.csv
+          if git diff --cached --quiet; then echo "Yeni sinyal yok"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Sinyal kaydi"
+          git pull --rebase
+          git push
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
