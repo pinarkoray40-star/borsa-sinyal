@@ -12,7 +12,7 @@ Test (kuyruk_guc.py, 17 Aralık 2026, kapısız): K20 yıllık +167, maks düş�
 +152, -28, +82). Son dönemde (25.03.2024-): +122, -27 (filtresiz +110, -28). Güç 60g aynı veride bulundu (hafif bakış
 yanlılığı), rastgele eleme kontrolü her ayarda geçilmedi; canlı karne ile sınanmalı.
 Güç matrisi hesaplanamazsa filtre uygulanmaz ve sekmede uyarı görünür.
-Canlı başlangıç 17.12.2026 (kural bu tarihte filtreli hale geldi). Hesap kuyruk2.kuyruk2_block ile yapılır. Kayıt tutmaz.
+Canlı başlangıç 17.12.2026 (kural bu tarihte filtreli hale geldi). Hesap kuyruk2.kuyruk2_block ile yapılır. Yayınlanmış sinyaller sinyal_kaydi.csv'de kalır.
 """
 import numpy as np
 
@@ -20,7 +20,7 @@ import buyuk as BY
 import kuyruk2
 
 PARAM = dict(kuyruk2.PARAM)
-PARAM.update({"genislik": None, "live_from": "2026-12-17", "guc_min": 0.70})
+PARAM.update({"genislik": None, "live_from": "2026-12-17", "guc_min": 0.70, "kayit": "kuyruk3"})
 
 
 def _guc_matrisi(close, volume):
