@@ -21,7 +21,8 @@ her ayarda SAĞLAM çıkan "işlem hacmi yüksek + piramit" kuralı):
               görülebilen son "Fon Radarı" listesinde (fon_radar.json) olan hisse işaretlenir. 29.12.2026'dan sonraki
               teyitli sinyallerin hepsi (alınsın alınmasın) "fonlu / fonsuz" diye ayrı ayrı izlenir.
 Portföy, eldeki verideki ilk sinyalden başlatılır (geçmiş simülasyon) ve her gün devam eder; canlı başlangıç
-03.12.2026'dan sonraki işlemler "canlı" işaretlenir. Kayıt tutmaz: her seferinde günlük veriden yeniden hesaplanır.
+03.12.2026'dan sonraki işlemler "canlı" işaretlenir. Her seferinde günlük veriden yeniden hesaplanır; yayınlanmış
+sinyaller sinyal_kaydi.csv'den ayrıca eklenir, böylece veri sonradan değişse de kaybolmaz.
 """
 import json
 import os
@@ -34,7 +35,7 @@ import buyuk as BY
 PARAM = {"K": 20, "sl": 25.0, "hold": 252, "cooldown": 21, "delay": 1, "pyr": 1.5, "cost": 0.8,
          "teyit": 0.0, "genislik": 40.0, "live_from": "2026-12-03",
          "yildiz": 90, "izle_from": "2026-12-08",
-         "fon_from": "2026-12-29", "fon_gun": 45}
+         "fon_from": "2026-12-29", "fon_gun": 45, "kayit": "kuyruk2"}
 
 FON_DOSYA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fon_radar.json")
 
@@ -58,6 +59,28 @@ def _dayaniklilik(close):
     except Exception as exc:
         print("kuyruk2: dayanıklılık hesaplanamadı:", exc)
         return None
+
+
+KAYIT_DOSYA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sinyal_kaydi.csv")
+
+
+def _kayitli(sekme, dates, cols):
+    """sinyal_kaydi.csv'deki sinyaller -> {(gün sırası, hisse sırası)}. Yayınlanmış sinyal kaybolmasın diye."""
+    out = set()
+    try:
+        k = pd.read_csv(KAYIT_DOSYA)
+        gunler = {f"{d:%Y-%m-%d}": i for i, d in enumerate(dates)}
+        yer = {c: j for j, c in enumerate(cols)}
+        for r in k[k["sekme"] == sekme].itertuples():
+            if r.tarih in gunler and r.hisse in yer:
+                out.add((gunler[r.tarih], yer[r.hisse]))
+            else:
+                print(f"{sekme}: kayıtlı sinyal veride yok: {r.hisse} {r.tarih}")
+    except FileNotFoundError:
+        pass
+    except Exception as exc:
+        print(f"{sekme}: sinyal_kaydi.csv okunamadı: {exc}")
+    return out
 
 
 def _fon_listeleri():
@@ -139,7 +162,7 @@ def kuyruk2_block(close: pd.DataFrame, volume: pd.DataFrame, now=None, P: dict =
     med = (close * volume).rolling(20, min_periods=10).median().to_numpy()
     mask = BY.ozellikler(close, volume)
     ii, jj = BY.sinyaller(mask, P["cooldown"])
-    sig = sorted(zip((int(i) for i in ii), (int(j) for j in jj)))
+    sig = sorted(set(zip((int(i) for i in ii), (int(j) for j in jj))) | _kayitli(P.get("kayit"), dates, cols))
     K, half, sl = P["K"], P["cost"] / 200.0, P["sl"] / 100.0
     ds = lambda t: f"{dates[t]:%Y-%m-%d}"
     ma50 = close.rolling(50, min_periods=40).mean()
