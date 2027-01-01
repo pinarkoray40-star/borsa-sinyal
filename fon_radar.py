@@ -48,6 +48,10 @@ def seri(hisse, gecmis_alim):
 def main():
     aylar = ft.veri_oku()
     fiyat = ft.fiyat_indir()
+    # Yahoo bazen son gunu (or. yarim gun 31.12) bos verir; hisselerin cogunda fiyat olmayan gunleri at
+    fiyat = fiyat[fiyat.notna().sum(axis=1) > fiyat.shape[1] * 0.5]
+    # tek tuk eksik gunde son bilinen fiyati kullan
+    fiyat = fiyat.ffill(limit=3)
     donmus = eski_canli()
     bugun = dt.date.today().isoformat()
     sirali = sorted(aylar)
